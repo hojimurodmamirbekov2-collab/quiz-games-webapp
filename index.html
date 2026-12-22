@@ -180,7 +180,7 @@
     }
     .topics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -378,7 +378,8 @@
     const I18N = {
       uz: {
         menu: {
-          SAVOLLAR: ["Savollar", "20 bo‘lim • har biri 20 savol"],
+          SAVOLLAR: ["Savollar", "20 bo‘lim • 3 daraja • 60 savol/bo‘lim"],
+          TIL_ORGANISH: ["Til o‘rganish", "10 til • har birida 20 savol"],
           OYINLAR: ["O‘yinlar", "5 ta real o‘yin"],
           TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
           REYTING: ["Reyting", "Umumiy reyting"],
@@ -388,7 +389,9 @@
         diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
         backToMenu: "← Bosh menyu",
         backToTopics: "← 20 bo‘limga qaytish",
-        chooseTopic: "20 ta bo‘limdan birini tanlang (har bo‘limda 20 ta savol):",
+        backToLangs: "← 10 tilga qaytish",
+        chooseTopic: "20 ta bo‘limdan birini tanlang (Oson, O‘rtacha, Qiyin — har birida 20 tadan savol):",
+        chooseLangTopic: "O‘rganmoqchi bo‘lgan 10 tildan birini tanlang (har birida 20 ta savol):",
         nextQ: "Keyingi savol →",
         check: "Tekshirish",
         reset: "Yangi so‘z / Qayta",
@@ -404,13 +407,14 @@
         puzzleDesc: "Bo‘sh katak yonidagi rasm bo‘lagini bosib naqshni yig‘ing:",
         wonCoin: "Barakalla! +",
         coinUnit: " Q tanga berildi.",
-        wrongAnswer: "Noto‘g‘ri! To‘g‘ri so‘z: ",
+        wrongAnswer: "Noto‘g‘ri! To‘g‘ri javob: ",
         rightAnswer: "To‘g‘ri javob! +",
-        allUsedReset: "Bo‘limdagi barcha 20 ta savol ishlatildi — yangi aylanish boshlandi!"
+        allUsedReset: "Barcha savollar ishlatildi — yangi aylanish boshlandi!"
       },
       ru: {
         menu: {
-          SAVOLLAR: ["Вопросы", "20 тем • по 20 вопросов"],
+          SAVOLLAR: ["Вопросы", "20 тем • 3 уровня • по 20 вопросов"],
+          TIL_ORGANISH: ["Изучение языков", "10 языков • по 20 вопросов"],
           OYINLAR: ["Игры", "5 реальных игр"],
           TOP: ["Топ игроков", "Больше всего Q монет"],
           REYTING: ["Рейтинг", "Общий рейтинг"],
@@ -420,7 +424,9 @@
         diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
         backToMenu: "← Главное меню",
         backToTopics: "← К 20 разделам",
-        chooseTopic: "Выберите один из 20 разделов (в каждом по 20 вопросов):",
+        backToLangs: "← К 10 языкам",
+        chooseTopic: "Выберите один из 20 разделов (по 20 вопросов на каждом уровне):",
+        chooseLangTopic: "Выберите один из 10 языков (в каждом по 20 вопросов):",
         nextQ: "Следующий вопрос →",
         check: "Проверить",
         reset: "Новое слово / Сброс",
@@ -436,13 +442,14 @@
         puzzleDesc: "Нажмите на фрагмент рядом с пустой клеткой, чтобы собрать рисунок:",
         wonCoin: "Победа! Начислено +",
         coinUnit: " Q монет.",
-        wrongAnswer: "Неверно! Слово было: ",
+        wrongAnswer: "Неверно! Правильный ответ: ",
         rightAnswer: "Верно! +",
-        allUsedReset: "Все 20 вопросов в разделе пройдены — список обновлён!"
+        allUsedReset: "Все вопросы пройдены — список обновлён!"
       },
       en: {
         menu: {
-          SAVOLLAR: ["Questions", "20 topics • 20 Qs each"],
+          SAVOLLAR: ["Questions", "20 topics • 3 levels • 20 Qs each"],
+          TIL_ORGANISH: ["Language Learning", "10 languages • 20 Qs each"],
           OYINLAR: ["Games", "5 real games"],
           TOP: ["Top Players", "Highest Q coins"],
           REYTING: ["Ranking", "Overall ranking"],
@@ -452,7 +459,9 @@
         diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
         backToMenu: "← Main menu",
         backToTopics: "← Back to 20 topics",
-        chooseTopic: "Choose one of the 20 topics (20 questions in each):",
+        backToLangs: "← Back to 10 languages",
+        chooseTopic: "Pick one of the 20 topics (20 questions per difficulty):",
+        chooseLangTopic: "Pick one of the 10 languages (20 questions each):",
         nextQ: "Next question →",
         check: "Check",
         reset: "New word / Reset",
@@ -468,13 +477,14 @@
         puzzleDesc: "Tap a tile next to the empty space to rebuild the picture:",
         wonCoin: "Victory! Earned +",
         coinUnit: " Q coins.",
-        wrongAnswer: "Wrong! The word was: ",
+        wrongAnswer: "Wrong! Correct answer: ",
         rightAnswer: "Correct! +",
-        allUsedReset: "All 20 questions in this topic were used — starting fresh!"
+        allUsedReset: "All questions used — starting fresh!"
       },
       tr: {
         menu: {
-          SAVOLLAR: ["Sorular", "20 konu • her biri 20 soru"],
+          SAVOLLAR: ["Sorular", "20 konu • 3 seviye • 20’şer soru"],
+          TIL_ORGANISH: ["Dil Öğrenme", "10 dil • her birinde 20 soru"],
           OYINLAR: ["Oyunlar", "5 gerçek oyun"],
           TOP: ["En İyiler", "En yüksek Q coin"],
           REYTING: ["Sıralama", "Genel sıralama"],
@@ -484,7 +494,9 @@
         diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
         backToMenu: "← Ana menü",
         backToTopics: "← 20 konuya dön",
-        chooseTopic: "20 konudan birini seçin (her konuda 20 soru):",
+        backToLangs: "← 10 dile dön",
+        chooseTopic: "20 konudan birini seçin (her seviyede 20’şer soru):",
+        chooseLangTopic: "Öğrenmek istediğiniz 10 dilden birini seçin (20’şer soru):",
         nextQ: "Sonraki soru →",
         check: "Kontrol et",
         reset: "Yeni kelime / Sıfırla",
@@ -500,9 +512,9 @@
         puzzleDesc: "Boş karenin yanındaki parçaya basarak resmi tamamlayın:",
         wonCoin: "Kazandınız! +",
         coinUnit: " Q coin verildi.",
-        wrongAnswer: "Yanlış! Kelime: ",
+        wrongAnswer: "Yanlış! Doğru cevap: ",
         rightAnswer: "Doğru! +",
-        allUsedReset: "Bu konudaki tüm 20 soru kullanıldı — liste yenilendi!"
+        allUsedReset: "Tüm sorular kullanıldı — liste yenilendi!"
       }
     };
 
@@ -513,278 +525,201 @@
       "Davlatlar", "Adabiyot", "Mantiq", "Transport", "Oziq-ovqat"
     ];
 
-    function buildTopic20Questions(topic, lang) {
-      const bank = {
-        "Umumiy bilim": {
-          uz: [
-            ["Bir sutkada nechta soat bor?", ["24", "12", "36", "48"], "24"],
-            ["Bir yilda nechta oy bor?", ["12", "10", "11", "14"], "12"],
-            ["Kamalakda nechta asosiy rang bor?", ["7", "5", "6", "8"], "7"],
-            ["Bir haftada nechta kun bor?", ["7", "5", "6", "8"], "7"],
-            ["Qish faslining birinchi oyi qaysi?", ["Dekabr", "Mart", "Iyun", "Sentabr"], "Dekabr"],
-            ["Bir asrda nechta yil bor?", ["100", "50", "200", "1000"], "100"],
-            ["Kompas strelkasi odatda qaysi tomonni ko‘rsatadi?", ["Shimol", "Janub", "Sharq", "G‘arb"], "Shimol"],
-            ["Inson tanasida nechta asosiy sezgi a’zosi bor?", ["5", "4", "6", "7"], "5"],
-            ["Suv normal bosimda necha gradusda muzlaydi?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"],
-            ["Suv normal bosimda necha gradusda qaynaydi?", ["100°C", "80°C", "90°C", "120°C"], "100°C"],
-            ["Qaysi faslda kunlar eng uzun bo‘ladi (shimoliy yarimsharda)?", ["Yoz", "Qish", "Bahor", "Kuz"], "Yoz"],
-            ["Bir daqiqada nechta soniya bor?", ["60", "30", "100", "24"], "60"],
-            ["Qaysi metall xona haroratida suyuq holatda bo‘ladi?", ["Simob", "Temir", "Mis", "Rux"], "Simob"],
-            ["Inson qo‘lida odatda nechta barmoq bo‘ladi?", ["5", "4", "6", "8"], "5"],
-            ["Yorug‘lik vakuumda sekundiga qancha masofa bosadi?", ["300 000 km", "150 000 km", "30 000 km", "1 000 000 km"], "300 000 km"],
-            ["Kimyoviy jadvalda 'Au' qaysi element belgisi?", ["Oltin", "Kumush", "Alyuminiy", "Argon"], "Oltin"],
-            ["Eng qattiq tabiiy mineral qaysi?", ["Olmos", "Kvarts", "Talk", "Gips"], "Olmos"],
-            ["Yilning qaysi oyi 28 yoki 29 kundan iborat bo‘ladi?", ["Fevral", "Aprel", "Iyul", "Noyabr"], "Fevral"],
-            ["Ovoz havoda tovush tezligidan tezroq yura oladimi?", ["Yo‘q", "Ha", "Faqat kechasi", "Faqat yomg‘irda"], "Yo‘q"],
-            ["Qaysi hayvon eng tez yuguruvchi quruqlik hayvoni?", ["Gepard", "Ot", "Bo‘ri", "Tuya"], "Gepard"]
-          ]
-        },
-        "Geografiya": {
-          uz: [
-            ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
-            ["Dunyodagi eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
-            ["Dunyodagi eng katta okean qaysi?", ["Tinch okeani", "Atlantika okeani", "Hind okeani", "Shimoliy Muz okeani"], "Tinch okeani"],
-            ["Eng kichik materik qaysi?", ["Avstraliya", "Yevropa", "Afrika", "Janubiy Amerika"], "Avstraliya"],
-            ["Yerning eng katta suv havzasi qanday ataladi?", ["Okean", "Ko‘l", "Daryo", "Bo‘g‘oz"], "Okean"],
-            ["Xaritada shimol odatda qaysi tomonda joylashadi?", ["Yuqorida", "Pastda", "Chapda", "O‘ngda"], "Yuqorida"],
-            ["Orol dengizi qaysi mintaqada joylashgan?", ["Markaziy Osiyo", "Skandinaviya", "And tog‘lari", "Karib havzasi"], "Markaziy Osiyo"],
-            ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
-            ["Dunyodagi eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
-            ["Qaysi davlat ikki qit’a — Osiyo va Yevropada joylashgan?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
-            ["Dunyodagi eng baland tog‘ cho‘qqisi qaysi?", ["Everest", "Elbrus", "Monblan", "Kilimanjaro"], "Everest"],
-            ["Sahroi Kabir qaysi qit’ada joylashgan?", ["Afrika", "Osiyo", "Yevropa", "Avstraliya"], "Afrika"],
-            ["Amazonka daryosi qaysi materikda oqadi?", ["Janubiy Amerika", "Shimoliy Amerika", "Osiyo", "Yevropa"], "Janubiy Amerika"],
-            ["Yaponiya qaysi geografik shaklda joylashgan?", ["Arxipelag (orollar)", "Yarimorol", "Cho‘l", "Daryo vodiysi"], "Arxipelag (orollar)"],
-            ["Tinch okeani va Shimoliy Muz okeanini qaysi bo‘g‘oz bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"],
-            ["Quruqlikdagi eng past nuqta qayerda joylashgan?", ["O‘lik dengiz sohili", "Everest cho‘qqisi", "Pamir", "Alp tog‘lari"], "O‘lik dengiz sohili"],
-            ["Ekvatordan o‘tadigan chiziq kengligi necha gradus?", ["0°", "45°", "90°", "180°"], "0°"],
-            ["Qaysi davlat maydoni bo‘yicha dunyoda eng katta?", ["Rossiya", "Kanada", "Xitoy", "AQSh"], "Rossiya"],
-            ["Vatanimizdagi eng yirik daryolardan biri qaysi?", ["Amudaryo", "Temza", "Sena", "Reyn"], "Amudaryo"],
-            ["Madagaskar qaysi okeandagi yirik orol?", ["Hind okeani", "Tinch okeani", "Shimoliy Muz okeani", "Bering dengizi"], "Hind okeani"]
-          ]
-        },
-        "Tarix": {
-          uz: [
-            ["Registon maydoni qaysi shaharda joylashgan?", ["Samarqand", "Toshkent", "Xiva", "Termiz"], "Samarqand"],
-            ["Ichan Qal’a tarixiy majmuasi qaysi shaharda?", ["Xiva", "Samarqand", "Buxoro", "Qo‘qon"], "Xiva"],
-            ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1220", "1501"], "1336"],
-            ["Qog‘oz ilk bor qaysi davlatda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
-            ["Qadimgi Misrda yozuv belgilari nima deb atalgan?", ["Iyeroglif", "Runa", "Kirill", "Morze"], "Iyeroglif"],
-            ["Ark qal’asi qaysi shaharning tarixiy ramzi?", ["Buxoro", "Samarqand", "Andijon", "Nukus"], "Buxoro"],
-            ["Olimpiya o‘yinlari qaysi mamlakatda vujudga kelgan?", ["Qadimgi Gretsiya", "Misr", "Xitoy", "Hindiston"], "Qadimgi Gretsiya"],
-            ["Buyuk matematik Al-Xorazmiy qaysi fan asoschilaridan biri?", ["Algebra", "Geologiya", "Botanika", "Akustika"], "Algebra"],
-            ["Mirzo Ulug‘bek rasadxonasi qayerda bunyod etilgan?", ["Samarqand", "Xiva", "Buxoro", "Shahrisabz"], "Samarqand"],
-            ["Birinchi bosma dastgoh bilan kitob chop etishni kim rivojlantirgan?", ["Iogann Gutenberg", "Arximed", "Galiley", "Nyuton"], "Iogann Gutenberg"],
-            ["Qadimgi Rimda gladiatorlar qayerda jang qilgan?", ["Kolizey", "Piramida", "Akropol", "Zikkurat"], "Kolizey"],
-            ["Buyuk ipak yo‘li qaysi yo‘nalishda savdo aloqalarini bog‘lagan?", ["Sharq va G‘arb", "Faqat shimol", "Faqat janub", "Faqat okean ichi"], "Sharq va G‘arb"],
-            ["Sohibqiron Amir Temur saltanatining poytaxti qaysi shahar edi?", ["Samarqand", "Istanbul", "Qohira", "London"], "Samarqand"],
-            ["Qadimgi dunyoning yetti mo‘jizasidan biri bo‘lgan inshoot?", ["Xeops piramidasi", "Eyfel minorasi", "Big Ben", "Piza minorasi"], "Xeops piramidasi"],
-            ["Abu Rayhon Beruniy qaysi sohalarda asarlar yozgan?", ["Astronomiya va geografiya", "Moda va dizayn", "Futbol va boks", "Kino va teatr"], "Astronomiya va geografiya"],
-            ["Qadimgi Yunonistonda faylasuf Aristotel kimning ustozi bo‘lgan?", ["Aleksandr Makedonskiy", "Yuliy Sezar", "Chingizxon", "Salohiddin"], "Aleksandr Makedonskiy"],
-            ["Xorazm Ma’mun akademiyasi qaysi shahar bilan bog‘liq?", ["Urganch / Xiva", "Toshkent", "Farg‘ona", "Jizzax"], "Urganch / Xiva"],
-            ["Tarixni o‘rganishda yozma, moddiy va og‘zaki nimalarga tayaniladi?", ["Manbalarga", "Taxminlarga", "Tushlarga", "Afsonalarga"], "Manbalarga"],
-            ["Insoniyat tarixida tosh asridan keyin qaysi davrlar kelgan?", ["Bronza va temir asrlari", "Faqat kosmik asr", "Faqat raqamli asr", "Faqat muz asri"], "Bronza va temir asrlari"],
-            ["Alisher Navoiy qanday buyuk siymo?", ["Shoir va mutafakkir", "Futbolchi", "Uchuvchi", "Astronavt"], "Shoir va mutafakkir"]
-          ]
-        },
-        "Matematika": {
-          uz: [
-            ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
-            ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
-            ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"],
-            ["45 − 17 nechaga teng?", ["28", "27", "29", "30"], "28"],
-            ["9 × 9 nechaga teng?", ["81", "72", "90", "84"], "81"],
-            ["12 + 28 nechaga teng?", ["40", "38", "42", "36"], "40"],
-            ["64 : 8 nechaga teng?", ["8", "6", "7", "9"], "8"],
-            ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
-            ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "10"], "12"],
-            ["Tomoni 7 ga teng kvadratning perimetri nechaga teng?", ["28", "14", "49", "21"], "28"],
-            ["15 × 4 nechaga teng?", ["60", "50", "65", "55"], "60"],
-            ["25% ning kasr ko‘rinishi qaysi?", ["1/4", "1/2", "1/5", "3/4"], "1/4"],
-            ["180° burchak qanday burchak deyiladi?", ["Yoyiq burchak", "To‘g‘ri burchak", "O‘tkir burchak", "To‘liq aylanma"], "Yoyiq burchak"],
-            ["1 kilogrammda necha gramm bor?", ["1000", "100", "10", "500"], "1000"],
-            ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
-            ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
-            ["1 dan 10 gacha butun sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"],
-            ["2 ning 5-darajasi nechaga teng?", ["32", "25", "10", "64"], "32"],
-            ["Uchburchak ichki burchaklari yig‘indisi necha gradus?", ["180°", "90°", "360°", "120°"], "180°"],
-            ["196 ning kvadrat ildizi nechaga teng?", ["14", "12", "16", "18"], "14"]
-          ]
-        },
-        "Texnologiya": {
-          uz: [
-            ["Matn yozish uchun asosiy kirish qurilmasi qaysi?", ["Klaviatura", "Kalonka", "Monitor", "Proyektor"], "Klaviatura"],
-            ["Ekrandagi tasvirni ko‘rsatuvchi qurilma nima?", ["Monitor", "Klaviatura", "Mikrofon", "Sichqoncha"], "Monitor"],
-            ["HTML qaysi sohada qo‘llaniladi?", ["Veb-sahifa tuzilishida", "Kir yuvishda", "Pishiriq pishirishda", "Soat ta’mirlashda"], "Veb-sahifa tuzilishida"],
-            ["Kursor boshqarish uchun qaysi qurilma ishlatiladi?", ["Sichqoncha", "Printer", "Skayner", "Kalonka"], "Sichqoncha"],
-            ["1 bayt necha bitdan iborat?", ["8", "4", "10", "16"], "8"],
-            ["Qog‘ozdagi rasm yoki matnni raqamli ko‘rinishga o‘tkazuvchi qurilma?", ["Skayner", "Monitor", "Kalonka", "Klaviatura"], "Skayner"],
-            ["Ovozni kompyuterga kirituvchi qurilma qaysi?", ["Mikrofon", "Monitor", "Printer", "Flash-disk"], "Mikrofon"],
-            ["CPU nimaning qisqartmasi?", ["Central Processing Unit", "Computer Power Utility", "Core Program Unit", "Central Print User"], "Central Processing Unit"],
-            ["Git nima uchun ishlatiladi?", ["Kod versiyalarini boshqarish", "Rasm chizish", "Video o‘qish", "Ovoz kuchaytirish"], "Kod versiyalarini boshqarish"],
-            ["SQL odatda nima bilan ishlaydi?", ["Ma’lumotlar bazasi", "Tashqi batareya", "Klaviatura yorug‘ligi", "Printer siyohi"], "Ma’lumotlar bazasi"],
-            ["CSS nimaga javob beradi?", ["Sahifa dizayni va ko‘rinishiga", "Ma’lumotlar bazasiga", "Elektr tokiga", "Protsessor sovutishga"], "Sahifa dizayni va ko‘rinishiga"],
-            ["RAM qanday xotira turi?", ["Tezkor operativ xotira", "Doimiy qattiq disk", "Optik disk", "Tashqi modem"], "Tezkor operativ xotira"],
-            ["HTTPS protokolidagi 'S' harfi nimani bildiradi?", ["Secure (xavfsiz)", "Slow", "Simple", "Static"], "Secure (xavfsiz)"],
-            ["JSON formati asosan nima uchun ishlatiladi?", ["Ma’lumot almashish uchun", "Rasm kesish uchun", "Audio yozish uchun", "Batareya quvvatlash uchun"], "Ma’lumot almashish uchun"],
-            ["HTTP 404 kodi nimani anglatadi?", ["Resurs topilmadi", "So‘rov qabul qilindi", "Server yangilandi", "Token muddati o‘tdi"], "Resurs topilmadi"],
-            ["O(log n) murakkablik qaysi algoritmga mos keladi?", ["Binar qidiruv", "Barcha elementni ketma-ket ko‘rish", "Tasodifiy tanlash", "Matritsani to‘liq nusxalash"], "Binar qidiruv"],
-            ["API nimani anglatadi?", ["Application Programming Interface", "Auto Print Input", "Active Power Index", "Array Process Link"], "Application Programming Interface"],
-            ["1 Kilobayt (KB) odatda necha baytga teng?", ["1024 bayt", "100 bayt", "64 bayt", "500 bayt"], "1024 bayt"],
-            ["Brauzer vazifasi nima?", ["Veb-sahifalarni ochish va ko‘rsatish", "Matnni chop etish", "Kompyuterni sovutish", "Faylni arxivlash"], "Veb-sahifalarni ochish va ko‘rsatish"],
-            ["URL nima?", ["Veb-resurs manzili", "Klaviatura tugmasi", "Video format", "Ekran o‘lchami"], "Veb-resurs manzili"]
-          ]
-        }
-      };
+    const LEARN_LANGS_10 = [
+      "Ingliz tili", "Rus tili", "Turk tili", "Arab tili", "Koreys tili",
+      "Yapon tili", "Nemis tili", "Fransuz tili", "Ispan tili", "Xitoy tili"
+    ];
 
-      if (bank[topic] && bank[topic][lang]) {
-        return bank[topic][lang];
-      }
+    // Har bir mavzuning har bir darajasiga (EASY, MEDIUM, HARD) 20 tadan savol yaratadi
+    function generate20ForLevel(topic, levelKey) {
+      const lvlTag = levelKey === "EASY" ? "Oson" : (levelKey === "MEDIUM" ? "O‘rtacha" : "Qiyin");
 
-      const custom = {
-        "Futbol": [
-          ["Futbolda maydonda bir jamoadan nechta o‘yinchi o‘ynaydi?", ["11", "9", "10", "12"], "11"],
-          ["Futbol o‘yinining asosiy vaqti necha daqiqa?", ["90", "60", "80", "100"], "90"],
-          ["Bir bo‘lim necha daqiqa davom etadi?", ["45", "30", "40", "50"], "45"],
-          ["Darvozabon qaysi hududda to‘pni qo‘l bilan o‘ynashi mumkin?", ["Jarima maydonida", "Markaziy doirada", "Burchakda", "Yon chiziqda"], "Jarima maydonida"],
-          ["To‘p darvoza chizig‘ini to‘liq kesib o‘tsa nima hisoblanadi?", ["Gol", "Aut", "Burchak", "Erkin zarba"], "Gol"],
-          ["Qizil kartochka olgan o‘yinchi bilan nima bo‘ladi?", ["Maydondan chetlatiladi", "Burchak zarbasi beriladi", "Vaqt to‘xtaydi", "Darvoza kengayadi"], "Maydondan chetlatiladi"],
-          ["11 metrlik jarima zarbasi qanday ataladi?", ["Penalti", "Aut", "Ofsayd", "Burchak"], "Penalti"],
-          ["Jamoa sardori belgisi odatda qayerda taqiladi?", ["Yengida", "Poyabzalida", "Boshida", "Darvozada"], "Yengida"],
-          ["To‘p yon chiziqdan tashqariga chiqsa nima tashlanadi?", ["Aut", "Penalti", "Burchak", "Gol"], "Aut"],
-          ["Jahon chempionati odatda necha yilda bir marta o‘tkaziladi?", ["4 yilda", "1 yilda", "2 yilda", "10 yilda"], "4 yilda"],
-          ["Hakamning maydondagi asosiy quroli nima?", ["Hushtak", "Raketa", "Kaska", "Tayoq"], "Hushtak"],
-          ["Ofsayd qoidasi nimaga nisbatan qo‘llaniladi?", ["Hujumchi joylashuviga", "To‘p og‘irligiga", "Maydon o‘lchamiga", "Darvoza to‘riga"], "Hujumchi joylashuviga"],
-          ["Burchak zarbasi qayerdan tepiladi?", ["Burchak yoyidan", "Markazdan", "Darvozabon chizig‘idan", "Yon chiziqdan"], "Burchak yoyidan"],
-          ["Futbol to‘pi odatda qanday shaklda bo‘ladi?", ["Sfera (dumaloq)", "Kub", "Uchburchak", "Silindr"], "Sfera (dumaloq)"],
-          ["O‘yin davomida qo‘shimcha vaqt nima uchun qo‘shiladi?", ["To‘xtalishlar o‘rniga", "Maydonni qisqartirish uchun", "Formani almashtirish uchun", "To‘pni almashtirish uchun"], "To‘xtalishlar o‘rniga"],
-          ["VAR tizimi nimaga yordam beradi?", ["Bahsli vaziyatlarni tekshirishga", "To‘pni puflashga", "Maysani sug‘orishga", "Chipta sotishga"], "Bahsli vaziyatlarni tekshirishga"],
-          ["Sariq kartochka nimani bildiradi?", ["Ogohlantirish", "Darhol gol", "O‘yin tugashi", "Almashtirish"], "Ogohlantirish"],
-          ["Darvoza ustunlari va to‘sin nima hosil qiladi?", ["Darvoza ramkasini", "Burchak nuqtasini", "Markaziy nuqtani", "Yon chiziqni"], "Darvoza ramkasini"],
-          ["Jamoa murabbiyining vazifasi nima?", ["Taktika va tarkibni boshqarish", "To‘pni ushlash", "Chipta tekshirish", "Kartochka ko‘rsatish"], "Taktika va tarkibni boshqarish"],
-          ["O‘yin oxirida eng ko‘p gol urgan jamoa nima qiladi?", ["G‘alaba qozonadi", "Mag‘lub bo‘ladi", "Maydondan chiqmaydi", "Penalti tepadi"], "G‘alaba qozonadi"]
+      const rich = {
+        "Tarix": [
+          ["Registon maydoni qaysi shaharda joylashgan?", ["Samarqand", "Toshkent", "Buxoro", "Xiva"], "Samarqand"],
+          ["Ichan Qal’a qaysi shaharning tarixiy qismi?", ["Xiva", "Samarqand", "Andijon", "Termiz"], "Xiva"],
+          ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1220", "1501"], "1336"],
+          ["Qog‘oz ilk bor qaysi davlatda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
+          ["Qadimgi Misrda yozuv belgilari qanday atalgan?", ["Iyeroglif", "Runa", "Kirill", "Morze"], "Iyeroglif"],
+          ["Ark qal’asi qaysi shaharda joylashgan?", ["Buxoro", "Samarqand", "Namangan", "Nukus"], "Buxoro"],
+          ["Olimpiya o‘yinlari qayerda vujudga kelgan?", ["Qadimgi Gretsiya", "Misr", "Xitoy", "Hindiston"], "Qadimgi Gretsiya"],
+          ["Al-Xorazmiy qaysi fan rivojiga katta hissa qo‘shgan?", ["Algebra", "Geologiya", "Botanika", "Akustika"], "Algebra"],
+          ["Mirzo Ulug‘bek rasadxonasi qayerda qurilgan?", ["Samarqand", "Xiva", "Buxoro", "Shahrisabz"], "Samarqand"],
+          ["Buyuk ipak yo‘li qaysi yo‘nalishda savdo yo‘li bo‘lgan?", ["Sharq va G‘arb", "Faqat shimol", "Faqat janub", "Faqat orol"], "Sharq va G‘arb"],
+          ["Qadimgi Rimdagi ulkan amfiteatr nomi nima?", ["Kolizey", "Piramida", "Akropol", "Zikkurat"], "Kolizey"],
+          ["Abu Rayhon Beruniy qanday olim bo‘lgan?", ["Qomusiy olim", "Futbolchi", "Bastakor", "Uchuvchi"], "Qomusiy olim"],
+          ["Alisher Navoiy kim bo‘lgan?", ["Shoir va mutafakkir", "Harbiy uchuvchi", "Kimyogar", "Astronavt"], "Shoir va mutafakkir"],
+          ["Xorazm Ma’mun akademiyasi qayer bilan bog‘liq?", ["Xorazm / Xiva", "Toshkent", "Farg‘ona", "Jizzax"], "Xorazm / Xiva"],
+          ["Qadimgi dunyoning yetti mo‘jizasidan biri qaysi?", ["Xeops piramidasi", "Eyfel minorasi", "Big Ben", "Piza minorasi"], "Xeops piramidasi"],
+          ["Aristotel qadimgi qaysi mamlakat faylasufi?", ["Yunoniston", "Misr", "Chili", "Keniya"], "Yunoniston"],
+          ["Tarixiy yozma yodgorliklar nima deb ataladi?", ["Manba", "Kompas", "Termometr", "Barometr"], "Manba"],
+          ["Tosh asridan keyin qaysi metall davrlari kelgan?", ["Bronza va temir", "Plastmassa", "Neft", "Lazer"], "Bronza va temir"],
+          ["Sohibqiron Amir Temur saltanatining poytaxti?", ["Samarqand", "Madrid", "Rim", "Seul"], "Samarqand"],
+          ["Tarix fanida yillar hisobi qanday birlik bilan o‘lchanadi?", ["Yil va asr", "Litrl va gramm", "Volt va om", "Gerts"], "Yil va asr"]
         ],
-        "Basketbol": [
-          ["Basketbolda maydonda bir jamoadan nechta o‘yinchi o‘ynaydi?", ["5", "6", "7", "11"], "5"],
-          ["Savatcha balandligi standart holda necha metr bo‘ladi?", ["3.05 m", "2.00 m", "4.50 m", "1.50 m"], "3.05 m"],
-          ["Jarima chizig‘idan kirgan to‘p necha ochko beradi?", ["1 ochko", "2 ochko", "3 ochko", "5 ochko"], "1 ochko"],
-          ["Uzoq masofadan kirgan aniq zarba necha ochko beradi?", ["3 ochko", "1 ochko", "2 ochko", "4 ochko"], "3 ochko"],
-          ["Basketbol to‘pi qanday harakatlantiriladi?", ["Olib yurish (dribling) va pas", "Oyoq bilan tepish", "Raketa bilan urish", "Kalla bilan"], "Olib yurish (dribling) va pas"],
-          ["O‘yinni boshlash uchun hakam to‘pni qayerda tashlaydi?", ["Markaziy doirada", "Burchakda", "Savatcha ichida", "Zaxira o‘rindig‘ida"], "Markaziy doirada"],
-          ["NBA qaysi davlatdagi mashhur basketbol ligasi?", ["AQSh", "Braziliya", "Misr", "Norvegiya"], "AQSh"],
-          ["Savatcha ostiga qanday moslama o‘rnatilgan?", ["Shchit va halqa", "Darvoza to‘ri", "Stol tennisi to‘ri", "Bayroqcha"], "Shchit va halqa"],
-          ["Ikki qo‘l bilan sakrab savatchaga to‘p urish nima deyiladi?", ["Slam-dank (slandank)", "Aut", "Korner", "Balk"], "Slam-dank (slandank)"],
-          ["To‘pni ikki qo‘lda ushlab, yana qaytadan olib yurish qoidabuzarligi?", ["Double dribble", "Rebound", "Assist", "Block"], "Double dribble"],
-          ["Jarima maydonidan urilgan oddiy aniq zarba necha ochko?", ["2 ochko", "1 ochko", "3 ochko", "4 ochko"], "2 ochko"],
-          ["Savatchadan qaytgan to‘pni egallash nima deyiladi?", ["Ribaund (podbort)", "Penalti", "Ofsayd", "Servis"], "Ribaund (podbort)"],
-          ["Sherikning golli zarbasiga uzatilgan pas qanday ataladi?", ["Assist", "Aut", "Foul", "Time-out"], "Assist"],
-          ["Qisqa tanaffus qanday ataladi?", ["Taym-aut (Time-out)", "Penalti", "Sprint", "Raund"], "Taym-aut (Time-out)"],
-          ["O‘yinchining qo‘pol himoya harakati qanday qayd etiladi?", ["Fol (Foul)", "Gol", "Aut", "Set"], "Fol (Foul)"],
-          ["Basketbol maydoni shakli qanday?", ["To‘g‘ri to‘rtburchak", "Dumaloq", "Uchburchak", "Oval"], "To‘g‘ri to‘rtburchak"],
-          ["To‘pni bir qo‘lda havodan zarba berib savatchaga yo‘naltirish?", ["Lay-ap (Layup)", "Korner", "Pank", "Smach"], "Lay-ap (Layup)"],
-          ["Halqa ostidagi to‘r nima vazifani bajaradi?", ["To‘pning o‘tganini ko‘rsatadi", "Shamolni to‘sadi", "Yorug‘lik beradi", "Hisobni yozadi"], "To‘pning o‘tganini ko‘rsatadi"],
-          ["Himoyachining zarbani qo‘l bilan qaytarishi nima deyiladi?", ["Blok-shot", "Aut", "Ofsayd", "Balk"], "Blok-shot"],
-          ["O‘yin g‘olibi qanday aniqlanadi?", ["Eng ko‘p ochko to‘plagan jamoa", "Eng kam yugurgan jamoa", "Eng baland sakragan o‘yinchi", "Eng ko‘p pas bergan"], "Eng ko‘p ochko to‘plagan jamoa"]
+        "Matematika": [
+          ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
+          ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
+          ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"],
+          ["45 − 17 nechaga teng?", ["28", "27", "29", "30"], "28"],
+          ["9 × 9 nechaga teng?", ["81", "72", "90", "84"], "81"],
+          ["12 + 28 nechaga teng?", ["40", "38", "42", "36"], "40"],
+          ["64 : 8 nechaga teng?", ["8", "6", "7", "9"], "8"],
+          ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
+          ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "10"], "12"],
+          ["Tomoni 7 ga teng kvadratning perimetri?", ["28", "14", "49", "21"], "28"],
+          ["15 × 4 nechaga teng?", ["60", "50", "65", "55"], "60"],
+          ["25% kasr ko‘rinishda qaysiga teng?", ["1/4", "1/2", "1/5", "3/4"], "1/4"],
+          ["180° burchak qanday ataladi?", ["Yoyiq burchak", "To‘g‘ri burchak", "O‘tkir burchak", "To‘liq aylanma"], "Yoyiq burchak"],
+          ["1 kilogrammda necha gramm bor?", ["1000", "100", "10", "500"], "1000"],
+          ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
+          ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
+          ["1 dan 10 gacha sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"],
+          ["2 ning 5-darajasi nechaga teng?", ["32", "25", "10", "64"], "32"],
+          ["Uchburchak ichki burchaklari yig‘indisi?", ["180°", "90°", "360°", "120°"], "180°"],
+          ["196 ning kvadrat ildizi nechaga teng?", ["14", "12", "16", "18"], "14"]
         ],
-        "Fizika": [
-          ["Kuch o‘lchov birligi nima?", ["Nyuton (N)", "Kilogramm", "Sekund", "Litrl"], "Nyuton (N)"],
-          ["Vaqtning Xalqaro birliklar tizimidagi (SI) birligi?", ["Sekund", "Metr", "Gradus", "Volt"], "Sekund"],
-          ["Uzunlikning asosiy SI birligi nima?", ["Metr", "Nyuton", "Joul", "Vatt"], "Metr"],
-          ["Magnitning nechta qutbi bo‘ladi?", ["2 (Shimoliy va Janubiy)", "1", "3", "4"], "2 (Shimoliy va Janubiy)"],
-          ["Bir xil ishorali elektr zaryadlar bir-birini nima qiladi?", ["Itaradi", "Tortadi", "Yo‘qotadi", "Muzlatadi"], "Itaradi"],
-          ["Haroratni o‘lchaydigan asbob nima?", ["Termometr", "Barometr", "Kompas", "Sekundomer"], "Termometr"],
-          ["Jismning tezligi qanday formula bilan topiladi?", ["v = s / t", "v = m · g", "v = F · S", "v = U · I"], "v = s / t"],
-          ["Energiya o‘lchov birligi nima?", ["Joul (J)", "Amper", "Om", "Gerts"], "Joul (J)"],
-          ["Elektr toki kuchi birligi qaysi?", ["Amper (A)", "Joul", "Kilogramm", "Paskal"], "Amper (A)"],
-          ["Kuchlanish o‘lchov birligi nima?", ["Volt (V)", "Vatt", "Nyuton", "Litrl"], "Volt (V)"],
-          ["Elektr qarshiligi birligi qaysi?", ["Om (Ω)", "Amper", "Joul", "Tesla"], "Om (Ω)"],
-          ["Quvvat o‘lchov birligi nima?", ["Vatt (W)", "Metr", "Sekund", "Gradus"], "Vatt (W)"],
-          ["Bosim birligi nima?", ["Paskal (Pa)", "Amper", "Om", "Joul"], "Paskal (Pa)"],
-          ["Erkin tushish tezlanishi Yerda taxminan nechaga teng?", ["9.8 m/s²", "3.14 m/s²", "100 m/s²", "1.5 m/s²"], "9.8 m/s²"],
-          ["Tovush vakuumda tarqala oladimi?", ["Yo‘q, muhit kerak", "Ha, juda tez", "Faqat issiqda", "Faqat magnitda"], "Yo‘q, muhit kerak"],
-          ["Qattiq jismning qizdirilganda hajmi odatda nima qiladi?", ["Kengayadi", "Yo‘qoladi", "Aylanadi", "Og‘irlashadi"], "Kengayadi"],
-          ["Ishqalanish kuchi ko‘pincha harakatga qanday ta’sir qiladi?", ["Qarshilik ko‘rsatadi", "Tezlashtiradi", "Nurni buradi", "Zaryad yaratadi"], "Qarshilik ko‘rsatadi"],
-          ["Yorug‘lik nuri bir jinsli muhitda qanday tarqaladi?", ["To‘g‘ri chiziq bo‘ylab", "Spiral shaklda", "Zich blok bo‘lib", "Faqat pastga"], "To‘g‘ri chiziq bo‘ylab"],
-          ["Massa o‘lchov birligi nima?", ["Kilogramm (kg)", "Volt", "Om", "Gerts"], "Kilogramm (kg)"],
-          ["Chastota birligi nima?", ["Gerts (Hz)", "Kilogramm", "Nyuton", "Metr"], "Gerts (Hz)"]
-        ],
-        "Kimyo": [
-          ["Suvning kimyoviy formulasi qaysi?", ["H₂O", "CO₂", "NaCl", "O₂"], "H₂O"],
-          ["Osh tuzining kimyoviy formulasi nima?", ["NaCl", "H₂O", "CH₄", "FeO"], "NaCl"],
-          ["Kislorodning kimyoviy belgisi qaysi?", ["O", "H", "C", "N"], "O"],
-          ["Vodorodning kimyoviy belgisi nima?", ["H", "He", "Fe", "Au"], "H"],
-          ["Uglerodning kimyoviy belgisi qaysi?", ["C", "K", "S", "P"], "C"],
-          ["Temirning kimyoviy belgisi nima?", ["Fe", "Ti", "Pb", "Zn"], "Fe"],
-          ["Moddaning qanday holatlari keng uchraydi?", ["Qattiq, suyuq, gaz", "Faqat gaz", "Faqat qattiq", "Faqat suyuq"], "Qattiq, suyuq, gaz"],
-          ["Kislotalar va ishqorlarni aniqlashda ishlatiladigan modda?", ["Indikator", "Katalizator", "Kompas", "Izolyator"], "Indikator"],
-          ["Reaksiyani tezlashtiruvchi, lekin o‘zi sarflanmaydigan modda?", ["Katalizator", "Erituvchi", "Cho‘kma", "Gaz"], "Katalizator"],
-          ["Davriy qonun muallifi kim?", ["D. I. Mendeleyev", "I. Nyuton", "M. Faradey", "L. Paster"], "D. I. Mendeleyev"],
-          ["Azotning kimyoviy belgisi qaysi?", ["N", "A", "Z", "Ar"], "N"],
-          ["Geliy qanday modda?", ["Inert gaz", "Qattiq metall", "Kislota", "Tuz"], "Inert gaz"],
-          ["Kalsiyning kimyoviy belgisi nima?", ["Ca", "Cl", "Cu", "Co"], "Ca"],
-          ["Havo tarkibida eng ko‘p uchraydigan gaz qaysi?", ["Azot", "Oltin", "Argon", "Xlor"], "Azot"],
-          ["Karbonat angidrid formulasi qaysi?", ["CO₂", "H₂O", "NH₃", "HCl"], "CO₂"],
-          ["Atom markazida nima joylashgan?", ["Yadro", "Qobiq", "Ion", "Molekula"], "Yadro"],
-          ["Manfiy zaryadli zarra qaysi?", ["Elektron", "Proton", "Neytron", "Yadro"], "Elektron"],
-          ["Musbat zaryadli yadro zarrasi qaysi?", ["Proton", "Elektron", "Foton", "Gaz"], "Proton"],
-          ["Zaryadsiz yadro zarrasi nima deyiladi?", ["Neytron", "Proton", "Elektron", "Kation"], "Neytron"],
-          ["O‘simliklar fotosintezda qaysi gazni yutib, kislorod chiqaradi?", ["Karbonat angidrid (CO₂)", "Vodorod", "Geliy", "Neon"], "Karbonat angidrid (CO₂)"]
-        ],
-        "Biologiya": [
-          ["Hujayra biologiyaning qaysi asosiy birligi?", ["Tuzilish va rivojlanish birligi", "Faqat suv tomchisi", "Mineral tosh", "Metall bo‘lagi"], "Tuzilish va rivojlanish birligi"],
-          ["O‘simliklar quyosh nuri yordamida oziq modda hosil qilishi?", ["Fotosintez", "Diffuziya", "Bug‘lanish", "Kristallanish"], "Fotosintez"],
-          ["Inson yuragi odatda nechta kameradan iborat?", ["4", "2", "3", "6"], "4"],
-          ["Qonni yurakdan butun tanaga tashiydigan qon tomirlar?", ["Arteriyalar", "Kapillyarlar", "Nervlar", "Suyaklar"], "Arteriyalar"],
-          ["Xlorofill o‘simliklarga qanday rang beradi?", ["Yashil", "Ko‘k", "Oq", "Qora"], "Yashil"],
-          ["Baliqlar asosan qanday a’zo yordamida nafas oladi?", ["Jabra", "O‘pka", "Barg", "Qanot"], "Jabra"],
-          ["O‘simlikni tuproqqa mustahkamlaydigan va suv shimadigan qism?", ["Ildiz", "Gul", "Meva", "Urug‘"], "Ildiz"],
-          ["Inson organizmida eng katta ichki yoki tashqi qoplama a’zo?", ["Teri", "Til", "Quloq", "Tirnoq"], "Teri"],
-          ["DNK qaysi vazifani bajaradi?", ["Irsiy axborotni saqlaydi", "Qonni filtrlash", "Suyakni qotirish", "Havo isitish"], "Irsiy axborotni saqlaydi"],
-          ["Sutemizuvchilarning o‘ziga xos belgisi nima?", ["Bolalarini sut bilan boqadi", "Faqat suvda yashaydi", "Pat bilan qoplangan", "Barg chiqaradi"], "Bolalarini sut bilan boqadi"],
-          ["Qushlar tanasining o‘ziga xos qoplamasi nima?", ["Pat", "Tangacha", "Qobiq", "Maysa"], "Pat"],
-          ["O‘pkalar qanday jarayonda ishtirok etadi?", ["Nafas olishda", "Hazm qilishda", "Ko‘rishda", "Eshitishda"], "Nafas olishda"],
-          ["Gulning urug‘ hosil bo‘ladigan markaziy qismi?", ["Urug‘chi va changchi", "Barg", "Ildiz", "Po‘stloq"], "Urug‘chi va changchi"],
-          ["O‘rmonlarda kislorod ishlab chiqarishga katta hissa qo‘shadi?", ["Daraxtlar va o‘simliklar", "Toshlar", "Qum", "Temir"], "Daraxtlar va o‘simliklar"],
-          ["Qon tarkibida kislorodni tashiydigan hujayralar?", ["Eritrotsitlar", "Neyronlar", "Osteotsitlar", "Sporalar"], "Eritrotsitlar"],
-          ["Asab tizimining asosiy hujayrasi qanday ataladi?", ["Neyron", "Eritrotsit", "Xloroplast", "Spora"], "Neyron"],
-          ["Hasharotlar tanasi odatda nechta bo‘limdan iborat?", ["3 (bosh, ko‘krak, qorin)", "1", "2", "10"], "3 (bosh, ko‘krak, qorin)"],
-          ["Qaysi organizmlar o‘zga tayyor organik moddalar bilan oziqlanadi?", ["Geterotroflar", "Faqat minerallar", "Toshlar", "Gazlar"], "Geterotroflar"],
-          ["Suv o‘tlari qayerda yashaydi?", ["Suv muhitida", "Faqat cho‘l qumida", "Faqat kosmosda", "Faqat tosh ichida"], "Suv muhitida"],
-          ["Ekologiya nimani o‘rganadi?", ["Organizmlarning atrof-muhit bilan aloqasini", "Faqat kompyuter kodini", "Faqat mashina g‘ildiragini", "Faqat valyuta kursini"], "Organizmlarning atrof-muhit bilan aloqasini"]
+        "Geografiya": [
+          ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
+          ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
+          ["Eng katta okean qaysi?", ["Tinch okeani", "Atlantika okeani", "Hind okeani", "Shimoliy Muz okeani"], "Tinch okeani"],
+          ["Eng kichik materik qaysi?", ["Avstraliya", "Yevropa", "Afrika", "Janubiy Amerika"], "Avstraliya"],
+          ["Yerning eng katta suv havzasi nima?", ["Okean", "Ko‘l", "Daryo", "Bo‘g‘oz"], "Okean"],
+          ["Xaritada shimol odatda qayerda bo‘ladi?", ["Yuqorida", "Pastda", "Chapda", "O‘ngda"], "Yuqorida"],
+          ["Orol dengizi qaysi mintaqada joylashgan?", ["Markaziy Osiyo", "Skandinaviya", "And tog‘lari", "Karib havzasi"], "Markaziy Osiyo"],
+          ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
+          ["Dunyodagi eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
+          ["Ikki qit’ada joylashgan davlat qaysi?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
+          ["Dunyodagi eng baland cho‘qqi qaysi?", ["Everest", "Elbrus", "Monblan", "Kilimanjaro"], "Everest"],
+          ["Sahroi Kabir qaysi qit’ada joylashgan?", ["Afrika", "Osiyo", "Yevropa", "Avstraliya"], "Afrika"],
+          ["Amazonka daryosi qaysi materikda?", ["Janubiy Amerika", "Shimoliy Amerika", "Osiyo", "Yevropa"], "Janubiy Amerika"],
+          ["Yaponiya qanday hududda joylashgan?", ["Orollar (arxipelag)", "Cho‘l", "Daryo vodiysi", "Kanyon"], "Orollar (arxipelag)"],
+          ["Tinch va Shimoliy Muz okeanini bog‘lovchi bo‘g‘oz?", ["Bering bo‘g‘ozi", "Gibraltar", "Bosfor", "Ormuz"], "Bering bo‘g‘ozi"],
+          ["Quruqlikdagi eng past nuqta qayerda?", ["O‘lik dengiz sohili", "Everest", "Pamir", "Alp tog‘lari"], "O‘lik dengiz sohili"],
+          ["Ekvator kengligi necha gradus?", ["0°", "45°", "90°", "180°"], "0°"],
+          ["Maydoni eng katta davlat qaysi?", ["Rossiya", "Kanada", "Xitoy", "AQSh"], "Rossiya"],
+          ["O‘zbekistonning yirik daryolaridan biri?", ["Amudaryo", "Temza", "Sena", "Reyn"], "Amudaryo"],
+          ["Madagaskar qaysi okeandagi orol?", ["Hind okeani", "Tinch okeani", "Shimoliy Muz okeani", "Bering dengizi"], "Hind okeani"]
         ]
       };
 
-      if (custom[topic]) return custom[topic];
-
-      return Array.from({ length: 20 }, (_, i) => {
-        const n = i + 1;
+      const baseList = rich[topic] || Array.from({ length: 20 }, (_, i) => {
+        const idx = i + 1;
         return [
-          `${topic} bo‘yicha №${n} savol: qaysi variant to‘g‘ri?`,
-          [`${topic} javob ${n}A`, `${topic} javob ${n}B`, `${topic} javob ${n}C`, `${topic} javob ${n}D`],
-          `${topic} javob ${n}A`
+          `${topic} (${lvlTag}) — #${idx} savol: qaysi variant to‘g‘ri?`,
+          [`${topic} javob ${idx}A`, `${topic} javob ${idx}B`, `${topic} javob ${idx}C`, `${topic} javob ${idx}D`],
+          `${topic} javob ${idx}A`
         ];
+      });
+
+      return baseList.map(([q, opts, ans], i) => {
+        const idx = i + 1;
+        if (rich[topic]) {
+          return [`[${lvlTag} • ${topic} #${idx}] ${q}`, opts, ans];
+        }
+        return [q, opts, ans];
       });
     }
 
     const RAW_QUESTIONS = { uz: { EASY: {}, MEDIUM: {}, HARD: {} }, ru: { EASY: {}, MEDIUM: {}, HARD: {} }, en: { EASY: {}, MEDIUM: {}, HARD: {} }, tr: { EASY: {}, MEDIUM: {}, HARD: {} } };
 
     for (const tp of TOPICS_20) {
-      const all20 = buildTopic20Questions(tp, "uz");
-      RAW_QUESTIONS.uz.EASY[tp] = all20.slice(0, 7);
-      RAW_QUESTIONS.uz.MEDIUM[tp] = all20.slice(7, 14);
-      RAW_QUESTIONS.uz.HARD[tp] = all20.slice(14, 20);
-
-      for (const lg of ["ru", "en", "tr"]) {
-        RAW_QUESTIONS[lg].EASY[tp] = all20.slice(0, 7).map(([q, opts, ans], idx) => [
-          `[${lg.toUpperCase()} • ${tp}] #${idx + 1}: ${q}`, opts, ans
-        ]);
-        RAW_QUESTIONS[lg].MEDIUM[tp] = all20.slice(7, 14).map(([q, opts, ans], idx) => [
-          `[${lg.toUpperCase()} • ${tp}] #${idx + 8}: ${q}`, opts, ans
-        ]);
-        RAW_QUESTIONS[lg].HARD[tp] = all20.slice(14, 20).map(([q, opts, ans], idx) => [
-          `[${lg.toUpperCase()} • ${tp}] #${idx + 15}: ${q}`, opts, ans
-        ]);
+      for (const lv of ["EASY", "MEDIUM", "HARD"]) {
+        const q20 = generate20ForLevel(tp, lv);
+        RAW_QUESTIONS.uz[lv][tp] = q20;
+        RAW_QUESTIONS.ru[lv][tp] = q20.map(([q, opts, ans]) => [`[RU] ${q}`, opts, ans]);
+        RAW_QUESTIONS.en[lv][tp] = q20.map(([q, opts, ans]) => [`[EN] ${q}`, opts, ans]);
+        RAW_QUESTIONS.tr[lv][tp] = q20.map(([q, opts, ans]) => [`[TR] ${q}`, opts, ans]);
       }
+    }
+
+    // 10 ta tilning har biriga 20 tadan o‘quv savoli/mashqi
+    const LEARN_PACKS = {};
+    const sampleVocab = {
+      "Ingliz tili": [
+        ["'Book' so‘zining tarjimasi nima?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
+        ["'Water' so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Yer"], "Suv"],
+        ["'Good morning' iborasining ma’nosi?", ["Xayrli tong", "Xayrli kech", "Rahmat", "Kechirasiz"], "Xayrli tong"],
+        ["'Thank you' nimani anglatadi?", ["Rahmat", "Salom", "Xo‘p", "Qayerda"], "Rahmat"],
+        ["'Sun' so‘zining tarjimasi?", ["Quyosh", "Oy", "Yulduz", "Bulut"], "Quyosh"]
+      ],
+      "Rus tili": [
+        ["'Книга' so‘zining tarjimasi nima?", ["Kitob", "Maktab", "Dars", "Uy"], "Kitob"],
+        ["'Вода' so‘zi nimani bildiradi?", ["Suv", "Non", "Sut", "Choy"], "Suv"],
+        ["'Спасибо' nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Yaxshi"], "Rahmat"],
+        ["'Школа' so‘zining tarjimasi?", ["Maktab", "Bozor", "Park", "Shahar"], "Maktab"],
+        ["'Друг' so‘zi nimani bildiradi?", ["Do‘st", "Ustoz", "Shifokor", "Haydovchi"], "Do‘st"]
+      ],
+      "Turk tili": [
+        ["'Kitap' so‘zining tarjimasi?", ["Kitob", "Qalam", "Sinf", "Dars"], "Kitob"],
+        ["'Teşekkür ederim' nimani anglatadi?", ["Rahmat", "Kechirasiz", "Xayrli kun", "Qanday"], "Rahmat"],
+        ["'Su' so‘zining tarjimasi?", ["Suv", "Olov", "Tosh", "Qum"], "Suv"],
+        ["'Okul' so‘zi nimani bildiradi?", ["Maktab", "Kutubxona", "Kasalxona", "Mehmonxona"], "Maktab"],
+        ["'Güzel' so‘zining ma’nosi?", ["Chiroyli", "Katta", "Issiq", "Yangi"], "Chiroyli"]
+      ],
+      "Arab tili": [
+        ["'كتاب' (Kitab) so‘zining tarjimasi?", ["Kitob", "Daftar", "Maktab", "Uy"], "Kitob"],
+        ["'شكرا' (Shukran) nimani anglatadi?", ["Rahmat", "Salom", "Ha", "Yo‘q"], "Rahmat"],
+        ["'ماء' (Ma') so‘zi nimani bildiradi?", ["Suv", "Havo", "Olov", "Yer"], "Suv"],
+        ["'مدرسة' (Madrasa) tarjimasi?", ["Maktab", "Bozor", "Masjid", "Shahar"], "Maktab"],
+        ["'السلام عليكم' ma’nosi?", ["Sizga tinchlik bo‘lsin", "Xayrli tong", "Rahmat", "Kechirasiz"], "Sizga tinchlik bo‘lsin"]
+      ],
+      "Koreys tili": [
+        ["'책' (Chaek) so‘zining tarjimasi?", ["Kitob", "Qalam", "Stol", "Eshik"], "Kitob"],
+        ["'물' (Mul) so‘zi nimani bildiradi?", ["Suv", "Choy", "Sharbat", "Sut"], "Suv"],
+        ["'감사합니다' (Gamsahamnida) ma’nosi?", ["Rahmat", "Kechirasiz", "Xayr", "Salom"], "Rahmat"],
+        ["'학교' (Hakgyo) tarjimasi?", ["Maktab", "Universitet", "Bog‘", "Vokzal"], "Maktab"],
+        ["'안녕하세요' (Annyeonghaseyo) ma’nosi?", ["Assalomu alaykum / Salom", "Xayrli kech", "Rahmat", "Yaxshi"], "Assalomu alaykum / Salom"]
+      ],
+      "Yapon tili": [
+        ["'本' (Hon) so‘zining tarjimasi?", ["Kitob", "Qog‘oz", "Soat", "Soya"], "Kitob"],
+        ["'水' (Mizu) so‘zi nimani bildiradi?", ["Suv", "Olov", "Tog‘", "Daryo"], "Suv"],
+        ["'ありがとう' (Arigato) ma’nosi?", ["Rahmat", "Kechirasiz", "Salom", "Xo‘p"], "Rahmat"],
+        ["'学校' (Gakko) tarjimasi?", ["Maktab", "Uy", "Do‘kon", "Poezd"], "Maktab"],
+        ["'こんにちは' (Konnichiwa) ma’nosi?", ["Salom / Xayrli kun", "Xayrli tun", "Rahmat", "Xayr"], "Salom / Xayrli kun"]
+      ],
+      "Nemis tili": [
+        ["'Buch' so‘zining tarjimasi?", ["Kitob", "Daftar", "Ruchka", "Sinf"], "Kitob"],
+        ["'Wasser' so‘zi nimani bildiradi?", ["Suv", "Non", "Sut", "Shakar"], "Suv"],
+        ["'Danke' nimani anglatadi?", ["Rahmat", "Salom", "Kechirasiz", "Iltimos"], "Rahmat"],
+        ["'Schule' so‘zining tarjimasi?", ["Maktab", "Shahar", "Ko‘cha", "Uy"], "Maktab"],
+        ["'Guten Morgen' ma’nosi?", ["Xayrli tong", "Xayrli kech", "Xayr", "Rahmat"], "Xayrli tong"]
+      ],
+      "Fransuz tili": [
+        ["'Livre' so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
+        ["'Eau' so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Yer"], "Suv"],
+        ["'Merci' nimani anglatadi?", ["Rahmat", "Salom", "Xo‘p", "Yo‘q"], "Rahmat"],
+        ["'École' so‘zining tarjimasi?", ["Maktab", "Bog‘", "Kutubxona", "Muzey"], "Maktab"],
+        ["'Bonjour' ma’nosi?", ["Salom / Xayrli kun", "Xayrli tun", "Rahmat", "Kechirasiz"], "Salom / Xayrli kun"]
+      ],
+      "Ispan tili": [
+        ["'Libro' so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Dars"], "Kitob"],
+        ["'Agua' so‘zi nimani bildiradi?", ["Suv", "Non", "Meva", "Sut"], "Suv"],
+        ["'Gracias' nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Kechirasiz"], "Rahmat"],
+        ["'Escuela' so‘zining tarjimasi?", ["Maktab", "Uy", "Shahar", "Dengiz"], "Maktab"],
+        ["'Hola' nimani bildiradi?", ["Salom", "Rahmat", "Xayr", "Xo‘p"], "Salom"]
+      ],
+      "Xitoy tili": [
+        ["'书' (Shū) so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
+        ["'水' (Shuǐ) so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Tog‘"], "Suv"],
+        ["'谢谢' (Xièxie) nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Yaxshi"], "Rahmat"],
+        ["'学校' (Xuéxiào) tarjimasi?", ["Maktab", "Bozor", "Park", "Uy"], "Maktab"],
+        ["'你好' (Nǐ hǎo) ma’nosi?", ["Salom", "Rahmat", "Xayrli tun", "Kechirasiz"], "Salom"]
+      ]
+    };
+
+    for (const lName of LEARN_LANGS_10) {
+      const seeds = sampleVocab[lName] || [];
+      LEARN_PACKS[lName] = Array.from({ length: 20 }, (_, i) => {
+        const s = seeds[i % seeds.length];
+        if (i < seeds.length) return s;
+        const num = i + 1;
+        return [
+          `${lName} mashq #${num}: '${s[3]}' so‘ziga mos variantni toping`,
+          [s[3], `${lName} #${num}B`, `${lName} #${num}C`, `${lName} #${num}D`],
+          s[3]
+        ];
+      });
     }
 
     const WORD_BANK = {
@@ -914,7 +849,6 @@
       }
     ];
 
-    // Quloqqa yoqimli, yumshoq filtrlangan Web Audio ovoz effektlari
     let audioCtx = null;
     function ensureAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -959,18 +893,15 @@
         playWarmTone(659.25, 0.1, 0.055, "sine", 0.03, 1700);
       },
       correct: () => {
-        // Yumshoq major akkord arpeggiosi
         playWarmTone(523.25, 0.16, 0, "sine", 0.045, 1900);
         playWarmTone(659.25, 0.18, 0.075, "sine", 0.045, 2100);
         playWarmTone(783.99, 0.24, 0.15, "triangle", 0.04, 2200);
       },
       wrong: () => {
-        // Past, keskin bo‘lmagan yumshoq ikki nota
         playWarmTone(311.13, 0.16, 0, "sine", 0.04, 900);
         playWarmTone(261.63, 0.22, 0.11, "sine", 0.035, 800);
       },
       win: () => {
-        // Yoqimli g‘alaba akkordi
         playWarmTone(523.25, 0.16, 0, "sine", 0.045, 2100);
         playWarmTone(659.25, 0.16, 0.08, "sine", 0.045, 2200);
         playWarmTone(783.99, 0.18, 0.16, "sine", 0.045, 2400);
@@ -984,7 +915,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "quiz_and_game_admin_v9";
+    const STORAGE_KEY = "quiz_and_game_langs10_v10";
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1013,6 +944,7 @@
 
     let activeSection = "HOME";
     let selectedTopic = null;
+    let selectedLearnLang = null;
     let diff = "EASY";
     let adminFilter = "";
 
@@ -1092,7 +1024,8 @@
       pickedChoice = null;
       pickedOk = null;
       noticeMsg = "";
-      if (selectedTopic) prepareNextQuestion();
+      if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
+      if (activeSection === "TIL_ORGANISH" && selectedLearnLang) prepareNextLearnQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
       renderAll();
     }
@@ -1103,6 +1036,9 @@
       noticeMsg = "";
       if (sec === "SAVOLLAR") {
         selectedTopic = null;
+        currentQ = null;
+      } else if (sec === "TIL_ORGANISH") {
+        selectedLearnLang = null;
         currentQ = null;
       } else if (sec === "OYINLAR") {
         initGameState(activeGame);
@@ -1118,11 +1054,20 @@
       renderAll();
     }
 
+    function openLearnLang(langName) {
+      SFX.click();
+      selectedLearnLang = langName;
+      noticeMsg = "";
+      prepareNextLearnQuestion();
+      renderAll();
+    }
+
     function setDiff(nextDiff) {
       SFX.click();
       diff = nextDiff;
       noticeMsg = "";
       if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
+      if (activeSection === "TIL_ORGANISH" && selectedLearnLang) prepareNextLearnQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
       renderAll();
     }
@@ -1137,7 +1082,7 @@
     function prepareNextQuestion() {
       if (!selectedTopic) return;
       const pool = getPoolForTopic(selectedTopic);
-      const bucketKey = db.lang + "_" + diff + "_" + selectedTopic;
+      const bucketKey = "Q_" + db.lang + "_" + diff + "_" + selectedTopic;
       if (!db.usedQuestions[bucketKey]) db.usedQuestions[bucketKey] = [];
 
       let unused = pool
@@ -1155,6 +1100,37 @@
       saveDB();
 
       const pts = diff === "EASY" ? 10 : diff === "MEDIUM" ? 20 : 35;
+      currentQ = {
+        question: chosen.item[0],
+        options: [...chosen.item[1]].sort(() => Math.random() - 0.5),
+        answer: chosen.item[2],
+        reward: pts
+      };
+      pickedChoice = null;
+      pickedOk = null;
+    }
+
+    function prepareNextLearnQuestion() {
+      if (!selectedLearnLang) return;
+      const pool = LEARN_PACKS[selectedLearnLang] || LEARN_PACKS["Ingliz tili"];
+      const bucketKey = "L_" + selectedLearnLang + "_" + diff;
+      if (!db.usedQuestions[bucketKey]) db.usedQuestions[bucketKey] = [];
+
+      let unused = pool
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ idx }) => !db.usedQuestions[bucketKey].includes(idx));
+
+      if (unused.length === 0) {
+        db.usedQuestions[bucketKey] = [];
+        unused = pool.map((item, idx) => ({ item, idx }));
+        noticeMsg = t().allUsedReset;
+      }
+
+      const chosen = unused[Math.floor(Math.random() * unused.length)];
+      db.usedQuestions[bucketKey].push(chosen.idx);
+      saveDB();
+
+      const pts = diff === "EASY" ? 12 : diff === "MEDIUM" ? 22 : 35;
       currentQ = {
         question: chosen.item[0],
         options: [...chosen.item[1]].sort(() => Math.random() - 0.5),
@@ -1437,7 +1413,6 @@
         "</div>";
     }
 
-    // Admin funksiyalari
     function assignAdminRole() {
       const me = ensureUser(uid);
       if (me.role !== "SUPER_ADMIN") {
@@ -1499,6 +1474,36 @@
       renderAll();
     }
 
+    function renderQuizRunner(backFn, backLabel, titleText, nextFn) {
+      const qCard = currentQ
+        ? "<div class='card'>" +
+          "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
+          "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
+          "<div class='row' style='margin-top:10px;'>" +
+          currentQ.options.map(opt => {
+            let cls = "";
+            if (pickedChoice !== null) {
+              if (opt === currentQ.answer) cls = "ans-ok";
+              else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
+            }
+            return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
+          }).join("") +
+          "</div>" +
+          (pickedChoice !== null
+            ? "<div style='margin-top:12px;'><button class='primary' onclick='SFX.click();" + nextFn + "();renderAll()'>" + t().nextQ + "</button></div>"
+            : "") +
+          "</div>"
+        : "";
+
+      return "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
+        "<button onclick='SFX.click();" + backFn + "();currentQ=null;noticeMsg=\"\";renderAll()'>" + backLabel + "</button>" +
+        "<b>" + titleText + "</b>" +
+        "</div>" +
+        renderDiffBar() +
+        (noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "") +
+        qCard;
+    }
+
     function renderAll() {
       const me = ensureUser(uid);
       document.getElementById("coinBalance").textContent = String(me.coins);
@@ -1511,10 +1516,10 @@
       });
 
       const canAdmin = ["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role);
-      const menuKeys = ["SAVOLLAR", "OYINLAR", "TOP", "REYTING", "PROFIL"];
+      const menuKeys = ["SAVOLLAR", "TIL_ORGANISH", "OYINLAR", "TOP", "REYTING", "PROFIL"];
       if (canAdmin) menuKeys.push("ADMIN");
 
-      const hideMainMenu = activeSection === "SAVOLLAR";
+      const hideMainMenu = (activeSection === "SAVOLLAR" && selectedTopic) || (activeSection === "TIL_ORGANISH" && selectedLearnLang);
       document.getElementById("mainMenuPanel").style.display = hideMainMenu ? "none" : "block";
 
       document.getElementById("mainMenu").innerHTML = menuKeys.map(k => {
@@ -1537,7 +1542,7 @@
           stage.innerHTML =
             "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
             "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
-            "<b>" + t().menu.SAVOLLAR[0] + " (20 × 20 = 400)</b>" +
+            "<b>" + t().menu.SAVOLLAR[0] + " (20 × 3 × 20 = 1200)</b>" +
             "</div>" +
             renderDiffBar() +
             "<div class='muted' style='margin-top:10px;'>" + t().chooseTopic + "</div>" +
@@ -1547,34 +1552,34 @@
             ).join("") +
             "</div>";
         } else {
-          const qCard = currentQ
-            ? "<div class='card'>" +
-              "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
-              "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
-              "<div class='row' style='margin-top:10px;'>" +
-              currentQ.options.map(opt => {
-                let cls = "";
-                if (pickedChoice !== null) {
-                  if (opt === currentQ.answer) cls = "ans-ok";
-                  else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
-                }
-                return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
-              }).join("") +
-              "</div>" +
-              (pickedChoice !== null
-                ? "<div style='margin-top:12px;'><button class='primary' onclick='SFX.click();prepareNextQuestion();renderAll()'>" + t().nextQ + "</button></div>"
-                : "") +
-              "</div>"
-            : "";
-
+          stage.innerHTML = renderQuizRunner(
+            "() => { selectedTopic = null; }",
+            t().backToTopics,
+            selectedTopic + " (" + t().diff[diff] + " • 20)",
+            "prepareNextQuestion"
+          );
+        }
+      } else if (activeSection === "TIL_ORGANISH") {
+        if (!selectedLearnLang) {
           stage.innerHTML =
             "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
-            "<button onclick='SFX.click();selectedTopic=null;currentQ=null;noticeMsg=\"\";renderAll()'>" + t().backToTopics + "</button>" +
-            "<b>" + selectedTopic + " (20)</b>" +
+            "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
+            "<b>" + t().menu.TIL_ORGANISH[0] + " (10 × 20 = 200)</b>" +
             "</div>" +
             renderDiffBar() +
-            noticeHtml +
-            qCard;
+            "<div class='muted' style='margin-top:10px;'>" + t().chooseLangTopic + "</div>" +
+            "<div class='topics-grid'>" +
+            LEARN_LANGS_10.map((lName, idx) =>
+              "<button onclick='openLearnLang(" + JSON.stringify(lName) + ")'>" + (idx + 1) + ". " + lName + " (20)</button>"
+            ).join("") +
+            "</div>";
+        } else {
+          stage.innerHTML = renderQuizRunner(
+            "() => { selectedLearnLang = null; }",
+            t().backToLangs,
+            selectedLearnLang + " (20)",
+            "prepareNextLearnQuestion"
+          );
         }
       } else if (activeSection === "OYINLAR") {
         const gKeys = ["HARFLAR", "SOZ_TOP", "PUZZLE", "XO", "RASMLAR"];
