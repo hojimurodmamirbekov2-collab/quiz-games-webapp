@@ -3,148 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz & Game</title>
+  <title>Quiz &amp; Game</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #081114;
-      --panel: #0f1e24;
-      --card: #162a32;
-      --primary: #10b981;
-      --secondary: #f59e0b;
-      --info: #0ea5e9;
+      --bg: #081214;
+      --panel: #0e1f24;
+      --card: #152b32;
+      --accent: #10b981;
+      --gold: #f59e0b;
       --ok: #16a34a;
       --bad: #dc2626;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
-    }
-    body.light {
-      --bg: #f4f7f6;
-      --panel: #ffffff;
-      --card: #eef3f2;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.14);
+      --line: rgba(148, 163, 184, 0.2);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    .top {
+    .topbar {
       background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
     }
-    .top-inner {
-      max-width: 880px;
+    .topbar-inner {
+      max-width: 900px;
       margin: 0 auto;
-    }
-    .app-title {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-    .nav-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 18px; font-weight: 900; color: var(--accent); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
-    .nav-pill {
-      padding: 9px 14px;
+    .coin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-weight: 800;
       font-size: 13px;
-      cursor: pointer;
     }
-    .nav-pill.active {
-      background: var(--primary);
-      color: #04130e;
-      border-color: var(--primary);
+    .q-coin {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #1c1202;
+      font-size: 11px;
+      font-weight: 900;
     }
 
-    .container {
-      max-width: 880px;
-      margin: 14px auto;
-      padding: 0 14px 32px;
+    .lang-group { display: flex; gap: 4px; }
+    .lang-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #04130e;
+      border-color: var(--accent);
+    }
+
+    .wrap { max-width: 900px; margin: 14px auto; padding: 0 14px 36px; }
     .panel {
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
     }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .menu-card.active {
+      background: var(--accent);
+      color: #04130e;
+      border-color: var(--accent);
+    }
+    .menu-card .m-title { font-size: 15px; font-weight: 800; display: block; }
+    .menu-card .m-desc { font-size: 12px; opacity: 0.85; margin-top: 3px; display: block; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .muted { color: var(--muted); font-size: 13px; }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 13px;
       margin-top: 10px;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .muted { color: var(--muted); font-size: 13px; }
-
     button {
       cursor: pointer;
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       padding: 9px 13px;
       border-radius: 11px;
       font-weight: 600;
       font-size: 13px;
     }
-    button.accent {
-      background: var(--primary);
+    button.primary {
+      background: var(--accent);
       color: #04130e;
-      border-color: var(--primary);
-      font-weight: 700;
-    }
-    button.amber {
-      background: var(--secondary);
-      color: #1a1102;
-      border-color: var(--secondary);
-      font-weight: 700;
+      border-color: var(--accent);
+      font-weight: 800;
     }
     button.ans-ok {
       background: var(--ok) !important;
-      color: #ffffff !important;
+      color: #fff !important;
       border-color: var(--ok) !important;
     }
     button.ans-bad {
       background: var(--bad) !important;
-      color: #ffffff !important;
+      color: #fff !important;
       border-color: var(--bad) !important;
     }
-
     input, select {
       background: var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       padding: 8px 11px;
       border-radius: 10px;
       font-size: 13px;
     }
-    .cat-grid {
+    .cat-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 7px;
-      max-height: 210px;
+      max-height: 200px;
       overflow-y: auto;
       margin-top: 10px;
     }
-    .xo-board { display: grid; grid-template-columns: repeat(3, 76px); gap: 7px; margin: 12px 0; }
-    .xo-btn { width: 76px; height: 76px; font-size: 26px; font-weight: 900; }
-    .puz-board { display: grid; grid-template-columns: repeat(3, 72px); gap: 7px; margin: 12px 0; }
-    .puz-btn { width: 72px; height: 72px; font-size: 20px; font-weight: 800; }
-    .mem-board { display: grid; grid-template-columns: repeat(4, 68px); gap: 7px; margin: 12px 0; }
-    .mem-btn { width: 68px; height: 68px; font-size: 20px; font-weight: 800; }
-    .status-box {
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 76px); gap: 7px; margin: 12px 0; }
+    .cell-3 { width: 76px; height: 76px; font-size: 24px; font-weight: 900; }
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 76px); gap: 8px; margin: 12px 0; }
+    .mem-tile {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .alert {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 12px;
@@ -152,123 +189,418 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       font-size: 13px;
     }
-    .log-item {
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--bg);
-      margin-top: 6px;
-      font-size: 12px;
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <div class="app-title">Quiz &amp; Game</div>
-      <nav class="nav-row" id="mainNav"></nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <div class="brand-title">Quiz &amp; Game</div>
+          <div class="brand-sub" id="userSub">Yuklanmoqda...</div>
+        </div>
+      </div>
+
+      <div class="right-controls">
+        <div class="coin-badge" title="Q tanga">
+          <span class="q-coin">Q</span>
+          <span id="coinBalance">0</span>
+          <span>Q tanga</span>
+        </div>
+
+        <div class="lang-group">
+          <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
+          <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel" id="contentArea"></section>
+  <main class="wrap">
+    <section class="panel">
+      <div class="menu-grid" id="mainMenu"></div>
+    </section>
+
+    <section class="panel" id="stage"></section>
   </main>
 
   <script>
     const SUPER_ADMIN_ID = "7092119152";
 
-    const SECTIONS = [
-      ["GAMES", "Games"],
-      ["SAVOLLAR", "Savollar"],
-      ["PROFIL", "Profil"],
-      ["REYTING", "Reyting"],
-      ["KUNLIK", "Kunlik"],
-      ["YUTUQLAR", "Yutuqlar"],
-      ["SOZLAMALAR", "Sozlamalar"],
-      ["ADMIN", "Admin"]
-    ];
-
-    const LEVELS = [
-      ["EASY", "Oson"],
-      ["MEDIUM", "O‘rtacha"],
-      ["HARD", "Qiyin"]
-    ];
-
-    const CATEGORIES = [
-      "Geografiya", "Tarix", "Futbol", "Kino va seriallar", "Avtomobillar",
-      "Video o‘yinlar", "Mantiq", "Fan", "Texnologiya", "Ingliz tili",
-      "Rus tili", "Turk tili", "Nemis tili", "Arab tili", "Umumiy bilim",
-      "Hayvonot olami", "Inson tanasi", "Koinot va astronomiya", "Mashhur binolar",
-      "Davlatlar va bayroqlar", "Matematika", "Musiqa", "Taomlar va oshxona",
-      "Tabiat va ob-havo", "Kashfiyotlar"
-    ];
-
-    const QUESTIONS_BY_DIFF = {
-      EASY: {
-        "Geografiya": [
-          ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
-          ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
-          ["Yerning eng katta suvi qaysi?", ["Okean", "Ko‘l", "Daryo", "Buloq"], "Okean"]
-        ],
-        "Tarix": [
-          ["Registon maydoni qaysi shaharda?", ["Samarqand", "Toshkent", "Namangan", "Termiz"], "Samarqand"],
-          ["Qog‘oz ilk bor qayerda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
-          ["Amir Temur nechanchi yilda tug‘ilgan?", ["1336", "1405", "1200", "1500"], "1336"]
-        ],
-        "Futbol": [
-          ["Futbolda bir jamoada nechta o‘yinchi maydonga tushadi?", ["11", "8", "9", "13"], "11"],
-          ["Futbol uchrashuvi asosiy vaqti necha daqiqa?", ["90", "45", "60", "120"], "90"]
-        ],
-        "Matematika": [
-          ["7 + 8 nechaga teng?", ["15", "14", "16", "12"], "15"],
-          ["5 × 6 nechaga teng?", ["30", "25", "35", "20"], "30"]
-        ],
-        "Texnologiya": [
-          ["Klaviaturada matn yozish uchun nima ishlatiladi?", ["Tugmalar", "Mikrofon", "Kamera", "Printer"], "Tugmalar"],
-          ["HTML qayerda ishlatiladi?", ["Veb-sahifada", "Muzlatkichda", "Soatda", "Velosipedda"], "Veb-sahifada"]
-        ]
+    const I18N = {
+      uz: {
+        menu: {
+          SAVOLLAR: ["Savollar", "Bilimingizni sinang"],
+          OYINLAR: ["O‘yinlar", "5 ta real o‘yin"],
+          TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
+          REYTING: ["Reyting", "Umumiy reyting"],
+          PROFIL: ["Profil", "Ball, daraja va ID"],
+          ADMIN: ["Admin", "Boshqaruv paneli"]
+        },
+        diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
+        startQuiz: "Savollarni boshlash",
+        nextQ: "Keyingi savol →",
+        check: "Tekshirish",
+        reset: "Qayta boshlash",
+        undo: "Oxirgi harfni olish",
+        games: {
+          HARFLAR: "1. Harflarni joylashtirish",
+          SOZ_TOP: "2. So‘zni top",
+          PUZZLE: "3. Puzzle",
+          XO: "4. X / O",
+          RASMLAR: "5. Rasmlarni top"
+        },
+        rasmlarHint: "Bir xil rasmli kartalarni toping (stiker emas, rasm):",
+        wonCoin: "G‘alaba! +",
+        coinUnit: " Q tanga berildi.",
+        wrongAnswer: "Noto‘g‘ri javob!",
+        rightAnswer: "To‘g‘ri javob! +",
+        allUsedReset: "Ushbu bo‘limdagi barcha savollar ishlatildi — to‘plam yangilandi!"
       },
-      MEDIUM: {
-        "Geografiya": [
-          ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
-          ["Eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Ladoga"], "Baykal"],
-          ["Qaysi davlat ikki qit’ada (Yevropa va Osiyo) joylashgan?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"]
-        ],
-        "Tarix": [
-          ["Al-Xorazmiy qaysi fan rivojiga katta hissa qo‘shgan?", ["Algebra", "Astronomiya", "Tibbiyot", "Geologiya"], "Algebra"],
-          ["Ulug‘bek rasadxonasi qayerda barpo etilgan?", ["Samarqand", "Xiva", "Buxoro", "Andijon"], "Samarqand"]
-        ],
-        "Futbol": [
-          ["Jarima maydonchasi ichidagi qo‘pollik uchun nima beriladi?", ["Penalti", "Yon aut", "Burchak to‘pi", "Erkin to‘p"], "Penalti"],
-          ["Jahon chempionati necha yilda bir marta o‘tkaziladi?", ["4 yilda", "2 yilda", "3 yilda", "6 yilda"], "4 yilda"]
-        ],
-        "Matematika": [
-          ["18 × 4 nechaga teng?", ["72", "64", "78", "68"], "72"],
-          ["144 ning kvadrat ildizi nechiga teng?", ["12", "14", "16", "18"], "12"]
-        ],
-        "Texnologiya": [
-          ["CPU nimani anglatadi?", ["Central Processing Unit", "Computer Power Utility", "Core Program Unit", "Central Print User"], "Central Processing Unit"],
-          ["Git asosiy vazifasi nima?", ["Kod versiyalarini yuritish", "Rasm chizish", "Ovoz yozish", "Video kesish"], "Kod versiyalarini yuritish"]
-        ]
+      ru: {
+        menu: {
+          SAVOLLAR: ["Вопросы", "Проверьте знания"],
+          OYINLAR: ["Игры", "5 реальных игр"],
+          TOP: ["Топ игроков", "Больше всего Q монет"],
+          REYTING: ["Рейтинг", "Общий рейтинг"],
+          PROFIL: ["Профиль", "Очки, уровень и ID"],
+          ADMIN: ["Админ", "Панель управления"]
+        },
+        diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
+        startQuiz: "Начать вопросы",
+        nextQ: "Следующий вопрос →",
+        check: "Проверить",
+        reset: "Начать заново",
+        undo: "Убрать букву",
+        games: {
+          HARFLAR: "1. Собери буквы",
+          SOZ_TOP: "2. Угадай слово",
+          PUZZLE: "3. Пазл",
+          XO: "4. Крестики-нолики",
+          RASMLAR: "5. Найди картинки"
+        },
+        rasmlarHint: "Найдите одинаковые картинки:",
+        wonCoin: "Победа! Начислено +",
+        coinUnit: " Q монет.",
+        wrongAnswer: "Неверный ответ!",
+        rightAnswer: "Верно! +",
+        allUsedReset: "Все вопросы в этом разделе использованы — список обновлён!"
       },
-      HARD: {
-        "Geografiya": [
-          ["Eng ko‘p davlat bilan chegaradosh davlatlar qaysilar?", ["Xitoy va Rossiya", "Yaponiya va Kuba", "Islandiya va Malta", "Avstraliya va Chili"], "Xitoy va Rossiya"],
-          ["Qaysi bo‘g‘oz Tinch okeani va Shimoliy Muz okeanini bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"]
-        ],
-        "Tarix": [
-          ["Mirzo Ulug‘bekning mashhur asari qaysi?", ["Ziji jadidi Ko‘ragoniy", "Boburnoma", "Devon-u lug‘atit-turk", "Qutadg‘u bilig"], "Ziji jadidi Ko‘ragoniy"],
-          ["Bosma dastgohni Yevropada kim takomillashtirgan?", ["Iogann Gutenberg", "Galileo Galiley", "Nikolay Kopernik", "Isaak Nyuton"], "Iogann Gutenberg"]
-        ],
-        "Matematika": [
-          ["23 × 17 nechaga teng?", ["391", "381", "401", "371"], "391"],
-          ["To‘g‘ri burchakli uchburchakda katetlar 6 va 8 bo‘lsa, gipotenuza necha?", ["10", "12", "14", "9"], "10"]
-        ],
-        "Texnologiya": [
-          ["HTTP status kodi 404 nimani bildiradi?", ["Resurs topilmadi", "So‘rov muvaffaqiyatli", "Server vaqtinchalik yopiq", "Ruxsat berilmadi"], "Resurs topilmadi"],
-          ["Big O yozuvida O(log n) qanday o‘sishni bildiradi?", ["Logarifmik", "Chiziqli", "Kvadratik", "Eksponensial"], "Logarifmik"]
-        ]
+      en: {
+        menu: {
+          SAVOLLAR: ["Questions", "Test your knowledge"],
+          OYINLAR: ["Games", "5 real games"],
+          TOP: ["Top Players", "Highest Q coins"],
+          REYTING: ["Ranking", "Overall ranking"],
+          PROFIL: ["Profile", "Coins, level and ID"],
+          ADMIN: ["Admin", "Control panel"]
+        },
+        diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
+        startQuiz: "Start questions",
+        nextQ: "Next question →",
+        check: "Check",
+        reset: "Restart",
+        undo: "Undo letter",
+        games: {
+          HARFLAR: "1. Arrange Letters",
+          SOZ_TOP: "2. Guess the Word",
+          PUZZLE: "3. Puzzle",
+          XO: "4. Tic-Tac-Toe",
+          RASMLAR: "5. Match Pictures"
+        },
+        rasmlarHint: "Match identical picture tiles:",
+        wonCoin: "Victory! Earned +",
+        coinUnit: " Q coins.",
+        wrongAnswer: "Wrong answer!",
+        rightAnswer: "Correct! +",
+        allUsedReset: "All questions in this set were used — shuffled a fresh cycle!"
+      },
+      tr: {
+        menu: {
+          SAVOLLAR: ["Sorular", "Bilgini test et"],
+          OYINLAR: ["Oyunlar", "5 gerçek oyun"],
+          TOP: ["En İyiler", "En yüksek Q coin"],
+          REYTING: ["Sıralama", "Genel sıralama"],
+          PROFIL: ["Profil", "Coin, seviye ve ID"],
+          ADMIN: ["Admin", "Yönetim paneli"]
+        },
+        diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
+        startQuiz: "Sorulara başla",
+        nextQ: "Sonraki soru →",
+        check: "Kontrol et",
+        reset: "Yeniden başlat",
+        undo: "Harfi geri al",
+        games: {
+          HARFLAR: "1. Harfleri Sırala",
+          SOZ_TOP: "2. Kelimeyi Bul",
+          PUZZLE: "3. Puzzle",
+          XO: "4. X / O",
+          RASMLAR: "5. Resimleri Eşleştir"
+        },
+        rasmlarHint: "Aynı resim kartlarını eşleştirin:",
+        wonCoin: "Kazandınız! +",
+        coinUnit: " Q coin verildi.",
+        wrongAnswer: "Yanlış cevap!",
+        rightAnswer: "Doğru! +",
+        allUsedReset: "Bu bölümdeki tüm sorular kullanıldı — liste yenilendi!"
       }
     };
+
+    const CATEGORIES = [
+      "Umumiy", "Geografiya", "Tarix", "Sport", "Fan",
+      "Texnologiya", "Matematika", "Kino", "Musiqa", "Tabiat",
+      "Til va grammatika", "Mantiq", "Madaniyat", "Koinot", "Kashfiyotlar"
+    ];
+
+    // Har bir til, daraja va kategoriya uchun ko‘p sonli savollar to‘plami
+    const RAW_QUESTIONS = {
+      uz: {
+        EASY: {
+          "Umumiy": [
+            ["Bir sutkada nechta soat bor?", ["24", "12", "36", "48"], "24"],
+            ["Kamalakda nechta asosiy rang bor?", ["7", "5", "6", "8"], "7"],
+            ["Bir yilda nechta oy bor?", ["12", "10", "11", "14"], "12"],
+            ["Qish faslining birinchi oyi qaysi?", ["Dekabr", "Mart", "Iyun", "Sentabr"], "Dekabr"]
+          ],
+          "Geografiya": [
+            ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
+            ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
+            ["Qaysi faslda barglar sarg‘ayib to‘kiladi?", ["Kuz", "Bahor", "Yoz", "Qish"], "Kuz"],
+            ["Yerning eng katta suv havzasi nima?", ["Okean", "Ko‘l", "Ariq", "Quvur"], "Okean"]
+          ],
+          "Tarix": [
+            ["Registon maydoni qaysi shaharda?", ["Samarqand", "Toshkent", "Namangan", "Guliston"], "Samarqand"],
+            ["Qog‘oz ilk bor qayerda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Norvegiya"], "Xitoy"],
+            ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1200", "1500"], "1336"],
+            ["Ichan Qal’a qaysi shaharda joylashgan?", ["Xiva", "Samarqand", "Buxoro", "Toshkent"], "Xiva"]
+          ],
+          "Sport": [
+            ["Futbolda bitta jamoada nechta o‘yinchi maydonda o‘ynaydi?", ["11", "8", "9", "12"], "11"],
+            ["Futbol uchrashuvining asosiy vaqti necha daqiqa?", ["90", "45", "60", "120"], "90"],
+            ["Shaxmat taxtasida nechta katak bo‘ladi?", ["64", "36", "48", "100"], "64"],
+            ["Basketbolda savat qanday balandlikda yoki qaysi o‘yin turi?", ["To‘pni savatga tashlash o‘yini", "Suv osti o‘yini", "Yugurish poygasi", "Tennis turi"], "To‘pni savatga tashlash o‘yini"]
+          ],
+          "Matematika": [
+            ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
+            ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
+            ["50 − 18 nechaga teng?", ["32", "30", "28", "34"], "32"],
+            ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"]
+          ],
+          "Texnologiya": [
+            ["Matn yozish uchun qaysi qurilma ishlatiladi?", ["Klaviatura", "Sichqoncha", "Kalonka", "Skayner"], "Klaviatura"],
+            ["HTML qaysi sohada qo‘llaniladi?", ["Veb-sahifa yaratishda", "Kir yuvishda", "Pishiriq pishirishda", "Soat ta’mirlashda"], "Veb-sahifa yaratishda"],
+            ["Ekrandagi tasvirni ko‘rsatuvchi qurilma nima?", ["Monitor", "Mikrofon", "Klaviatura", "Flash-disk"], "Monitor"]
+          ]
+        },
+        MEDIUM: {
+          "Umumiy": [
+            ["Inson tanasida nechta asosiy sezgi a’zosi bor?", ["5", "4", "6", "7"], "5"],
+            ["Qaysi sayyora 'Qizil sayyora' deb ataladi?", ["Mars", "Yupiter", "Venera", "Saturn"], "Mars"],
+            ["Suv necha gradusda muzlaydi (normal bosimda)?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"],
+            ["Eng ko‘p tilda so‘zlashuvchi tillardan biri qaysi?", ["Ingliz tili", "Lotin tili", "Sanskrit", "Esperanto"], "Ingliz tili"]
+          ],
+          "Geografiya": [
+            ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
+            ["Eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
+            ["Qaysi davlat ikki qit’ada joylashgan?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
+            ["And tog‘lari qaysi qit’ada joylashgan?", ["Janubiy Amerika", "Afrika", "Yevropa", "Avstraliya"], "Janubiy Amerika"]
+          ],
+          "Tarix": [
+            ["Al-Xorazmiy qaysi fan rivojiga ulkan hissa qo‘shgan?", ["Algebra", "Geologiya", "Anatomiya", "Botanika"], "Algebra"],
+            ["Ulug‘bek rasadxonasi qayerda qurilgan?", ["Samarqand", "Xiva", "Buxoro", "Qo‘qon"], "Samarqand"],
+            ["Birinchi bosma kitoblar qaysi davlatda keng tarqalgan?", ["Germaniya", "Misr", "Chili", "Keniya"], "Germaniya"]
+          ],
+          "Matematika": [
+            ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
+            ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "18"], "12"],
+            ["Kvadrat perimetri tomoni 7 bo‘lsa nechaga teng?", ["28", "14", "49", "21"], "28"]
+          ],
+          "Texnologiya": [
+            ["CPU nimaning qisqartmasi?", ["Central Processing Unit", "Computer Power Utility", "Core Program Unit", "Central Print User"], "Central Processing Unit"],
+            ["Git nima uchun ishlatiladi?", ["Kod versiyalarini boshqarish", "Rasm chizish", "Video o‘qish", "Ovoz kuchaytirish"], "Kod versiyalarini boshqarish"],
+            ["SQL odatda nima bilan ishlaydi?", ["Ma’lumotlar bazasi", "Tashqi batareya", "Klaviatura yorug‘ligi", "Printer siyohi"], "Ma’lumotlar bazasi"]
+          ]
+        },
+        HARD: {
+          "Umumiy": [
+            ["Yorug‘lik vakuumda sekundiga taxminan qancha masofa bosadi?", ["300 000 km", "150 000 km", "30 000 km", "1 000 000 km"], "300 000 km"],
+            ["Kimyoviy elementlar davriy jadvalida 'Au' qaysi element?", ["Oltin", "Kumush", "Alyuminiy", "Argon"], "Oltin"],
+            ["DNK molekulasining shakli qanday tavsiflanadi?", ["Qo‘sh spiral", "Yassi kvadrat", "Uchburchak", "To‘g‘ri chiziq"], "Qo‘sh spiral"]
+          ],
+          "Geografiya": [
+            ["Tinch okeani va Shimoliy Muz okeanini qaysi bo‘g‘oz bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"],
+            ["Eng past nuqta (quruqlikda) qayerda joylashgan?", ["O‘lik dengiz sohili", "Everest cho‘qqisi", "Sahroi Kabir", "Pamir"], "O‘lik dengiz sohili"],
+            ["Eng ko‘p vaqt mintaqasiga ega davlatlardan biri qaysi?", ["Fransiya", "Daniya", "Belgiya", "Vengriya"], "Fransiya"]
+          ],
+          "Matematika": [
+            ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
+            ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
+            ["1 dan 10 gacha sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"]
+          ],
+          "Texnologiya": [
+            ["HTTP 404 kodi nimani anglatadi?", ["Resurs topilmadi", "So‘rov qabul qilindi", "Server yangilandi", "Token muddati o‘tdi"], "Resurs topilmadi"],
+            ["O(log n) murakkablik qaysi algoritmga mos keladi?", ["Binar qidiruv", "Barcha elementni ketma-ket ko‘rish", "Tasodifiy tanlash", "Matritsani to‘liq nusxalash"], "Binar qidiruv"]
+          ]
+        }
+      },
+      ru: {
+        EASY: {
+          "Umumiy": [
+            ["Сколько часов в сутках?", ["24", "12", "36", "48"], "24"],
+            ["Сколько месяцев в году?", ["12", "10", "11", "8"], "12"],
+            ["Сколько цветов у радуги?", ["7", "5", "6", "8"], "7"]
+          ],
+          "Geografiya": [
+            ["Столица Узбекистана?", ["Ташкент", "Самарканд", "Бухара", "Хива"], "Ташкент"],
+            ["Самый большой материк?", ["Евразия", "Африка", "Австралия", "Антарктида"], "Евразия"]
+          ],
+          "Matematika": [
+            ["7 + 8 равно?", ["15", "14", "16", "13"], "15"],
+            ["6 × 6 равно?", ["36", "30", "42", "24"], "36"]
+          ],
+          "Texnologiya": [
+            ["Устройство для ввода текста?", ["Клавиатура", "Монитор", "Колонки", "Принтер"], "Клавиатура"],
+            ["Для чего используется HTML?", ["Разметка веб-страниц", "Стирка белья", "Печать чеков", "Настройка радио"], "Разметка веб-страниц"]
+          ]
+        },
+        MEDIUM: {
+          "Umumiy": [
+            ["Какую планету называют Красной?", ["Марс", "Юпитер", "Венера", "Сатурн"], "Марс"],
+            ["При какой температуре замерзает вода?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
+          ],
+          "Geografiya": [
+            ["Самая длинная река в мире?", ["Нил", "Волга", "Дунай", "Амур"], "Нил"],
+            ["Самое глубокое озеро?", ["Байкал", "Каспийское", "Ладожское", "Аральское"], "Байкал"]
+          ],
+          "Matematika": [
+            ["15 × 4 равно?", ["60", "50", "65", "55"], "60"],
+            ["Корень из 144 равен?", ["12", "14", "16", "10"], "12"]
+          ]
+        },
+        HARD: {
+          "Umumiy": [
+            ["Химический символ золота?", ["Au", "Ag", "Fe", "Cu"], "Au"],
+            ["Скорость света в вакууме примерно?", ["300 000 км/с", "150 000 км/с", "30 000 км/с", "10 000 км/с"], "300 000 км/с"]
+          ],
+          "Matematika": [
+            ["23 × 17 равно?", ["391", "381", "401", "371"], "391"],
+            ["Сумма чисел от 1 до 10?", ["55", "50", "45", "60"], "55"]
+          ]
+        }
+      },
+      en: {
+        EASY: {
+          "Umumiy": [
+            ["How many hours are in a day?", ["24", "12", "36", "48"], "24"],
+            ["How many months are in a year?", ["12", "10", "11", "8"], "12"],
+            ["How many colors are in a rainbow?", ["7", "5", "6", "8"], "7"]
+          ],
+          "Geografiya": [
+            ["What is the capital of Uzbekistan?", ["Tashkent", "Samarkand", "Bukhara", "Khiva"], "Tashkent"],
+            ["Which is the largest continent?", ["Asia", "Africa", "Europe", "Australia"], "Asia"]
+          ],
+          "Matematika": [
+            ["9 + 6 equals?", ["15", "14", "16", "13"], "15"],
+            ["7 × 5 equals?", ["35", "30", "40", "25"], "35"]
+          ],
+          "Texnologiya": [
+            ["Which device is used to type text?", ["Keyboard", "Speaker", "Monitor", "Scanner"], "Keyboard"],
+            ["What is HTML used for?", ["Structuring web pages", "Washing clothes", "Cooking food", "Tuning guitars"], "Structuring web pages"]
+          ]
+        },
+        MEDIUM: {
+          "Umumiy": [
+            ["Which planet is known as the Red Planet?", ["Mars", "Jupiter", "Venus", "Saturn"], "Mars"],
+            ["At what temperature does water freeze?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
+          ],
+          "Geografiya": [
+            ["Which river is the longest?", ["Nile", "Thames", "Rhine", "Danube"], "Nile"],
+            ["Which lake is the deepest?", ["Baikal", "Superior", "Victoria", "Huron"], "Baikal"]
+          ],
+          "Matematika": [
+            ["16 × 5 equals?", ["80", "75", "85", "70"], "80"],
+            ["Square root of 144 is?", ["12", "14", "16", "10"], "12"]
+          ]
+        },
+        HARD: {
+          "Umumiy": [
+            ["What is the chemical symbol for gold?", ["Au", "Ag", "Fe", "Pb"], "Au"],
+            ["Approximate speed of light in vacuum?", ["300,000 km/s", "150,000 km/s", "30,000 km/s", "10,000 km/s"], "300,000 km/s"]
+          ],
+          "Matematika": [
+            ["23 × 17 equals?", ["391", "381", "401", "371"], "391"],
+            ["Sum of numbers from 1 to 10?", ["55", "50", "45", "60"], "55"]
+          ]
+        }
+      },
+      tr: {
+        EASY: {
+          "Umumiy": [
+            ["Bir günde kaç saat vardır?", ["24", "12", "36", "48"], "24"],
+            ["Bir yılda kaç ay vardır?", ["12", "10", "11", "8"], "12"],
+            ["Gökkuşağında kaç ana renk vardır?", ["7", "5", "6", "8"], "7"]
+          ],
+          "Geografiya": [
+            ["Özbekistan’ın başkenti neresidir?", ["Taşkent", "Semerkant", "Buhara", "Hive"], "Taşkent"],
+            ["En büyük kıta hangisidir?", ["Asya", "Afrika", "Avrupa", "Avustralya"], "Asya"]
+          ],
+          "Matematika": [
+            ["8 + 7 kaç eder?", ["15", "14", "16", "13"], "15"],
+            ["6 × 7 kaç eder?", ["42", "36", "48", "35"], "42"]
+          ],
+          "Texnologiya": [
+            ["Yazı yazmak için hangi cihaz kullanılır?", ["Klavye", "Hoparlör", "Monitör", "Tarayıcı"], "Klavye"],
+            ["HTML ne için kullanılır?", ["Web sayfası yapısı", "Çamaşır yıkama", "Yemek pişirme", "Saat tamiri"], "Web sayfası yapısı"]
+          ]
+        },
+        MEDIUM: {
+          "Umumiy": [
+            ["Kızıl Gezegen olarak bilinen hangisidir?", ["Mars", "Jüpiter", "Venüs", "Satürn"], "Mars"],
+            ["Su kaç derecede donar?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
+          ],
+          "Geografiya": [
+            ["Dünyanın en uzun nehri hangisidir?", ["Nil", "Fırat", "Tuna", "Ren"], "Nil"],
+            ["En derin göl hangisidir?", ["Baykal", "Van", "Tuz", "Eğirdir"], "Baykal"]
+          ],
+          "Matematika": [
+            ["14 × 5 kaç eder?", ["70", "65", "75", "60"], "70"],
+            ["144’ün karekökü kaçtır?", ["12", "14", "16", "10"], "12"]
+          ]
+        },
+        HARD: {
+          "Umumiy": [
+            ["Altının kimyasal simgesi nedir?", ["Au", "Ag", "Fe", "Cu"], "Au"],
+            ["Vakumda ışık hızı yaklaşık kaçtır?", ["300.000 km/sn", "150.000 km/sn", "30.000 km/sn", "10.000 km/sn"], "300.000 km/sn"]
+          ],
+          "Matematika": [
+            ["23 × 17 kaç eder?", ["391", "381", "401", "371"], "391"],
+            ["1’den 10’a kadar sayıların toplamı?", ["55", "50", "45", "60"], "55"]
+          ]
+        }
+      }
+    };
+
+    // Inline SVG rasmlar (stiker/emoji emas, haqiqiy rasm)
+    const ART_SHAPES = [
+      `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="22" fill="#10b981"/><polygon points="32,14 38,26 51,28 41,37 44,50 32,43 20,50 23,37 13,28 26,26" fill="#fef08a"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="12" y="12" width="40" height="40" rx="8" fill="#0ea5e9"/><polygon points="32,16 48,46 16,46" fill="#f8fafc"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 54,32 32,54 10,32" fill="#f59e0b"/><circle cx="32" cy="32" r="10" fill="#111827"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="10" y="18" width="44" height="28" rx="14" fill="#ec4899"/><circle cx="24" cy="32" r="6" fill="#fff"/><circle cx="40" cy="32" r="6" fill="#fff"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 52,24 44,52 20,52 12,24" fill="#8b5cf6"/><rect x="24" y="24" width="16" height="16" rx="3" fill="#fde047"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M16 44 L32 14 L48 44 Z" fill="#22c55e"/><circle cx="32" cy="44" r="8" fill="#38bdf8"/></svg>`
+    ];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -276,311 +608,277 @@
       tg.expand();
     }
 
-    const STORE_KEY = "quiz_and_game_v4";
-    function loadStore() {
+    const STORAGE_KEY = "quiz_and_game_qcoin_v5";
+    function loadDB() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
       } catch {}
       return {
-        forceSub: false,
-        sound: true,
+        lang: "uz",
+        usedQuestions: {},
         users: {
           [SUPER_ADMIN_ID]: {
             id: SUPER_ADMIN_ID,
             name: "Bosh Admin",
             role: "SUPER_ADMIN",
-            score: 0,
+            coins: 0,
             level: 1,
-            wins: 0,
-            correct: 0
+            wins: 0
           }
         }
       };
     }
 
-    let store = loadStore();
+    let db = loadDB();
     let uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && String(tg.initDataUnsafe.user.id)) || SUPER_ADMIN_ID;
 
-    let currentSection = "GAMES";
-    let difficulty = "EASY";
-    let currentCat = CATEGORIES[0];
+    let activeSection = "SAVOLLAR";
+    let diff = "EASY";
+    let cat = CATEGORIES[0];
 
-    // Savollar holati
-    let qQueue = [];
-    let qIdx = 0;
-    let selectedAns = null;
-    let ansCorrect = null;
-    let qPoints = 0;
-    let qRightCount = 0;
+    // Savol sessiyasi
+    let currentQ = null;
+    let pickedChoice = null;
+    let pickedOk = null;
+    let noticeMsg = "";
 
-    // 5 ta o‘yin holati
-    let selectedGame = "HARFLAR";
-    let feedback = "";
-
-    // 1. Harflarni joylashtirish
-    const WORDS_BY_DIFF = {
-      EASY: ["KITOB", "OLMA", "DARS", "SOAT", "QALAM"],
-      MEDIUM: ["MAKTAB", "SAMARQAND", "KITOBXON", "KOMPYUTER"],
-      HARD: ["ALGORITM", "DASTURLASH", "ASTRONOMIYA", "UNIVERSITET"]
+    // O‘yinlar holati
+    let activeGame = "HARFLAR";
+    const GAME_WORDS = {
+      uz: { EASY: ["KITOB", "OLMA", "DARS", "SOAT"], MEDIUM: ["MAKTAB", "SAMARQAND", "KITOBXON"], HARD: ["ALGORITM", "DASTURLASH", "ASTRONOMIYA"] },
+      ru: { EASY: ["КНИГА", "ДОМ", "ЛЕТО", "ВОДА"], MEDIUM: ["ШКОЛА", "ПЛАНЕТА", "КОМПЬЮТЕР"], HARD: ["АЛГОРИТМ", "ПРОГРАММА", "КОСМОНАВТ"] },
+      en: { EASY: ["BOOK", "TREE", "STAR", "RAIN"], MEDIUM: ["PLANET", "GARDEN", "BRIDGE"], HARD: ["ALGORITHM", "ASTRONOMY", "LIBRARY"] },
+      tr: { EASY: ["KITAP", "ELMA", "DERS", "SAAT"], MEDIUM: ["OKUL", "DENIZ", "BILGISAYAR"], HARD: ["ALGORITMA", "YAZILIM", "ASTRONOMI"] }
     };
-    let wordTarget = "KITOB";
-    let letterTiles = [];
-    let chosenIndices = [];
 
-    // 2. So‘zni top
-    const GUESS_WORDS = {
-      EASY: ["KITOB", "OLMA", "DARS", "SOAT"],
-      MEDIUM: ["SHAHAR", "MAKTAB", "SAMARQAND"],
-      HARD: ["ALGORITM", "DASTURLASH", "KASHFIYOT"]
-    };
-    let secretGuess = "KITOB";
-    let guessHistory = [];
+    let targetWord = "KITOB";
+    let shuffledLetters = [];
+    let selectedLetterIdx = [];
 
-    // 3. Puzzle
-    let puzzleGrid = [1, 2, 3, 4, 5, 6, 7, null, 8];
-    let puzzleMoves = 0;
+    let guessSecret = "KITOB";
+    let guessLogs = [];
 
-    // 4. X / O
-    let xoBoard = Array(9).fill(null);
-    let xoStatus = "Siz (X) boshlaysiz";
+    let puzBoard = [1, 2, 3, 4, 5, 6, 7, null, 8];
+    let puzSteps = 0;
 
-    // 5. Memory Cards
-    let memCards = [];
-    let memFlipped = [];
-    let memDone = [];
-    let memTries = 0;
+    let xoCells = Array(9).fill(null);
+    let xoStateText = "";
 
-    function saveStore() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    let picDeck = [];
+    let picOpen = [];
+    let picMatched = [];
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     }
 
     function ensureUser(id) {
-      if (!store.users[id]) {
-        store.users[id] = {
+      if (!db.users[id]) {
+        db.users[id] = {
           id,
-          name: id === SUPER_ADMIN_ID ? "Bosh Admin" : ("Foydalanuvchi " + id),
+          name: id === SUPER_ADMIN_ID ? "Bosh Admin" : ("User " + id),
           role: id === SUPER_ADMIN_ID ? "SUPER_ADMIN" : "USER",
-          score: 0,
+          coins: 0,
           level: 1,
-          wins: 0,
-          correct: 0
+          wins: 0
         };
       }
-      if (id === SUPER_ADMIN_ID) store.users[id].role = "SUPER_ADMIN";
-      saveStore();
-      return store.users[id];
+      if (id === SUPER_ADMIN_ID) db.users[id].role = "SUPER_ADMIN";
+      saveDB();
+      return db.users[id];
     }
 
-    function addReward(pts, win = false, rightInc = 0) {
+    function addQCoins(amount, winCount = 0) {
       const u = ensureUser(uid);
-      u.score += pts;
-      u.level = Math.max(1, Math.floor(u.score / 120) + 1);
-      if (win) u.wins += 1;
-      u.correct += rightInc;
-      saveStore();
+      u.coins += amount;
+      u.level = Math.max(1, Math.floor(u.coins / 100) + 1);
+      u.wins += winCount;
+      saveDB();
     }
 
-    function beep(hz) {
-      if (!store.sound) return;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.connect(g);
-      osc.connect(ctx.destination);
-      osc.frequency.value = hz;
-      g.gain.setValueAtTime(0.05, ctx.currentTime);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.08);
+    function t() {
+      return I18N[db.lang] || I18N.uz;
+    }
+
+    function setLang(lang) {
+      db.lang = lang;
+      saveDB();
+      currentQ = null;
+      pickedChoice = null;
+      pickedOk = null;
+      noticeMsg = "";
+      initGameState(activeGame);
+      renderAll();
     }
 
     function setSection(sec) {
-      beep(460);
-      currentSection = sec;
-      feedback = "";
-      if (sec === "GAMES") startGame(selectedGame);
-      renderApp();
+      activeSection = sec;
+      noticeMsg = "";
+      if (sec === "OYINLAR") initGameState(activeGame);
+      if (sec === "SAVOLLAR") prepareNextQuestion();
+      renderAll();
     }
 
-    function setDifficulty(diff) {
-      beep(540);
-      difficulty = diff;
-      feedback = "";
-      if (currentSection === "GAMES") startGame(selectedGame);
-      if (currentSection === "SAVOLLAR" && qQueue.length > 0) startQuestions();
-      renderApp();
+    function setDiff(nextDiff) {
+      diff = nextDiff;
+      noticeMsg = "";
+      if (activeSection === "SAVOLLAR") prepareNextQuestion();
+      if (activeSection === "OYINLAR") initGameState(activeGame);
+      renderAll();
     }
 
-    // Savollar funksiyalari
-    function buildQuestionSet(cat, diff) {
-      const pts = diff === "EASY" ? 10 : diff === "MEDIUM" ? 20 : 30;
-      const diffMap = QUESTIONS_BY_DIFF[diff] || QUESTIONS_BY_DIFF.EASY;
-      const list = diffMap[cat] || [
-        [cat + " (" + diff + ") bo‘yicha to‘g‘ri variantni tanlang:", ["To‘g‘ri variant", "Variant B", "Variant C", "Variant D"], "To‘g‘ri variant"],
-        [cat + " (" + diff + ") mavzusidagi savol javobini bosing:", ["Birinchi javob", "Ikkinchi javob", "Uchinchi javob", "To‘rtinchi javob"], "Birinchi javob"]
-      ];
-      const count = diff === "EASY" ? 8 : diff === "MEDIUM" ? 10 : 12;
-      return Array.from({ length: count }, (_, i) => {
-        const item = list[i % list.length];
-        return {
-          text: (i + 1) + ". " + item[0],
-          options: item[1],
-          answer: item[2],
-          pts
-        };
-      });
+    // Takrorlanmaydigan savol tanlash
+    function getPoolForCurrent() {
+      const langPack = RAW_QUESTIONS[db.lang] || RAW_QUESTIONS.uz;
+      const diffPack = langPack[diff] || langPack.EASY;
+      if (diffPack[cat] && diffPack[cat].length > 0) return diffPack[cat];
+      const allInDiff = Object.values(diffPack).flat();
+      if (allInDiff.length > 0) return allInDiff;
+      return Object.values(RAW_QUESTIONS.uz.EASY).flat();
     }
 
-    function startQuestions() {
-      beep(680);
-      qQueue = buildQuestionSet(currentCat, difficulty);
-      qIdx = 0;
-      selectedAns = null;
-      ansCorrect = null;
-      qPoints = 0;
-      qRightCount = 0;
-      feedback = "";
-      renderApp();
+    function prepareNextQuestion() {
+      const pool = getPoolForCurrent();
+      const bucketKey = db.lang + "_" + diff + "_" + cat;
+      if (!db.usedQuestions[bucketKey]) db.usedQuestions[bucketKey] = [];
+
+      let unused = pool
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ idx }) => !db.usedQuestions[bucketKey].includes(idx));
+
+      if (unused.length === 0) {
+        db.usedQuestions[bucketKey] = [];
+        unused = pool.map((item, idx) => ({ item, idx }));
+        noticeMsg = t().allUsedReset;
+      }
+
+      const chosen = unused[Math.floor(Math.random() * unused.length)];
+      db.usedQuestions[bucketKey].push(chosen.idx);
+      saveDB();
+
+      const pts = diff === "EASY" ? 10 : diff === "MEDIUM" ? 20 : 35;
+      currentQ = {
+        question: chosen.item[0],
+        options: [...chosen.item[1]].sort(() => Math.random() - 0.5),
+        answer: chosen.item[2],
+        reward: pts
+      };
+      pickedChoice = null;
+      pickedOk = null;
     }
 
-    function chooseQuestionOption(opt) {
-      if (selectedAns !== null || qQueue.length === 0) return;
-      const cur = qQueue[qIdx];
-      const ok = opt === cur.answer;
-      selectedAns = opt;
-      ansCorrect = ok;
-      beep(ok ? 840 : 220);
+    function answerCurrentQ(opt) {
+      if (!currentQ || pickedChoice !== null) return;
+      pickedChoice = opt;
+      const ok = opt === currentQ.answer;
+      pickedOk = ok;
       if (ok) {
-        qPoints += cur.pts;
-        qRightCount += 1;
+        addQCoins(currentQ.reward, 0);
+        noticeMsg = t().rightAnswer + currentQ.reward + t().coinUnit;
+      } else {
+        noticeMsg = t().wrongAnswer + " (" + currentQ.answer + ")";
       }
-      renderApp();
-    }
-
-    function nextQuestionStep() {
-      if (qQueue.length === 0) return;
-      qIdx += 1;
-      selectedAns = null;
-      ansCorrect = null;
-      if (qIdx >= qQueue.length) {
-        addReward(qPoints, qRightCount >= Math.ceil(qQueue.length / 2), qRightCount);
-        feedback = "Savollar yakunlandi! To‘g‘ri: " + qRightCount + "/" + qQueue.length + ", +" + qPoints + " ball.";
-        qQueue = [];
-      }
-      renderApp();
+      renderAll();
     }
 
     // 1. Harflarni joylashtirish
-    function initWordGame() {
-      const pool = WORDS_BY_DIFF[difficulty] || WORDS_BY_DIFF.EASY;
-      wordTarget = pool[Math.floor(Math.random() * pool.length)];
-      letterTiles = wordTarget.split("").sort(() => Math.random() - 0.5);
-      chosenIndices = [];
+    function getWordList() {
+      const l = GAME_WORDS[db.lang] || GAME_WORDS.uz;
+      return l[diff] || l.EASY;
     }
 
-    function toggleLetterTile(idx) {
-      if (chosenIndices.includes(idx)) return;
-      beep(620);
-      chosenIndices.push(idx);
-      renderApp();
+    function setupHarflar() {
+      const list = getWordList();
+      targetWord = list[Math.floor(Math.random() * list.length)];
+      shuffledLetters = targetWord.split("").sort(() => Math.random() - 0.5);
+      selectedLetterIdx = [];
     }
 
-    function undoLetterTile() {
-      beep(420);
-      chosenIndices.pop();
-      renderApp();
+    function clickLetter(i) {
+      if (selectedLetterIdx.includes(i)) return;
+      selectedLetterIdx.push(i);
+      renderAll();
     }
 
-    function checkWordGame() {
-      const formed = chosenIndices.map(i => letterTiles[i]).join("");
-      if (formed === wordTarget) {
-        beep(840);
-        const pts = difficulty === "EASY" ? 15 : difficulty === "MEDIUM" ? 25 : 40;
-        addReward(pts, true, 1);
-        feedback = "Barakalla! So‘z topildi: " + wordTarget + " (+" + pts + " ball)";
-        initWordGame();
+    function undoLetter() {
+      selectedLetterIdx.pop();
+      renderAll();
+    }
+
+    function checkHarflar() {
+      const word = selectedLetterIdx.map(i => shuffledLetters[i]).join("");
+      if (word === targetWord) {
+        const reward = diff === "EASY" ? 15 : diff === "MEDIUM" ? 25 : 40;
+        addQCoins(reward, 1);
+        noticeMsg = t().wonCoin + reward + t().coinUnit + " (" + targetWord + ")";
+        setupHarflar();
       } else {
-        beep(220);
-        feedback = "Hozircha '" + formed + "' mos kelmadi. Yana urinib ko‘ring.";
+        noticeMsg = t().wrongAnswer + " (" + (word || "—") + ")";
       }
-      renderApp();
+      renderAll();
     }
 
     // 2. So‘zni top
-    function initGuessGame() {
-      const pool = GUESS_WORDS[difficulty] || GUESS_WORDS.EASY;
-      secretGuess = pool[Math.floor(Math.random() * pool.length)];
-      guessHistory = [];
+    function setupSozTop() {
+      const list = getWordList();
+      guessSecret = list[Math.floor(Math.random() * list.length)];
+      guessLogs = [];
     }
 
-    function submitGuess() {
-      const inp = document.getElementById("guessWordInput");
+    function checkGuessWord() {
+      const inp = document.getElementById("guessBox");
       if (!inp) return;
       const val = inp.value.trim().toUpperCase();
       if (!val) return;
-      if (val === secretGuess) {
-        beep(840);
-        const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 30 : 45;
-        addReward(pts, true, 1);
-        feedback = "Topdingiz! Yashirin so‘z: " + secretGuess + " (+" + pts + " ball)";
-        initGuessGame();
+      if (val === guessSecret) {
+        const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 30 : 45;
+        addQCoins(reward, 1);
+        noticeMsg = t().wonCoin + reward + t().coinUnit + " (" + guessSecret + ")";
+        setupSozTop();
       } else {
-        beep(430);
-        const exact = [];
-        const present = [];
+        const matched = [];
         for (let i = 0; i < val.length; i++) {
-          const ch = val[i];
-          if (secretGuess[i] === ch) exact.push((i + 1) + "-harf (" + ch + ") to‘g‘ri joyda");
-          else if (secretGuess.includes(ch)) present.push(ch);
+          if (guessSecret[i] === val[i]) matched.push((i + 1) + ": " + val[i]);
         }
-        const info = exact.length
-          ? exact.join(", ")
-          : (present.length ? ("Boshqa o‘rinda bor harflar: " + [...new Set(present)].join(", ")) : "Mos harf topilmadi");
-        guessHistory.unshift(val + " -> " + info);
+        guessLogs.unshift(val + (matched.length ? (" -> " + matched.join(", ")) : " -> ✕"));
       }
-      renderApp();
+      renderAll();
     }
 
     // 3. Puzzle
-    function initPuzzle() {
-      puzzleMoves = 0;
-      if (difficulty === "EASY") {
-        puzzleGrid = [1, 2, 3, 4, 5, 6, 7, null, 8];
-      } else if (difficulty === "MEDIUM") {
-        puzzleGrid = [1, 2, 3, 4, null, 6, 7, 5, 8];
-      } else {
-        puzzleGrid = [1, 3, 6, 4, 2, 5, 7, 8, null];
-      }
+    function setupPuzzle() {
+      puzSteps = 0;
+      puzBoard = diff === "EASY"
+        ? [1, 2, 3, 4, 5, 6, 7, null, 8]
+        : (diff === "MEDIUM" ? [1, 2, 3, 4, null, 6, 7, 5, 8] : [1, 3, 6, 4, 2, 5, 7, 8, null]);
     }
 
-    function clickPuzzleTile(idx) {
-      const empty = puzzleGrid.indexOf(null);
-      const r1 = Math.floor(idx / 3), c1 = idx % 3;
+    function movePuzzle(i) {
+      const empty = puzBoard.indexOf(null);
+      const r1 = Math.floor(i / 3), c1 = i % 3;
       const r2 = Math.floor(empty / 3), c2 = empty % 3;
       if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
-        beep(580);
-        [puzzleGrid[idx], puzzleGrid[empty]] = [puzzleGrid[empty], puzzleGrid[idx]];
-        puzzleMoves += 1;
-        const solved = [1, 2, 3, 4, 5, 6, 7, 8, null].every((v, i) => puzzleGrid[i] === v);
-        if (solved) {
-          const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 35 : 50;
-          addReward(pts, true, 1);
-          feedback = "Puzzle " + puzzleMoves + " yurishda yig‘ildi! (+" + pts + " ball)";
-          initPuzzle();
+        [puzBoard[i], puzBoard[empty]] = [puzBoard[empty], puzBoard[i]];
+        puzSteps += 1;
+        const done = [1, 2, 3, 4, 5, 6, 7, 8, null].every((v, idx) => puzBoard[idx] === v);
+        if (done) {
+          const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 35 : 50;
+          addQCoins(reward, 1);
+          noticeMsg = t().wonCoin + reward + t().coinUnit;
+          setupPuzzle();
         }
       }
-      renderApp();
+      renderAll();
     }
 
     // 4. X / O
-    function initXO() {
-      xoBoard = Array(9).fill(null);
-      xoStatus = "Siz (X) boshlaysiz";
+    function setupXO() {
+      xoCells = Array(9).fill(null);
+      xoStateText = "X / O";
     }
 
-    function evalXO(b) {
+    function findWinnerXO(b) {
       const lines = [
         [0,1,2],[3,4,5],[6,7,8],
         [0,3,6],[1,4,7],[2,5,8],
@@ -592,7 +890,7 @@
       return b.every(Boolean) ? "DRAW" : null;
     }
 
-    function pickBotMove(b) {
+    function botTurnXO(b) {
       const lines = [
         [0,1,2],[3,4,5],[6,7,8],
         [0,3,6],[1,4,7],[2,5,8],
@@ -600,314 +898,269 @@
       ];
       const free = b.map((v, i) => v ? null : i).filter(v => v !== null);
       if (!free.length) return null;
+      if (diff === "EASY") return free[Math.floor(Math.random() * free.length)];
 
-      if (difficulty === "EASY") {
-        return free[Math.floor(Math.random() * free.length)];
-      }
-
-      // O‘rtacha va Qiyin: yutish yurishini tekshirish
       for (const [a, c, d] of lines) {
-        const line = [b[a], b[c], b[d]];
+        const arr = [b[a], b[c], b[d]];
         const idxs = [a, c, d];
-        if (line.filter(x => x === "O").length === 2 && line.includes(null)) {
-          return idxs[line.indexOf(null)];
-        }
+        if (arr.filter(x => x === "O").length === 2 && arr.includes(null)) return idxs[arr.indexOf(null)];
       }
-
-      // X ning yutishini bloklash
       for (const [a, c, d] of lines) {
-        const line = [b[a], b[c], b[d]];
+        const arr = [b[a], b[c], b[d]];
         const idxs = [a, c, d];
-        if (line.filter(x => x === "X").length === 2 && line.includes(null)) {
-          return idxs[line.indexOf(null)];
-        }
+        if (arr.filter(x => x === "X").length === 2 && arr.includes(null)) return idxs[arr.indexOf(null)];
       }
-
-      if (difficulty === "HARD" && b[4] === null) return 4;
+      if (diff === "HARD" && b[4] === null) return 4;
       return free[Math.floor(Math.random() * free.length)];
     }
 
-    function moveXO(idx) {
-      if (xoBoard[idx] || evalXO(xoBoard)) return;
-      beep(620);
-      xoBoard[idx] = "X";
-      let res = evalXO(xoBoard);
+    function playXO(i) {
+      if (xoCells[i] || findWinnerXO(xoCells)) return;
+      xoCells[i] = "X";
+      let res = findWinnerXO(xoCells);
       if (!res) {
-        const bMove = pickBotMove(xoBoard);
-        if (bMove !== null) {
-          xoBoard[bMove] = "O";
-          res = evalXO(xoBoard);
+        const bm = botTurnXO(xoCells);
+        if (bm !== null) {
+          xoCells[bm] = "O";
+          res = findWinnerXO(xoCells);
         }
       }
       if (res === "X") {
-        const pts = difficulty === "EASY" ? 15 : difficulty === "MEDIUM" ? 25 : 40;
-        addReward(pts, true, 1);
-        xoStatus = "Siz yutdingiz! +" + pts + " ball";
+        const reward = diff === "EASY" ? 15 : diff === "MEDIUM" ? 25 : 40;
+        addQCoins(reward, 1);
+        xoStateText = "X — " + t().wonCoin + reward + t().coinUnit;
       } else if (res === "O") {
-        xoStatus = "Raqib (O) yutdi";
+        xoStateText = "O";
       } else if (res === "DRAW") {
-        addReward(10, false, 0);
-        xoStatus = "Durang! +10 ball";
-      } else {
-        xoStatus = "Navbat sizda (X)";
+        addQCoins(5, 0);
+        xoStateText = "DRAW (+5 Q)";
       }
-      renderApp();
+      renderAll();
     }
 
-    // 5. Memory Cards
-    function initMemory() {
-      const icons = difficulty === "EASY"
-        ? ["★", "◆", "▲"]
-        : (difficulty === "MEDIUM" ? ["★", "◆", "▲", "●"] : ["★", "◆", "▲", "●", "✦", "❖"]);
-      memCards = [...icons, ...icons].sort(() => Math.random() - 0.5);
-      memFlipped = [];
-      memDone = [];
-      memTries = 0;
+    // 5. Rasmlarni top (SVG rasmlar bilan)
+    function setupRasmlar() {
+      const count = diff === "EASY" ? 3 : (diff === "MEDIUM" ? 4 : 6);
+      const chosen = ART_SHAPES.slice(0, count);
+      picDeck = [...chosen, ...chosen]
+        .map((svg, idx) => ({ id: idx, svg }))
+        .sort(() => Math.random() - 0.5);
+      picOpen = [];
+      picMatched = [];
     }
 
-    function flipMemCard(idx) {
-      if (memFlipped.includes(idx) || memDone.includes(idx) || memFlipped.length === 2) return;
-      beep(650);
-      memFlipped.push(idx);
-      if (memFlipped.length === 2) {
-        memTries += 1;
-        const [a, b] = memFlipped;
-        if (memCards[a] === memCards[b]) {
-          memDone.push(a, b);
-          memFlipped = [];
-          if (memDone.length === memCards.length) {
-            const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 30 : 45;
-            addReward(pts, true, 1);
-            feedback = "Barcha kartalar " + memTries + " urinishda topildi! (+" + pts + " ball)";
-            initMemory();
+    function clickPic(i) {
+      if (picOpen.includes(i) || picMatched.includes(i) || picOpen.length === 2) return;
+      picOpen.push(i);
+      if (picOpen.length === 2) {
+        const [a, b] = picOpen;
+        if (picDeck[a].svg === picDeck[b].svg) {
+          picMatched.push(a, b);
+          picOpen = [];
+          if (picMatched.length === picDeck.length) {
+            const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 30 : 45;
+            addQCoins(reward, 1);
+            noticeMsg = t().wonCoin + reward + t().coinUnit;
+            setupRasmlar();
           }
         } else {
           setTimeout(() => {
-            memFlipped = [];
-            renderApp();
+            picOpen = [];
+            renderAll();
           }, 450);
         }
       }
-      renderApp();
+      renderAll();
     }
 
-    function startGame(g) {
-      selectedGame = g;
-      if (g === "HARFLAR") initWordGame();
-      if (g === "SOZ_TOP") initGuessGame();
-      if (g === "PUZZLE") initPuzzle();
-      if (g === "XO") initXO();
-      if (g === "MEMORY") initMemory();
+    function initGameState(g) {
+      activeGame = g;
+      if (g === "HARFLAR") setupHarflar();
+      if (g === "SOZ_TOP") setupSozTop();
+      if (g === "PUZZLE") setupPuzzle();
+      if (g === "XO") setupXO();
+      if (g === "RASMLAR") setupRasmlar();
     }
 
-    function renderDifficultyButtons() {
-      return "<div class='row' style='margin-top:8px;'>" +
-        LEVELS.map(([key, label]) => {
-          const cls = difficulty === key ? (key === "EASY" ? "accent" : (key === "MEDIUM" ? "amber" : "ans-bad")) : "";
-          return "<button class='" + cls + "' onclick='setDifficulty(\"" + key + "\")'>" + label + "</button>";
-        }).join("") +
+    function renderDiffBar() {
+      return "<div class='row'>" +
+        ["EASY", "MEDIUM", "HARD"].map(d =>
+          "<button class='" + (diff === d ? "primary" : "") + "' onclick='setDiff(\"" + d + "\")'>" + t().diff[d] + "</button>"
+        ).join("") +
         "</div>";
     }
 
-    function grantRoleAdmin() {
-      const actor = ensureUser(uid);
-      if (actor.role !== "SUPER_ADMIN") {
-        feedback = "Faqat Bosh Admin (7092119152) rol bera oladi.";
-        renderApp();
+    function assignAdminRole() {
+      const me = ensureUser(uid);
+      if (me.role !== "SUPER_ADMIN") {
+        noticeMsg = "7092119152";
+        renderAll();
         return;
       }
-      const targetId = document.getElementById("targetAdminId").value.trim();
-      const role = document.getElementById("targetAdminRole").value;
+      const targetId = document.getElementById("admTargetId").value.trim();
+      const role = document.getElementById("admRoleSel").value;
       if (!targetId) return;
-      if (targetId === SUPER_ADMIN_ID && role !== "SUPER_ADMIN") {
-        feedback = "Bosh Admin rolini o‘zgartirib bo‘lmaydi.";
-        renderApp();
-        return;
-      }
+      if (targetId === SUPER_ADMIN_ID && role !== "SUPER_ADMIN") return;
       const target = ensureUser(targetId);
       target.role = role;
-      saveStore();
-      feedback = targetId + " uchun " + role + " saqlandi.";
-      renderApp();
+      saveDB();
+      noticeMsg = targetId + " -> " + role;
+      renderAll();
     }
 
-    function toggleSubAdmin() {
-      const actor = ensureUser(uid);
-      if (!["ADMIN", "SUPER_ADMIN"].includes(actor.role)) {
-        feedback = "Admin huquqi kerak.";
-        renderApp();
-        return;
-      }
-      store.forceSub = !store.forceSub;
-      saveStore();
-      feedback = "Majburiy obuna: " + (store.forceSub ? "ON" : "OFF");
-      renderApp();
-    }
-
-    function renderApp() {
+    function renderAll() {
       const me = ensureUser(uid);
-      const canSeeAdmin = ["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role);
-      const navItems = SECTIONS.filter(([k]) => k !== "ADMIN" || canSeeAdmin);
+      document.getElementById("coinBalance").textContent = String(me.coins);
+      document.getElementById("userSub").textContent =
+        me.name + " (" + me.id + ") • Lvl " + me.level + " • " + me.role;
 
-      document.getElementById("mainNav").innerHTML = navItems
-        .map(([k, label]) => "<button class='nav-pill " + (currentSection === k ? "active" : "") + "' onclick='setSection(\"" + k + "\")'>" + label + "</button>")
-        .join("");
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === db.lang);
+      });
 
-      const area = document.getElementById("contentArea");
-      const noticeHtml = feedback ? "<div class='status-box'>" + feedback + "</div>" : "";
+      const canAdmin = ["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role);
+      const menuKeys = ["SAVOLLAR", "OYINLAR", "TOP", "REYTING", "PROFIL"];
+      if (canAdmin) menuKeys.push("ADMIN");
 
-      if (currentSection === "GAMES") {
-        const gameList = [
-          ["HARFLAR", "1. Harflarni joylashtirish"],
-          ["SOZ_TOP", "2. So‘zni top"],
-          ["PUZZLE", "3. Puzzle"],
-          ["XO", "4. X / O"],
-          ["MEMORY", "5. Memory Cards"]
-        ];
+      document.getElementById("mainMenu").innerHTML = menuKeys.map(k => {
+        const [title, desc] = t().menu[k];
+        return "<button class='menu-card " + (activeSection === k ? "active" : "") + "' onclick='setSection(\"" + k + "\")'>" +
+          "<span class='m-title'>" + title + "</span><span class='m-desc'>" + desc + "</span></button>";
+      }).join("");
 
-        let gBody = "";
-        if (selectedGame === "HARFLAR") {
-          const pickedText = chosenIndices.map(i => letterTiles[i]).join("");
-          gBody = "<div class='card'><b>Harflarni joylashtirish</b>" +
-            "<div class='muted'>So‘z uzunligi: " + wordTarget.length + " ta harf (" + difficulty + ")</div>" +
-            "<div class='row' style='margin:10px 0;'>" +
-            letterTiles.map((ch, i) => "<button " + (chosenIndices.includes(i) ? "disabled style='opacity:0.4'" : "") + " onclick='toggleLetterTile(" + i + ")'>" + ch + "</button>").join("") +
-            "</div>" +
-            "<div>Yig‘ilgan so‘z: <b>" + (pickedText || "—") + "</b></div>" +
+      const stage = document.getElementById("stage");
+      const noticeHtml = noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "";
+
+      if (activeSection === "SAVOLLAR") {
+        let qCard = "";
+        if (currentQ) {
+          qCard = "<div class='card'>" +
+            "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
+            "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
             "<div class='row' style='margin-top:10px;'>" +
-            "<button class='accent' onclick='checkWordGame()'>Tekshirish</button>" +
-            "<button onclick='undoLetterTile()'>Oxirgi harfni olish</button>" +
-            "<button onclick='initWordGame();renderApp()'>Yangi so‘z</button>" +
-            "</div></div>";
-        } else if (selectedGame === "SOZ_TOP") {
-          gBody = "<div class='card'><b>So‘zni top</b>" +
-            "<div class='muted'>Yashirin so‘z (" + secretGuess.length + " harfli) ni kiriting:</div>" +
-            "<div class='row' style='margin-top:8px;'>" +
-            "<input id='guessWordInput' placeholder='So‘zni yozing...' />" +
-            "<button class='accent' onclick='submitGuess()'>Tekshirish</button>" +
-            "<button onclick='initGuessGame();renderApp()'>Yangi so‘z</button>" +
-            "</div>" +
-            guessHistory.map(h => "<div class='log-item'>" + h + "</div>").join("") +
-            "</div>";
-        } else if (selectedGame === "PUZZLE") {
-          gBody = "<div class='card'><b>Puzzle (1..8 tartiblang)</b>" +
-            "<div class='muted'>Yurishlar: " + puzzleMoves + "</div>" +
-            "<div class='puz-board'>" +
-            puzzleGrid.map((val, i) => "<button class='puz-btn' onclick='clickPuzzleTile(" + i + ")'>" + (val || "") + "</button>").join("") +
-            "</div>" +
-            "<button onclick='initPuzzle();renderApp()'>Qayta boshlash</button></div>";
-        } else if (selectedGame === "XO") {
-          gBody = "<div class='card'><b>X / O</b>" +
-            "<div class='muted'>" + xoStatus + "</div>" +
-            "<div class='xo-board'>" +
-            xoBoard.map((val, i) => "<button class='xo-btn' onclick='moveXO(" + i + ")'>" + (val || "") + "</button>").join("") +
-            "</div>" +
-            "<button onclick='initXO();renderApp()'>Yangi o‘yin</button></div>";
-        } else if (selectedGame === "MEMORY") {
-          const cols = difficulty === "HARD" ? "repeat(4, 68px)" : "repeat(3, 68px)";
-          gBody = "<div class='card'><b>Memory Cards</b>" +
-            "<div class='muted'>Urinishlar: " + memTries + "</div>" +
-            "<div class='mem-board' style='grid-template-columns:" + cols + "'>" +
-            memCards.map((sym, i) => {
-              const show = memFlipped.includes(i) || memDone.includes(i);
-              return "<button class='mem-btn " + (memDone.includes(i) ? "ans-ok" : "") + "' onclick='flipMemCard(" + i + ")'>" + (show ? sym : "?") + "</button>";
-            }).join("") +
-            "</div>" +
-            "<button onclick='initMemory();renderApp()'>Qayta boshlash</button></div>";
-        }
-
-        area.innerHTML =
-          "<h3>Games</h3>" +
-          "<div class='row'>" +
-          gameList.map(([k, title]) => "<button class='" + (selectedGame === k ? "accent" : "") + "' onclick='startGame(\"" + k + "\");renderApp()'>" + title + "</button>").join("") +
-          "</div>" +
-          renderDifficultyButtons() +
-          noticeHtml +
-          gBody;
-      } else if (currentSection === "SAVOLLAR") {
-        let qView = "";
-        if (qQueue.length > 0) {
-          const cur = qQueue[qIdx];
-          qView = "<div class='card'><div><b>" + cur.text + "</b></div>" +
-            "<div class='row' style='margin-top:10px;'>" +
-            cur.options.map(opt => {
+            currentQ.options.map(opt => {
               let cls = "";
-              if (selectedAns !== null) {
-                if (opt === cur.answer) cls = "ans-ok";
-                else if (opt === selectedAns && !ansCorrect) cls = "ans-bad";
+              if (pickedChoice !== null) {
+                if (opt === currentQ.answer) cls = "ans-ok";
+                else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
               }
-              return "<button class='" + cls + "' onclick='chooseQuestionOption(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
+              return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
             }).join("") +
             "</div>" +
-            (selectedAns !== null
-              ? "<div style='margin-top:10px;'><button class='accent' onclick='nextQuestionStep()'>Keyingi savol →</button></div>"
+            (pickedChoice !== null
+              ? "<div style='margin-top:12px;'><button class='primary' onclick='prepareNextQuestion();renderAll()'>" + t().nextQ + "</button></div>"
               : "") +
             "</div>";
         }
 
-        area.innerHTML =
-          "<h3>Savollar</h3>" +
-          renderDifficultyButtons() +
+        stage.innerHTML =
+          "<h3>" + t().menu.SAVOLLAR[0] + "</h3>" +
+          renderDiffBar() +
           "<div class='row' style='margin-top:10px;'>" +
-          "<button class='accent' onclick='startQuestions()'>Boshlash: " + currentCat + " (" + difficulty + ")</button>" +
+          "<button class='primary' onclick='prepareNextQuestion();renderAll()'>" + t().startQuiz + " (" + cat + ")</button>" +
           "</div>" +
           noticeHtml +
-          qView +
-          "<div class='cat-grid'>" +
-          CATEGORIES.map((c, idx) => "<button class='" + (currentCat === c ? "accent" : "") + "' onclick='currentCat=" + JSON.stringify(c) + ";renderApp()'>" + (idx + 1) + ". " + c + "</button>").join("") +
+          qCard +
+          "<div class='cat-list'>" +
+          CATEGORIES.map(c =>
+            "<button class='" + (cat === c ? "primary" : "") + "' onclick='cat=" + JSON.stringify(c) + ";prepareNextQuestion();renderAll()'>" + c + "</button>"
+          ).join("") +
           "</div>";
-      } else if (currentSection === "PROFIL") {
-        area.innerHTML =
-          "<h3>Profil</h3>" +
+      } else if (activeSection === "OYINLAR") {
+        const gKeys = ["HARFLAR", "SOZ_TOP", "PUZZLE", "XO", "RASMLAR"];
+        let gView = "";
+
+        if (activeGame === "HARFLAR") {
+          const built = selectedLetterIdx.map(i => shuffledLetters[i]).join("");
+          gView = "<div class='card'><b>" + t().games.HARFLAR + "</b>" +
+            "<div class='row' style='margin:10px 0;'>" +
+            shuffledLetters.map((ch, i) =>
+              "<button " + (selectedLetterIdx.includes(i) ? "disabled style='opacity:0.35'" : "") + " onclick='clickLetter(" + i + ")'>" + ch + "</button>"
+            ).join("") +
+            "</div>" +
+            "<div><b>" + (built || "—") + "</b></div>" +
+            "<div class='row' style='margin-top:10px;'>" +
+            "<button class='primary' onclick='checkHarflar()'>" + t().check + "</button>" +
+            "<button onclick='undoLetter()'>" + t().undo + "</button>" +
+            "<button onclick='setupHarflar();renderAll()'>" + t().reset + "</button>" +
+            "</div></div>";
+        } else if (activeGame === "SOZ_TOP") {
+          gView = "<div class='card'><b>" + t().games.SOZ_TOP + " (" + guessSecret.length + ")</b>" +
+            "<div class='row' style='margin-top:8px;'>" +
+            "<input id='guessBox' placeholder='...' />" +
+            "<button class='primary' onclick='checkGuessWord()'>" + t().check + "</button>" +
+            "<button onclick='setupSozTop();renderAll()'>" + t().reset + "</button>" +
+            "</div>" +
+            guessLogs.map(line => "<div class='card' style='padding:8px;margin-top:6px;'>" + line + "</div>").join("") +
+            "</div>";
+        } else if (activeGame === "PUZZLE") {
+          gView = "<div class='card'><b>" + t().games.PUZZLE + "</b> <span class='muted'>(" + puzSteps + ")</span>" +
+            "<div class='grid-3'>" +
+            puzBoard.map((n, i) => "<button class='cell-3' onclick='movePuzzle(" + i + ")'>" + (n || "") + "</button>").join("") +
+            "</div>" +
+            "<button onclick='setupPuzzle();renderAll()'>" + t().reset + "</button></div>";
+        } else if (activeGame === "XO") {
+          gView = "<div class='card'><b>" + t().games.XO + "</b> <span class='muted'>" + xoStateText + "</span>" +
+            "<div class='grid-3'>" +
+            xoCells.map((v, i) => "<button class='cell-3' onclick='playXO(" + i + ")'>" + (v || "") + "</button>").join("") +
+            "</div>" +
+            "<button onclick='setupXO();renderAll()'>" + t().reset + "</button></div>";
+        } else if (activeGame === "RASMLAR") {
+          gView = "<div class='card'><b>" + t().games.RASMLAR + "</b>" +
+            "<div class='muted' style='margin-top:4px;'>" + t().rasmlarHint + "</div>" +
+            "<div class='mem-grid'>" +
+            picDeck.map((item, i) => {
+              const open = picOpen.includes(i) || picMatched.includes(i);
+              return "<button class='mem-tile " + (picMatched.includes(i) ? "ans-ok" : "") + "' onclick='clickPic(" + i + ")'>" +
+                (open ? item.svg : "<span style='font-size:20px;font-weight:800;'>?</span>") +
+                "</button>";
+            }).join("") +
+            "</div>" +
+            "<button onclick='setupRasmlar();renderAll()'>" + t().reset + "</button></div>";
+        }
+
+        stage.innerHTML =
+          "<h3>" + t().menu.OYINLAR[0] + "</h3>" +
+          "<div class='row' style='margin-bottom:8px;'>" +
+          gKeys.map(k => "<button class='" + (activeGame === k ? "primary" : "") + "' onclick='initGameState(\"" + k + "\");renderAll()'>" + t().games[k] + "</button>").join("") +
+          "</div>" +
+          renderDiffBar() +
+          noticeHtml +
+          gView;
+      } else if (activeSection === "TOP" || activeSection === "REYTING") {
+        const list = Object.values(db.users).sort((a, b) => b.coins - a.coins);
+        stage.innerHTML =
+          "<h3>" + (activeSection === "TOP" ? t().menu.TOP[0] : t().menu.REYTING[0]) + "</h3>" +
+          list.map((u, idx) =>
+            "<div class='rank-row'><div><b>#" + (idx + 1) + " " + u.name + "</b> <span class='muted'>(" + u.id + ")</span></div>" +
+            "<div><b>" + u.coins + " Q tanga</b></div></div>"
+          ).join("");
+      } else if (activeSection === "PROFIL") {
+        stage.innerHTML =
+          "<h3>" + t().menu.PROFIL[0] + "</h3>" +
           "<div class='card'>" +
-          "<div>Ism: <b>" + me.name + "</b></div>" +
-          "<div>ID: <b>" + me.id + "</b></div>" +
-          "<div>Rol: <b>" + me.role + "</b></div>" +
-          "<div>Ball: <b>" + me.score + "</b></div>" +
-          "<div>Daraja (Lvl): <b>" + me.level + "</b></div>" +
-          "<div>G‘alabalar: <b>" + me.wins + "</b></div>" +
-          "</div>";
-      } else if (currentSection === "REYTING") {
-        const sorted = Object.values(store.users).sort((a, b) => b.score - a.score);
-        area.innerHTML = "<h3>Reyting</h3>" +
-          sorted.map((u, idx) => "<div class='card'>#" + (idx + 1) + " <b>" + u.name + "</b> (" + u.id + ") — <b>" + u.score + "</b> ball</div>").join("");
-      } else if (currentSection === "KUNLIK") {
-        area.innerHTML =
-          "<h3>Kunlik</h3>" +
-          "<div class='muted'>Bugungi topshiriqni bajarib qo‘shimcha ball oling.</div>" +
-          noticeHtml +
-          "<div style='margin-top:10px;'><button class='accent' onclick='addReward(35, true, 1);feedback=\"Kunlik topshiriq bajarildi! +35 ball\";renderApp()'>Kunlik ballni olish (+35)</button></div>";
-      } else if (currentSection === "YUTUQLAR") {
-        area.innerHTML =
-          "<h3>Yutuqlar</h3>" +
-          "<div class='card'>First Quiz • Quiz Master • 100 Correct Answers • 10 Wins • 7 Days Streak • Puzzle Master • Memory Master</div>";
-      } else if (currentSection === "SOZLAMALAR") {
-        area.innerHTML =
-          "<h3>Sozlamalar</h3>" +
-          "<div class='row'>" +
-          "<button onclick='beep(520);document.body.classList.toggle(\"light\")'>Yorug‘ / Tungi rejim</button>" +
-          "<button onclick='store.sound=!store.sound;saveStore();renderApp()'>Ovoz: " + (store.sound ? "Yoqilgan" : "O‘chirilgan") + "</button>" +
-          "</div>" +
+          "<div><b>" + me.name + "</b></div>" +
+          "<div class='muted'>ID: " + me.id + " • " + me.role + "</div>" +
+          "<div style='margin-top:8px;'><b>Q tanga: " + me.coins + "</b> • Level: " + me.level + " • Wins: " + me.wins + "</div>" +
           "<div class='row' style='margin-top:12px;'>" +
-          "<input id='profileUidBox' value='" + uid + "' style='width:140px;' />" +
-          "<button class='accent' onclick='const v=document.getElementById(\"profileUidBox\").value.trim();if(v){uid=v;renderApp();}'>ID ni saqlash</button>" +
-          "</div>";
-      } else if (currentSection === "ADMIN") {
-        area.innerHTML =
-          "<h3>Admin (Bosh Admin: 7092119152)</h3>" +
-          "<div class='muted'>Majburiy obuna: <b>" + (store.forceSub ? "ON" : "OFF") + "</b></div>" +
+          "<input id='uidSwitchBox' value='" + uid + "' style='width:140px;' />" +
+          "<button class='primary' onclick='const v=document.getElementById(\"uidSwitchBox\").value.trim();if(v){uid=v;renderAll();}'>ID</button>" +
+          "</div></div>";
+      } else if (activeSection === "ADMIN") {
+        stage.innerHTML =
+          "<h3>" + t().menu.ADMIN[0] + " (7092119152)</h3>" +
           noticeHtml +
-          "<div style='margin-top:10px;'><button onclick='toggleSubAdmin()'>Majburiy obunani o‘zgartirish</button></div>" +
-          "<div class='row' style='margin-top:12px;'>" +
-          "<input id='targetAdminId' placeholder='Telegram ID' />" +
-          "<select id='targetAdminRole'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
-          "<button class='accent' onclick='grantRoleAdmin()'>Rol berish</button>" +
+          "<div class='row' style='margin-top:10px;'>" +
+          "<input id='admTargetId' placeholder='User ID' />" +
+          "<select id='admRoleSel'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
+          "<button class='primary' onclick='assignAdminRole()'>OK</button>" +
           "</div>";
       }
     }
 
-    startGame("HARFLAR");
-    renderApp();
+    prepareNextQuestion();
+    initGameState("HARFLAR");
+    renderAll();
   </script>
 </body>
 </html>
