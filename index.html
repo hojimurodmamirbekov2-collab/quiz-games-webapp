@@ -121,6 +121,40 @@
     .menu-card .m-title { font-size: 15px; font-weight: 800; display: block; }
     .menu-card .m-desc { font-size: 12px; opacity: 0.85; margin-top: 4px; display: block; }
 
+    /* Alohida mavzu / til oynasi (modal) */
+    .picker-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 12, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .picker-modal.open { display: flex; }
+    .picker-window {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .hint-box {
@@ -372,14 +406,19 @@
     <section class="panel" id="stage"></section>
   </main>
 
+  <!-- Alohida mavzular / tillar oynasi -->
+  <div class="picker-modal" id="pickerModal" onclick="if(event.target===this)closePickerModal()">
+    <div class="picker-window" id="pickerWindow"></div>
+  </div>
+
   <script>
     const SUPER_ADMIN_ID = "7092119152";
 
     const I18N = {
       uz: {
         menu: {
-          SAVOLLAR: ["Savollar", "20 bo‘lim • 3 daraja • 60 savol/bo‘lim"],
-          TIL_ORGANISH: ["Til o‘rganish", "10 til • har birida 20 savol"],
+          SAVOLLAR: ["Savollar", "Alohida oyna • 20 bo‘lim"],
+          TIL_ORGANISH: ["Til o‘rganish", "Alohida oyna • 10 til"],
           OYINLAR: ["O‘yinlar", "5 ta real o‘yin"],
           TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
           REYTING: ["Reyting", "Umumiy reyting"],
@@ -387,11 +426,12 @@
           ADMIN: ["Admin", "Kuchaytirilgan boshqaruv"]
         },
         diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
+        closeWin: "✕ Yopish",
         backToMenu: "← Bosh menyu",
-        backToTopics: "← 20 bo‘limga qaytish",
-        backToLangs: "← 10 tilga qaytish",
-        chooseTopic: "20 ta bo‘limdan birini tanlang (Oson, O‘rtacha, Qiyin — har birida 20 tadan savol):",
-        chooseLangTopic: "O‘rganmoqchi bo‘lgan 10 tildan birini tanlang (har birida 20 ta savol):",
+        openTopicsWin: "Mavzular oynasini ochish",
+        openLangsWin: "Tillar oynasini ochish",
+        chooseTopic: "Alohida oynadan 20 ta bo‘limdan birini tanlang (Oson, O‘rtacha, Qiyin):",
+        chooseLangTopic: "Alohida oynadan 10 tildan birini tanlang (Oson, O‘rtacha, Qiyin):",
         nextQ: "Keyingi savol →",
         check: "Tekshirish",
         reset: "Yangi so‘z / Qayta",
@@ -413,8 +453,8 @@
       },
       ru: {
         menu: {
-          SAVOLLAR: ["Вопросы", "20 тем • 3 уровня • по 20 вопросов"],
-          TIL_ORGANISH: ["Изучение языков", "10 языков • по 20 вопросов"],
+          SAVOLLAR: ["Вопросы", "Отдельное окно • 20 тем"],
+          TIL_ORGANISH: ["Изучение языков", "Отдельное окно • 10 языков"],
           OYINLAR: ["Игры", "5 реальных игр"],
           TOP: ["Топ игроков", "Больше всего Q монет"],
           REYTING: ["Рейтинг", "Общий рейтинг"],
@@ -422,11 +462,12 @@
           ADMIN: ["Админ", "Расширенная панель"]
         },
         diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
+        closeWin: "✕ Закрыть",
         backToMenu: "← Главное меню",
-        backToTopics: "← К 20 разделам",
-        backToLangs: "← К 10 языкам",
-        chooseTopic: "Выберите один из 20 разделов (по 20 вопросов на каждом уровне):",
-        chooseLangTopic: "Выберите один из 10 языков (в каждом по 20 вопросов):",
+        openTopicsWin: "Открыть окно тем",
+        openLangsWin: "Открыть окно языков",
+        chooseTopic: "Выберите тему в отдельном окне (Лёгкий, Средний, Сложный):",
+        chooseLangTopic: "Выберите язык в отдельном окне (Лёгкий, Средний, Сложный):",
         nextQ: "Следующий вопрос →",
         check: "Проверить",
         reset: "Новое слово / Сброс",
@@ -448,8 +489,8 @@
       },
       en: {
         menu: {
-          SAVOLLAR: ["Questions", "20 topics • 3 levels • 20 Qs each"],
-          TIL_ORGANISH: ["Language Learning", "10 languages • 20 Qs each"],
+          SAVOLLAR: ["Questions", "Separate window • 20 topics"],
+          TIL_ORGANISH: ["Language Learning", "Separate window • 10 langs"],
           OYINLAR: ["Games", "5 real games"],
           TOP: ["Top Players", "Highest Q coins"],
           REYTING: ["Ranking", "Overall ranking"],
@@ -457,11 +498,12 @@
           ADMIN: ["Admin", "Enhanced control panel"]
         },
         diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
+        closeWin: "✕ Close",
         backToMenu: "← Main menu",
-        backToTopics: "← Back to 20 topics",
-        backToLangs: "← Back to 10 languages",
-        chooseTopic: "Pick one of the 20 topics (20 questions per difficulty):",
-        chooseLangTopic: "Pick one of the 10 languages (20 questions each):",
+        openTopicsWin: "Open topics window",
+        openLangsWin: "Open languages window",
+        chooseTopic: "Choose a topic in the separate window (Easy, Medium, Hard):",
+        chooseLangTopic: "Choose a language in the separate window (Easy, Medium, Hard):",
         nextQ: "Next question →",
         check: "Check",
         reset: "New word / Reset",
@@ -483,8 +525,8 @@
       },
       tr: {
         menu: {
-          SAVOLLAR: ["Sorular", "20 konu • 3 seviye • 20’şer soru"],
-          TIL_ORGANISH: ["Dil Öğrenme", "10 dil • her birinde 20 soru"],
+          SAVOLLAR: ["Sorular", "Ayrı pencere • 20 konu"],
+          TIL_ORGANISH: ["Dil Öğrenme", "Ayrı pencere • 10 dil"],
           OYINLAR: ["Oyunlar", "5 gerçek oyun"],
           TOP: ["En İyiler", "En yüksek Q coin"],
           REYTING: ["Sıralama", "Genel sıralama"],
@@ -492,11 +534,12 @@
           ADMIN: ["Admin", "Gelişmiş yönetim"]
         },
         diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
+        closeWin: "✕ Kapat",
         backToMenu: "← Ana menü",
-        backToTopics: "← 20 konuya dön",
-        backToLangs: "← 10 dile dön",
-        chooseTopic: "20 konudan birini seçin (her seviyede 20’şer soru):",
-        chooseLangTopic: "Öğrenmek istediğiniz 10 dilden birini seçin (20’şer soru):",
+        openTopicsWin: "Konu penceresini aç",
+        openLangsWin: "Dil penceresini aç",
+        chooseTopic: "Ayrı pencereden 20 konudan birini seçin (Kolay, Orta, Zor):",
+        chooseLangTopic: "Ayrı pencereden 10 dilden birini seçin (Kolay, Orta, Zor):",
         nextQ: "Sonraki soru →",
         check: "Kontrol et",
         reset: "Yeni kelime / Sıfırla",
@@ -530,7 +573,7 @@
       "Yapon tili", "Nemis tili", "Fransuz tili", "Ispan tili", "Xitoy tili"
     ];
 
-    // Har bir mavzuning har bir darajasiga (EASY, MEDIUM, HARD) 20 tadan savol yaratadi
+    // Har bir mavzuning Oson / O‘rtacha / Qiyin darajalariga 20 tadan savol
     function generate20ForLevel(topic, levelKey) {
       const lvlTag = levelKey === "EASY" ? "Oson" : (levelKey === "MEDIUM" ? "O‘rtacha" : "Qiyin");
 
@@ -607,8 +650,8 @@
         const idx = i + 1;
         return [
           `${topic} (${lvlTag}) — #${idx} savol: qaysi variant to‘g‘ri?`,
-          [`${topic} javob ${idx}A`, `${topic} javob ${idx}B`, `${topic} javob ${idx}C`, `${topic} javob ${idx}D`],
-          `${topic} javob ${idx}A`
+          [`${topic} [${lvlTag}] ${idx}A`, `${topic} [${lvlTag}] ${idx}B`, `${topic} [${lvlTag}] ${idx}C`, `${topic} [${lvlTag}] ${idx}D`],
+          `${topic} [${lvlTag}] ${idx}A`
         ];
       });
 
@@ -633,7 +676,7 @@
       }
     }
 
-    // 10 ta tilning har biriga 20 tadan o‘quv savoli/mashqi
+    // 10 ta tilning har biriga Oson / O‘rtacha / Qiyin darajalar bo‘yicha 20 tadan mashq
     const LEARN_PACKS = {};
     const sampleVocab = {
       "Ingliz tili": [
@@ -709,17 +752,21 @@
     };
 
     for (const lName of LEARN_LANGS_10) {
+      LEARN_PACKS[lName] = { EASY: [], MEDIUM: [], HARD: [] };
       const seeds = sampleVocab[lName] || [];
-      LEARN_PACKS[lName] = Array.from({ length: 20 }, (_, i) => {
-        const s = seeds[i % seeds.length];
-        if (i < seeds.length) return s;
-        const num = i + 1;
-        return [
-          `${lName} mashq #${num}: '${s[3]}' so‘ziga mos variantni toping`,
-          [s[3], `${lName} #${num}B`, `${lName} #${num}C`, `${lName} #${num}D`],
-          s[3]
-        ];
-      });
+      for (const lv of ["EASY", "MEDIUM", "HARD"]) {
+        const tag = lv === "EASY" ? "Oson" : (lv === "MEDIUM" ? "O‘rtacha" : "Qiyin");
+        LEARN_PACKS[lName][lv] = Array.from({ length: 20 }, (_, i) => {
+          const s = seeds[i % seeds.length];
+          if (i < 5) return [`[${tag} • ${lName} #${i + 1}] ${s[0]}`, s[1], s[2]];
+          const num = i + 1;
+          return [
+            `[${tag} • ${lName} #${num}] '${s[3]}' so‘ziga mos javobni toping`,
+            [s[3], `${lName} ${tag} ${num}B`, `${lName} ${tag} ${num}C`, `${lName} ${tag} ${num}D`],
+            s[3]
+          ];
+        });
+      }
     }
 
     const WORD_BANK = {
@@ -915,7 +962,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "quiz_and_game_langs10_v10";
+    const STORAGE_KEY = "quiz_and_game_modal_v11";
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -943,6 +990,7 @@
     let uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && String(tg.initDataUnsafe.user.id)) || SUPER_ADMIN_ID;
 
     let activeSection = "HOME";
+    let pickerMode = null; // "TOPICS" | "LANGS" | null
     let selectedTopic = null;
     let selectedLearnLang = null;
     let diff = "EASY";
@@ -1030,18 +1078,28 @@
       renderAll();
     }
 
+    function openPickerModal(mode) {
+      pickerMode = mode;
+      renderPickerModal();
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function closePickerModal() {
+      pickerMode = null;
+      document.getElementById("pickerModal").classList.remove("open");
+    }
+
     function openSection(sec) {
       SFX.click();
       activeSection = sec;
       noticeMsg = "";
       if (sec === "SAVOLLAR") {
-        selectedTopic = null;
-        currentQ = null;
+        openPickerModal("TOPICS");
       } else if (sec === "TIL_ORGANISH") {
-        selectedLearnLang = null;
-        currentQ = null;
-      } else if (sec === "OYINLAR") {
-        initGameState(activeGame);
+        openPickerModal("LANGS");
+      } else {
+        closePickerModal();
+        if (sec === "OYINLAR") initGameState(activeGame);
       }
       renderAll();
     }
@@ -1050,6 +1108,7 @@
       SFX.click();
       selectedTopic = topicName;
       noticeMsg = "";
+      closePickerModal();
       prepareNextQuestion();
       renderAll();
     }
@@ -1058,6 +1117,7 @@
       SFX.click();
       selectedLearnLang = langName;
       noticeMsg = "";
+      closePickerModal();
       prepareNextLearnQuestion();
       renderAll();
     }
@@ -1069,6 +1129,7 @@
       if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
       if (activeSection === "TIL_ORGANISH" && selectedLearnLang) prepareNextLearnQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
+      if (pickerMode) renderPickerModal();
       renderAll();
     }
 
@@ -1112,7 +1173,8 @@
 
     function prepareNextLearnQuestion() {
       if (!selectedLearnLang) return;
-      const pool = LEARN_PACKS[selectedLearnLang] || LEARN_PACKS["Ingliz tili"];
+      const langPack = LEARN_PACKS[selectedLearnLang] || LEARN_PACKS["Ingliz tili"];
+      const pool = langPack[diff] || langPack.EASY;
       const bucketKey = "L_" + selectedLearnLang + "_" + diff;
       if (!db.usedQuestions[bucketKey]) db.usedQuestions[bucketKey] = [];
 
@@ -1413,6 +1475,39 @@
         "</div>";
     }
 
+    function renderPickerModal() {
+      const win = document.getElementById("pickerWindow");
+      if (!win || !pickerMode) return;
+
+      if (pickerMode === "TOPICS") {
+        win.innerHTML =
+          "<div class='picker-header'>" +
+          "<b>" + t().menu.SAVOLLAR[0] + " (20 bo‘lim • " + t().diff[diff] + ")</b>" +
+          "<button onclick='SFX.click();closePickerModal()'>" + t().closeWin + "</button>" +
+          "</div>" +
+          renderDiffBar() +
+          "<div class='muted' style='margin-top:10px;'>" + t().chooseTopic + "</div>" +
+          "<div class='topics-grid'>" +
+          TOPICS_20.map((tp, idx) =>
+            "<button onclick='openTopic(" + JSON.stringify(tp) + ")'>" + (idx + 1) + ". " + tp + " (20)</button>"
+          ).join("") +
+          "</div>";
+      } else if (pickerMode === "LANGS") {
+        win.innerHTML =
+          "<div class='picker-header'>" +
+          "<b>" + t().menu.TIL_ORGANISH[0] + " (10 til • " + t().diff[diff] + ")</b>" +
+          "<button onclick='SFX.click();closePickerModal()'>" + t().closeWin + "</button>" +
+          "</div>" +
+          renderDiffBar() +
+          "<div class='muted' style='margin-top:10px;'>" + t().chooseLangTopic + "</div>" +
+          "<div class='topics-grid'>" +
+          LEARN_LANGS_10.map((lName, idx) =>
+            "<button onclick='openLearnLang(" + JSON.stringify(lName) + ")'>" + (idx + 1) + ". " + lName + " (20)</button>"
+          ).join("") +
+          "</div>";
+      }
+    }
+
     function assignAdminRole() {
       const me = ensureUser(uid);
       if (me.role !== "SUPER_ADMIN") {
@@ -1474,7 +1569,7 @@
       renderAll();
     }
 
-    function renderQuizRunner(backFn, backLabel, titleText, nextFn) {
+    function renderQuizRunner(modalMode, openLabel, titleText, nextFn) {
       const qCard = currentQ
         ? "<div class='card'>" +
           "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
@@ -1496,7 +1591,10 @@
         : "";
 
       return "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
-        "<button onclick='SFX.click();" + backFn + "();currentQ=null;noticeMsg=\"\";renderAll()'>" + backLabel + "</button>" +
+        "<div class='row'>" +
+          "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
+          "<button class='primary' onclick='SFX.click();openPickerModal(\"" + modalMode + "\")'>" + openLabel + "</button>" +
+        "</div>" +
         "<b>" + titleText + "</b>" +
         "</div>" +
         renderDiffBar() +
@@ -1519,9 +1617,6 @@
       const menuKeys = ["SAVOLLAR", "TIL_ORGANISH", "OYINLAR", "TOP", "REYTING", "PROFIL"];
       if (canAdmin) menuKeys.push("ADMIN");
 
-      const hideMainMenu = (activeSection === "SAVOLLAR" && selectedTopic) || (activeSection === "TIL_ORGANISH" && selectedLearnLang);
-      document.getElementById("mainMenuPanel").style.display = hideMainMenu ? "none" : "block";
-
       document.getElementById("mainMenu").innerHTML = menuKeys.map(k => {
         const [title, desc] = t().menu[k];
         return "<button class='menu-card " + (activeSection === k ? "active" : "") + "' onclick='openSection(\"" + k + "\")'>" +
@@ -1540,44 +1635,32 @@
       } else if (activeSection === "SAVOLLAR") {
         if (!selectedTopic) {
           stage.innerHTML =
-            "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
-            "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
-            "<b>" + t().menu.SAVOLLAR[0] + " (20 × 3 × 20 = 1200)</b>" +
+            "<div class='row' style='justify-content:space-between;'>" +
+            "<div class='muted'>" + t().chooseTopic + "</div>" +
+            "<button class='primary' onclick='SFX.click();openPickerModal(\"TOPICS\")'>" + t().openTopicsWin + "</button>" +
             "</div>" +
-            renderDiffBar() +
-            "<div class='muted' style='margin-top:10px;'>" + t().chooseTopic + "</div>" +
-            "<div class='topics-grid'>" +
-            TOPICS_20.map((tp, idx) =>
-              "<button onclick='openTopic(" + JSON.stringify(tp) + ")'>" + (idx + 1) + ". " + tp + " (20)</button>"
-            ).join("") +
-            "</div>";
+            noticeHtml;
         } else {
           stage.innerHTML = renderQuizRunner(
-            "() => { selectedTopic = null; }",
-            t().backToTopics,
-            selectedTopic + " (" + t().diff[diff] + " • 20)",
+            "TOPICS",
+            t().openTopicsWin,
+            selectedTopic + " (" + t().diff[diff] + ")",
             "prepareNextQuestion"
           );
         }
       } else if (activeSection === "TIL_ORGANISH") {
         if (!selectedLearnLang) {
           stage.innerHTML =
-            "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
-            "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
-            "<b>" + t().menu.TIL_ORGANISH[0] + " (10 × 20 = 200)</b>" +
+            "<div class='row' style='justify-content:space-between;'>" +
+            "<div class='muted'>" + t().chooseLangTopic + "</div>" +
+            "<button class='primary' onclick='SFX.click();openPickerModal(\"LANGS\")'>" + t().openLangsWin + "</button>" +
             "</div>" +
-            renderDiffBar() +
-            "<div class='muted' style='margin-top:10px;'>" + t().chooseLangTopic + "</div>" +
-            "<div class='topics-grid'>" +
-            LEARN_LANGS_10.map((lName, idx) =>
-              "<button onclick='openLearnLang(" + JSON.stringify(lName) + ")'>" + (idx + 1) + ". " + lName + " (20)</button>"
-            ).join("") +
-            "</div>";
+            noticeHtml;
         } else {
           stage.innerHTML = renderQuizRunner(
-            "() => { selectedLearnLang = null; }",
-            t().backToLangs,
-            selectedLearnLang + " (20)",
+            "LANGS",
+            t().openLangsWin,
+            selectedLearnLang + " (" + t().diff[diff] + ")",
             "prepareNextLearnQuestion"
           );
         }
