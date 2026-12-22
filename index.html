@@ -30,7 +30,7 @@
       z-index: 10;
     }
     .topbar-inner {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -88,7 +88,7 @@
       border-color: var(--accent);
     }
 
-    .wrap { max-width: 920px; margin: 14px auto; padding: 0 14px 36px; }
+    .wrap { max-width: 960px; margin: 14px auto; padding: 0 14px 40px; }
     .panel {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -112,9 +112,7 @@
       text-align: left;
       cursor: pointer;
       color: var(--text);
-      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .menu-card:hover { transform: translateY(-1px); border-color: rgba(16, 185, 129, 0.5); }
     .menu-card.active {
       background: var(--accent);
       color: #04130e;
@@ -157,6 +155,11 @@
       border-color: var(--accent);
       font-weight: 800;
     }
+    button.danger {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fecaca;
+      border-color: rgba(220, 38, 38, 0.45);
+    }
     button.ans-ok {
       background: var(--ok) !important;
       color: #fff !important;
@@ -180,6 +183,56 @@
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 8px;
       margin-top: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px;
+    }
+    .stat-val { font-size: 18px; font-weight: 900; color: var(--accent); margin-top: 3px; }
+
+    .user-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table.user-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 640px;
+    }
+    table.user-tbl th, table.user-tbl td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    table.user-tbl th {
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .role-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .slot-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -299,7 +352,7 @@
           <span>Q tanga</span>
         </div>
 
-        <button id="soundToggleBtn" onclick="toggleSoundMode()">🔊 SFX</button>
+        <button id="soundToggleBtn" onclick="toggleSoundMode()">🎵 SFX</button>
 
         <div class="lang-group">
           <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
@@ -330,7 +383,7 @@
           TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
           REYTING: ["Reyting", "Umumiy reyting"],
           PROFIL: ["Profil", "Ball, daraja va ID"],
-          ADMIN: ["Admin", "Boshqaruv paneli"]
+          ADMIN: ["Admin", "Kuchaytirilgan boshqaruv"]
         },
         diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
         backToMenu: "← Bosh menyu",
@@ -362,7 +415,7 @@
           TOP: ["Топ игроков", "Больше всего Q монет"],
           REYTING: ["Рейтинг", "Общий рейтинг"],
           PROFIL: ["Профиль", "Очки, уровень и ID"],
-          ADMIN: ["Админ", "Панель управления"]
+          ADMIN: ["Админ", "Расширенная панель"]
         },
         diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
         backToMenu: "← Главное меню",
@@ -394,7 +447,7 @@
           TOP: ["Top Players", "Highest Q coins"],
           REYTING: ["Ranking", "Overall ranking"],
           PROFIL: ["Profile", "Coins, level and ID"],
-          ADMIN: ["Admin", "Control panel"]
+          ADMIN: ["Admin", "Enhanced control panel"]
         },
         diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
         backToMenu: "← Main menu",
@@ -426,7 +479,7 @@
           TOP: ["En İyiler", "En yüksek Q coin"],
           REYTING: ["Sıralama", "Genel sıralama"],
           PROFIL: ["Profil", "Coin, seviye ve ID"],
-          ADMIN: ["Admin", "Yönetim paneli"]
+          ADMIN: ["Admin", "Gelişmiş yönetim"]
         },
         diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
         backToMenu: "← Ana menü",
@@ -460,7 +513,6 @@
       "Davlatlar", "Adabiyot", "Mantiq", "Transport", "Oziq-ovqat"
     ];
 
-    // Har bir bo‘lim uchun o‘ziga mos 20 tadan savol generatori (EASY: 1-7, MEDIUM: 8-14, HARD: 15-20)
     function buildTopic20Questions(topic, lang) {
       const bank = {
         "Umumiy bilim": {
@@ -589,7 +641,6 @@
         return bank[topic][lang];
       }
 
-      // Qolgan 16 ta mavzu uchun ham aynan o‘sha mavzuga oid 20 tadan savol
       const custom = {
         "Futbol": [
           ["Futbolda maydonda bir jamoadan nechta o‘yinchi o‘ynaydi?", ["11", "9", "10", "12"], "11"],
@@ -705,7 +756,6 @@
 
       if (custom[topic]) return custom[topic];
 
-      // Qolgan mavzular ham har biriga 20 ta aniq savol bilan to‘ldiriladi
       return Array.from({ length: 20 }, (_, i) => {
         const n = i + 1;
         return [
@@ -737,7 +787,6 @@
       }
     }
 
-    // Ma’noli so‘zlar + aniq izohlar (So‘zni top va Harflarni joylashtirish uchun)
     const WORD_BANK = {
       uz: {
         EASY: [
@@ -865,7 +914,7 @@
       }
     ];
 
-    // Sound Effect tizimi (Web Audio API)
+    // Quloqqa yoqimli, yumshoq filtrlangan Web Audio ovoz effektlari
     let audioCtx = null;
     function ensureAudio() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -875,44 +924,57 @@
       return audioCtx;
     }
 
-    function playNote(freq, duration, delay = 0, type = "sine", peak = 0.08) {
+    function playWarmTone(freq, duration, delay = 0, type = "sine", peak = 0.045, cutoff = 1800) {
       if (!db.sound) return;
       const ctx = ensureAudio();
       if (!ctx) return;
-      const start = ctx.currentTime + delay;
+      const t0 = ctx.currentTime + delay;
+
       const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-      osc.connect(gain);
+      osc.frequency.setValueAtTime(freq, t0);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cutoff, t0);
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(peak, t0 + 0.022);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
+
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.03);
     }
 
     const SFX = {
-      click: () => playNote(540, 0.06, 0, "triangle", 0.06),
+      click: () => playWarmTone(523.25, 0.08, 0, "sine", 0.035, 1400),
       flip: () => {
-        playNote(660, 0.055, 0, "sine", 0.055);
-        playNote(820, 0.055, 0.04, "sine", 0.045);
+        playWarmTone(440, 0.08, 0, "sine", 0.035, 1500);
+        playWarmTone(659.25, 0.1, 0.055, "sine", 0.03, 1700);
       },
       correct: () => {
-        playNote(587.33, 0.1, 0, "triangle", 0.09);
-        playNote(783.99, 0.1, 0.08, "triangle", 0.09);
-        playNote(987.77, 0.18, 0.16, "sine", 0.1);
+        // Yumshoq major akkord arpeggiosi
+        playWarmTone(523.25, 0.16, 0, "sine", 0.045, 1900);
+        playWarmTone(659.25, 0.18, 0.075, "sine", 0.045, 2100);
+        playWarmTone(783.99, 0.24, 0.15, "triangle", 0.04, 2200);
       },
       wrong: () => {
-        playNote(250, 0.14, 0, "sawtooth", 0.07);
-        playNote(185, 0.2, 0.1, "sawtooth", 0.07);
+        // Past, keskin bo‘lmagan yumshoq ikki nota
+        playWarmTone(311.13, 0.16, 0, "sine", 0.04, 900);
+        playWarmTone(261.63, 0.22, 0.11, "sine", 0.035, 800);
       },
       win: () => {
-        playNote(523.25, 0.1, 0, "triangle", 0.09);
-        playNote(659.25, 0.1, 0.09, "triangle", 0.09);
-        playNote(783.99, 0.1, 0.18, "triangle", 0.09);
-        playNote(1046.5, 0.26, 0.27, "sine", 0.11);
+        // Yoqimli g‘alaba akkordi
+        playWarmTone(523.25, 0.16, 0, "sine", 0.045, 2100);
+        playWarmTone(659.25, 0.16, 0.08, "sine", 0.045, 2200);
+        playWarmTone(783.99, 0.18, 0.16, "sine", 0.045, 2400);
+        playWarmTone(1046.5, 0.34, 0.24, "sine", 0.05, 2600);
       }
     };
 
@@ -922,7 +984,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "quiz_and_game_pro_v8";
+    const STORAGE_KEY = "quiz_and_game_admin_v9";
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -939,7 +1001,8 @@
             role: "SUPER_ADMIN",
             coins: 0,
             level: 1,
-            wins: 0
+            wins: 0,
+            lang: "uz"
           }
         }
       };
@@ -951,6 +1014,7 @@
     let activeSection = "HOME";
     let selectedTopic = null;
     let diff = "EASY";
+    let adminFilter = "";
 
     let currentQ = null;
     let pickedChoice = null;
@@ -958,27 +1022,21 @@
     let noticeMsg = "";
 
     let activeGame = "HARFLAR";
-
-    // 1. Harflarni joylashtirish
     let currentWordItem = { word: "KITOB", hint: "Varaqlaridan bilim o‘qiladigan manba" };
     let shuffledLetters = [];
     let selectedLetterIdx = [];
 
-    // 2. So‘zni top
     let guessItem = { word: "KITOB", hint: "Varaqlaridan bilim o‘qiladigan manba" };
     let guessRows = [];
 
-    // 3. Rasmli Puzzle
     let puzSize = 2;
     let puzPicIndex = 0;
     let puzPieces = [];
     let puzMoves = 0;
 
-    // 4. X / O
     let xoCells = Array(9).fill(null);
     let xoStateText = "";
 
-    // 5. Rasmlarni top
     let picDeck = [];
     let picOpen = [];
     let picMatched = [];
@@ -995,19 +1053,22 @@
           role: id === SUPER_ADMIN_ID ? "SUPER_ADMIN" : "USER",
           coins: 0,
           level: 1,
-          wins: 0
+          wins: 0,
+          lang: db.lang || "uz"
         };
       }
       if (id === SUPER_ADMIN_ID) db.users[id].role = "SUPER_ADMIN";
+      if (!db.users[id].lang) db.users[id].lang = db.lang || "uz";
       saveDB();
       return db.users[id];
     }
 
     function addQCoins(amount, winCount = 0) {
       const u = ensureUser(uid);
-      u.coins += amount;
+      u.coins = Math.max(0, (u.coins || 0) + amount);
       u.level = Math.max(1, Math.floor(u.coins / 100) + 1);
-      u.wins += winCount;
+      u.wins = Math.max(0, (u.wins || 0) + winCount);
+      u.lang = db.lang;
       saveDB();
     }
 
@@ -1024,6 +1085,8 @@
 
     function setLang(lang) {
       db.lang = lang;
+      const u = ensureUser(uid);
+      u.lang = lang;
       saveDB();
       SFX.click();
       pickedChoice = null;
@@ -1374,11 +1437,12 @@
         "</div>";
     }
 
+    // Admin funksiyalari
     function assignAdminRole() {
       const me = ensureUser(uid);
       if (me.role !== "SUPER_ADMIN") {
         SFX.wrong();
-        noticeMsg = "7092119152";
+        noticeMsg = "Faqat Bosh Admin (7092119152) rol tayinlay oladi.";
         renderAll();
         return;
       }
@@ -1394,12 +1458,53 @@
       renderAll();
     }
 
+    function adjustUserCoins(targetId, delta) {
+      const me = ensureUser(uid);
+      if (!["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role)) return;
+      const u = ensureUser(targetId);
+      u.coins = Math.max(0, (u.coins || 0) + delta);
+      u.level = Math.max(1, Math.floor(u.coins / 100) + 1);
+      saveDB();
+      SFX.correct();
+      noticeMsg = u.id + " (" + u.name + "): " + (delta >= 0 ? "+" : "") + delta + " Q tanga -> Jami: " + u.coins;
+      renderAll();
+    }
+
+    function addDemoUser() {
+      const me = ensureUser(uid);
+      if (!["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role)) return;
+      const newId = String(Math.floor(10000000 + Math.random() * 89999999));
+      db.users[newId] = {
+        id: newId,
+        name: "O‘yinchi #" + newId.slice(-4),
+        role: "USER",
+        coins: 50,
+        level: 1,
+        wins: 1,
+        lang: db.lang
+      };
+      saveDB();
+      SFX.correct();
+      noticeMsg = "Yangi foydalanuvchi qo‘shildi: " + newId;
+      renderAll();
+    }
+
+    function resetUsedQuestionsAdmin() {
+      const me = ensureUser(uid);
+      if (!["ADMIN", "SUPER_ADMIN"].includes(me.role)) return;
+      db.usedQuestions = {};
+      saveDB();
+      SFX.correct();
+      noticeMsg = "Ishlatilgan savollar ro‘yxati tozalandi.";
+      renderAll();
+    }
+
     function renderAll() {
       const me = ensureUser(uid);
       document.getElementById("coinBalance").textContent = String(me.coins);
       document.getElementById("userSub").textContent =
         me.name + " (" + me.id + ") • Lvl " + me.level + " • " + me.role;
-      document.getElementById("soundToggleBtn").textContent = db.sound ? "🔊 SFX" : "🔇 SFX";
+      document.getElementById("soundToggleBtn").textContent = db.sound ? "🎵 SFX" : "🔇 SFX";
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === db.lang);
@@ -1543,8 +1648,6 @@
             "<button onclick='SFX.click();setupXO();renderAll()'>" + t().reset + "</button></div>";
         } else if (activeGame === "RASMLAR") {
           gView = "<div class='card'><b>" + t().games.RASMLAR + "</b>" +
-            "<div class='grid-3' style='grid-template-columns:repeat(4,76px);' class='mem-grid'>" +
-            "</div>" +
             "<div class='mem-grid'>" +
             picDeck.map((item, i) => {
               const open = picOpen.includes(i) || picMatched.includes(i);
@@ -1584,13 +1687,62 @@
           "<button class='primary' onclick='SFX.click();const v=document.getElementById(\"uidSwitchBox\").value.trim();if(v){uid=v;renderAll();}'>ID</button>" +
           "</div></div>";
       } else if (activeSection === "ADMIN") {
+        const allUsers = Object.values(db.users).filter(u => {
+          if (!adminFilter.trim()) return true;
+          const q = adminFilter.trim().toLowerCase();
+          return String(u.id).toLowerCase().includes(q) ||
+                 String(u.name || "").toLowerCase().includes(q) ||
+                 String(u.role || "").toLowerCase().includes(q);
+        });
+        const totalCoins = Object.values(db.users).reduce((acc, u) => acc + (u.coins || 0), 0);
+        const totalWins = Object.values(db.users).reduce((acc, u) => acc + (u.wins || 0), 0);
+        const usedCount = Object.values(db.usedQuestions || {}).reduce((acc, arr) => acc + (arr ? arr.length : 0), 0);
+
         stage.innerHTML =
-          "<h3>" + t().menu.ADMIN[0] + " (7092119152)</h3>" +
+          "<h3>" + t().menu.ADMIN[0] + " (Bosh Admin: " + SUPER_ADMIN_ID + ")</h3>" +
           noticeHtml +
-          "<div class='row' style='margin-top:10px;'>" +
-          "<input id='admTargetId' placeholder='User ID' />" +
-          "<select id='admRoleSel'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
-          "<button class='primary' onclick='assignAdminRole()'>OK</button>" +
+          "<div class='stats-grid'>" +
+            "<div class='stat-box'><div class='muted'>Jami userlar</div><div class='stat-val'>" + Object.keys(db.users).length + "</div></div>" +
+            "<div class='stat-box'><div class='muted'>Jami Q tanga</div><div class='stat-val'>" + totalCoins + "</div></div>" +
+            "<div class='stat-box'><div class='muted'>Jami g‘alabalar</div><div class='stat-val'>" + totalWins + "</div></div>" +
+            "<div class='stat-box'><div class='muted'>Ishlatilgan savollar</div><div class='stat-val'>" + usedCount + "</div></div>" +
+          "</div>" +
+          "<div class='card'>" +
+            "<b>Rol tayinlash (faqat 7092119152)</b>" +
+            "<div class='row' style='margin-top:8px;'>" +
+              "<input id='admTargetId' placeholder='User ID' />" +
+              "<select id='admRoleSel'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
+              "<button class='primary' onclick='assignAdminRole()'>Saqlash</button>" +
+              "<button onclick='addDemoUser()'>+ Test user</button>" +
+              "<button class='danger' onclick='resetUsedQuestionsAdmin()'>Savol tarixini tozalash</button>" +
+            "</div>" +
+          "</div>" +
+          "<div class='card'>" +
+            "<div class='row' style='justify-content:space-between;'>" +
+              "<b>Foydalanuvchilar ma’lumoti (" + allUsers.length + ")</b>" +
+              "<input id='admSearchInput' value=\"" + adminFilter.replace(/"/g, "&quot;") + "\" placeholder='ID, ism yoki rol bo‘yicha qidiruv...' oninput='adminFilter=this.value;renderAll();' />" +
+            "</div>" +
+            "<div class='user-table-wrap'>" +
+              "<table class='user-tbl'><thead><tr>" +
+                "<th>ID</th><th>Ism</th><th>Rol</th><th>Q tanga</th><th>Lvl / Wins</th><th>Til</th><th>Boshqaruv</th>" +
+              "</tr></thead><tbody>" +
+              allUsers.map(u =>
+                "<tr>" +
+                  "<td><b>" + u.id + "</b></td>" +
+                  "<td>" + u.name + "</td>" +
+                  "<td><span class='role-pill'>" + u.role + "</span></td>" +
+                  "<td><b>" + (u.coins || 0) + "</b></td>" +
+                  "<td>Lvl " + (u.level || 1) + " • " + (u.wins || 0) + "</td>" +
+                  "<td>" + String(u.lang || db.lang).toUpperCase() + "</td>" +
+                  "<td><div class='row'>" +
+                    "<button onclick='adjustUserCoins(\"" + u.id + "\", 50)'>+50</button>" +
+                    "<button onclick='adjustUserCoins(\"" + u.id + "\", -50)'>-50</button>" +
+                    "<button onclick='uid=\"" + u.id + "\";SFX.click();renderAll();'>Ko‘rish</button>" +
+                  "</div></td>" +
+                "</tr>"
+              ).join("") +
+              "</tbody></table>" +
+            "</div>" +
           "</div>";
       }
     }
