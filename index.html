@@ -35,7 +35,6 @@
       align-items: center;
       gap: 10px;
     }
-    .brand-row { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 18px; font-weight: 900; color: var(--accent); }
     .brand-sub { font-size: 12px; color: var(--muted); }
 
@@ -162,14 +161,87 @@
       border-radius: 10px;
       font-size: 13px;
     }
-    .cat-list {
+    .topics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 7px;
-      max-height: 200px;
-      overflow-y: auto;
-      margin-top: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
     }
+
+    /* Harflarni joylashtirish kataklari */
+    .slot-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .slot-box {
+      width: 38px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1px dashed rgba(16, 185, 129, 0.55);
+      background: var(--bg);
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .slot-box.filled {
+      border-style: solid;
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+    }
+
+    /* So‘zni top natija kataklari */
+    .guess-row { display: flex; gap: 5px; margin-top: 6px; }
+    .g-cell {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 15px;
+      background: #334155;
+      color: #fff;
+    }
+    .g-exact { background: var(--ok); }
+    .g-present { background: #d97706; }
+
+    /* Rasmli Puzzle */
+    .puz-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .puz-grid {
+      display: grid;
+      gap: 5px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .puz-piece {
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #1e293b;
+    }
+    .puz-empty {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+    }
+    .ref-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+
     .grid-3 { display: grid; grid-template-columns: repeat(3, 76px); gap: 7px; margin: 12px 0; }
     .cell-3 { width: 76px; height: 76px; font-size: 24px; font-weight: 900; }
     .mem-grid { display: grid; grid-template-columns: repeat(4, 76px); gap: 8px; margin: 12px 0; }
@@ -204,11 +276,9 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-row">
-        <div>
-          <div class="brand-title">Quiz &amp; Game</div>
-          <div class="brand-sub" id="userSub">Yuklanmoqda...</div>
-        </div>
+      <div>
+        <div class="brand-title">Quiz &amp; Game</div>
+        <div class="brand-sub" id="userSub">Yuklanmoqda...</div>
       </div>
 
       <div class="right-controls">
@@ -217,6 +287,8 @@
           <span id="coinBalance">0</span>
           <span>Q tanga</span>
         </div>
+
+        <button id="soundToggleBtn" onclick="toggleSoundMode()">🔊 SFX</button>
 
         <div class="lang-group">
           <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
@@ -229,7 +301,7 @@
   </header>
 
   <main class="wrap">
-    <section class="panel">
+    <section class="panel" id="mainMenuPanel">
       <div class="menu-grid" id="mainMenu"></div>
     </section>
 
@@ -242,7 +314,7 @@
     const I18N = {
       uz: {
         menu: {
-          SAVOLLAR: ["Savollar", "Bilimingizni sinang"],
+          SAVOLLAR: ["Savollar", "20 ta mavzu bo‘limi"],
           OYINLAR: ["O‘yinlar", "5 ta real o‘yin"],
           TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
           REYTING: ["Reyting", "Umumiy reyting"],
@@ -250,11 +322,13 @@
           ADMIN: ["Admin", "Boshqaruv paneli"]
         },
         diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
-        startQuiz: "Savollarni boshlash",
+        backToMenu: "← Bosh menyu",
+        backToTopics: "← Mavzularga qaytish",
+        chooseTopic: "20 ta mavzudan birini tanlang:",
         nextQ: "Keyingi savol →",
         check: "Tekshirish",
         reset: "Qayta boshlash",
-        undo: "Oxirgi harfni olish",
+        clear: "Tozalash",
         games: {
           HARFLAR: "1. Harflarni joylashtirish",
           SOZ_TOP: "2. So‘zni top",
@@ -262,16 +336,18 @@
           XO: "4. X / O",
           RASMLAR: "5. Rasmlarni top"
         },
-        rasmlarHint: "Bir xil rasmli kartalarni toping (stiker emas, rasm):",
+        puzzleGoal: "Naqsh rasm:",
+        puzzleDesc: "Bo‘sh katak yonidagi rasm bo‘lagini bosib naqshni yig‘ing:",
+        guessDesc: "Yashirin so‘zni toping. Yashil — o‘rni to‘g‘ri, sariq — so‘zda bor.",
         wonCoin: "G‘alaba! +",
         coinUnit: " Q tanga berildi.",
         wrongAnswer: "Noto‘g‘ri javob!",
         rightAnswer: "To‘g‘ri javob! +",
-        allUsedReset: "Ushbu bo‘limdagi barcha savollar ishlatildi — to‘plam yangilandi!"
+        allUsedReset: "Ushbu mavzudagi barcha savollar ishlatildi — yangi aylanish boshlandi!"
       },
       ru: {
         menu: {
-          SAVOLLAR: ["Вопросы", "Проверьте знания"],
+          SAVOLLAR: ["Вопросы", "Раздел из 20 тем"],
           OYINLAR: ["Игры", "5 реальных игр"],
           TOP: ["Топ игроков", "Больше всего Q монет"],
           REYTING: ["Рейтинг", "Общий рейтинг"],
@@ -279,11 +355,13 @@
           ADMIN: ["Админ", "Панель управления"]
         },
         diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
-        startQuiz: "Начать вопросы",
+        backToMenu: "← Главное меню",
+        backToTopics: "← К списку тем",
+        chooseTopic: "Выберите одну из 20 тем:",
         nextQ: "Следующий вопрос →",
         check: "Проверить",
         reset: "Начать заново",
-        undo: "Убрать букву",
+        clear: "Очистить",
         games: {
           HARFLAR: "1. Собери буквы",
           SOZ_TOP: "2. Угадай слово",
@@ -291,16 +369,18 @@
           XO: "4. Крестики-нолики",
           RASMLAR: "5. Найди картинки"
         },
-        rasmlarHint: "Найдите одинаковые картинки:",
+        puzzleGoal: "Образец:",
+        puzzleDesc: "Нажмите на фрагмент рядом с пустой клеткой, чтобы собрать рисунок:",
+        guessDesc: "Угадайте слово. Зелёный — верное место, жёлтый — буква есть в слове.",
         wonCoin: "Победа! Начислено +",
         coinUnit: " Q монет.",
         wrongAnswer: "Неверный ответ!",
         rightAnswer: "Верно! +",
-        allUsedReset: "Все вопросы в этом разделе использованы — список обновлён!"
+        allUsedReset: "Все вопросы в теме использованы — список обновлён!"
       },
       en: {
         menu: {
-          SAVOLLAR: ["Questions", "Test your knowledge"],
+          SAVOLLAR: ["Questions", "20 topics section"],
           OYINLAR: ["Games", "5 real games"],
           TOP: ["Top Players", "Highest Q coins"],
           REYTING: ["Ranking", "Overall ranking"],
@@ -308,11 +388,13 @@
           ADMIN: ["Admin", "Control panel"]
         },
         diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
-        startQuiz: "Start questions",
+        backToMenu: "← Main menu",
+        backToTopics: "← Back to topics",
+        chooseTopic: "Pick one of the 20 topics:",
         nextQ: "Next question →",
         check: "Check",
         reset: "Restart",
-        undo: "Undo letter",
+        clear: "Clear",
         games: {
           HARFLAR: "1. Arrange Letters",
           SOZ_TOP: "2. Guess the Word",
@@ -320,16 +402,18 @@
           XO: "4. Tic-Tac-Toe",
           RASMLAR: "5. Match Pictures"
         },
-        rasmlarHint: "Match identical picture tiles:",
+        puzzleGoal: "Target picture:",
+        puzzleDesc: "Tap a tile next to the empty space to rebuild the picture:",
+        guessDesc: "Guess the hidden word. Green = right spot, amber = letter in word.",
         wonCoin: "Victory! Earned +",
         coinUnit: " Q coins.",
         wrongAnswer: "Wrong answer!",
         rightAnswer: "Correct! +",
-        allUsedReset: "All questions in this set were used — shuffled a fresh cycle!"
+        allUsedReset: "All questions in this topic were used — starting fresh!"
       },
       tr: {
         menu: {
-          SAVOLLAR: ["Sorular", "Bilgini test et"],
+          SAVOLLAR: ["Sorular", "20 konu bölümü"],
           OYINLAR: ["Oyunlar", "5 gerçek oyun"],
           TOP: ["En İyiler", "En yüksek Q coin"],
           REYTING: ["Sıralama", "Genel sıralama"],
@@ -337,11 +421,13 @@
           ADMIN: ["Admin", "Yönetim paneli"]
         },
         diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
-        startQuiz: "Sorulara başla",
+        backToMenu: "← Ana menü",
+        backToTopics: "← Konulara dön",
+        chooseTopic: "20 konudan birini seçin:",
         nextQ: "Sonraki soru →",
         check: "Kontrol et",
         reset: "Yeniden başlat",
-        undo: "Harfi geri al",
+        clear: "Temizle",
         games: {
           HARFLAR: "1. Harfleri Sırala",
           SOZ_TOP: "2. Kelimeyi Bul",
@@ -349,26 +435,28 @@
           XO: "4. X / O",
           RASMLAR: "5. Resimleri Eşleştir"
         },
-        rasmlarHint: "Aynı resim kartlarını eşleştirin:",
+        puzzleGoal: "Hedef resim:",
+        puzzleDesc: "Boş karenin yanındaki parçaya basarak resmi tamamlayın:",
+        guessDesc: "Gizli kelimeyi bulun. Yeşil = doğru yer, sarı = kelimede var.",
         wonCoin: "Kazandınız! +",
         coinUnit: " Q coin verildi.",
         wrongAnswer: "Yanlış cevap!",
         rightAnswer: "Doğru! +",
-        allUsedReset: "Bu bölümdeki tüm sorular kullanıldı — liste yenilendi!"
+        allUsedReset: "Bu konudaki tüm sorular kullanıldı — liste yenilendi!"
       }
     };
 
-    const CATEGORIES = [
-      "Umumiy", "Geografiya", "Tarix", "Sport", "Fan",
-      "Texnologiya", "Matematika", "Kino", "Musiqa", "Tabiat",
-      "Til va grammatika", "Mantiq", "Madaniyat", "Koinot", "Kashfiyotlar"
+    const TOPICS_20 = [
+      "Umumiy bilim", "Geografiya", "Tarix", "Futbol", "Basketbol",
+      "Texnologiya", "Matematika", "Fizika", "Kimyo", "Biologiya",
+      "Kino", "Musiqa", "Tabiat", "Koinot", "Kashfiyotlar",
+      "Davlatlar", "Adabiyot", "Mantiq", "Transport", "Oziq-ovqat"
     ];
 
-    // Har bir til, daraja va kategoriya uchun ko‘p sonli savollar to‘plami
     const RAW_QUESTIONS = {
       uz: {
         EASY: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Bir sutkada nechta soat bor?", ["24", "12", "36", "48"], "24"],
             ["Kamalakda nechta asosiy rang bor?", ["7", "5", "6", "8"], "7"],
             ["Bir yilda nechta oy bor?", ["12", "10", "11", "14"], "12"],
@@ -377,77 +465,57 @@
           "Geografiya": [
             ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
             ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
-            ["Qaysi faslda barglar sarg‘ayib to‘kiladi?", ["Kuz", "Bahor", "Yoz", "Qish"], "Kuz"],
-            ["Yerning eng katta suv havzasi nima?", ["Okean", "Ko‘l", "Ariq", "Quvur"], "Okean"]
+            ["Qaysi faslda barglar sarg‘ayib to‘kiladi?", ["Kuz", "Bahor", "Yoz", "Qish"], "Kuz"]
           ],
           "Tarix": [
             ["Registon maydoni qaysi shaharda?", ["Samarqand", "Toshkent", "Namangan", "Guliston"], "Samarqand"],
             ["Qog‘oz ilk bor qayerda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Norvegiya"], "Xitoy"],
-            ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1200", "1500"], "1336"],
-            ["Ichan Qal’a qaysi shaharda joylashgan?", ["Xiva", "Samarqand", "Buxoro", "Toshkent"], "Xiva"]
+            ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1200", "1500"], "1336"]
           ],
-          "Sport": [
+          "Futbol": [
             ["Futbolda bitta jamoada nechta o‘yinchi maydonda o‘ynaydi?", ["11", "8", "9", "12"], "11"],
-            ["Futbol uchrashuvining asosiy vaqti necha daqiqa?", ["90", "45", "60", "120"], "90"],
-            ["Shaxmat taxtasida nechta katak bo‘ladi?", ["64", "36", "48", "100"], "64"],
-            ["Basketbolda savat qanday balandlikda yoki qaysi o‘yin turi?", ["To‘pni savatga tashlash o‘yini", "Suv osti o‘yini", "Yugurish poygasi", "Tennis turi"], "To‘pni savatga tashlash o‘yini"]
+            ["Futbol uchrashuvining asosiy vaqti necha daqiqa?", ["90", "45", "60", "120"], "90"]
           ],
           "Matematika": [
             ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
             ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
-            ["50 − 18 nechaga teng?", ["32", "30", "28", "34"], "32"],
             ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"]
           ],
           "Texnologiya": [
             ["Matn yozish uchun qaysi qurilma ishlatiladi?", ["Klaviatura", "Sichqoncha", "Kalonka", "Skayner"], "Klaviatura"],
-            ["HTML qaysi sohada qo‘llaniladi?", ["Veb-sahifa yaratishda", "Kir yuvishda", "Pishiriq pishirishda", "Soat ta’mirlashda"], "Veb-sahifa yaratishda"],
-            ["Ekrandagi tasvirni ko‘rsatuvchi qurilma nima?", ["Monitor", "Mikrofon", "Klaviatura", "Flash-disk"], "Monitor"]
+            ["HTML qaysi sohada qo‘llaniladi?", ["Veb-sahifa yaratishda", "Kir yuvishda", "Pishiriq pishirishda", "Soat ta’mirlashda"], "Veb-sahifa yaratishda"]
           ]
         },
         MEDIUM: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Inson tanasida nechta asosiy sezgi a’zosi bor?", ["5", "4", "6", "7"], "5"],
             ["Qaysi sayyora 'Qizil sayyora' deb ataladi?", ["Mars", "Yupiter", "Venera", "Saturn"], "Mars"],
-            ["Suv necha gradusda muzlaydi (normal bosimda)?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"],
-            ["Eng ko‘p tilda so‘zlashuvchi tillardan biri qaysi?", ["Ingliz tili", "Lotin tili", "Sanskrit", "Esperanto"], "Ingliz tili"]
+            ["Suv necha gradusda muzlaydi (normal bosimda)?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
           ],
           "Geografiya": [
             ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
-            ["Eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
-            ["Qaysi davlat ikki qit’ada joylashgan?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
-            ["And tog‘lari qaysi qit’ada joylashgan?", ["Janubiy Amerika", "Afrika", "Yevropa", "Avstraliya"], "Janubiy Amerika"]
-          ],
-          "Tarix": [
-            ["Al-Xorazmiy qaysi fan rivojiga ulkan hissa qo‘shgan?", ["Algebra", "Geologiya", "Anatomiya", "Botanika"], "Algebra"],
-            ["Ulug‘bek rasadxonasi qayerda qurilgan?", ["Samarqand", "Xiva", "Buxoro", "Qo‘qon"], "Samarqand"],
-            ["Birinchi bosma kitoblar qaysi davlatda keng tarqalgan?", ["Germaniya", "Misr", "Chili", "Keniya"], "Germaniya"]
+            ["Eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"]
           ],
           "Matematika": [
             ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
-            ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "18"], "12"],
-            ["Kvadrat perimetri tomoni 7 bo‘lsa nechaga teng?", ["28", "14", "49", "21"], "28"]
+            ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "18"], "12"]
           ],
           "Texnologiya": [
             ["CPU nimaning qisqartmasi?", ["Central Processing Unit", "Computer Power Utility", "Core Program Unit", "Central Print User"], "Central Processing Unit"],
-            ["Git nima uchun ishlatiladi?", ["Kod versiyalarini boshqarish", "Rasm chizish", "Video o‘qish", "Ovoz kuchaytirish"], "Kod versiyalarini boshqarish"],
-            ["SQL odatda nima bilan ishlaydi?", ["Ma’lumotlar bazasi", "Tashqi batareya", "Klaviatura yorug‘ligi", "Printer siyohi"], "Ma’lumotlar bazasi"]
+            ["Git nima uchun ishlatiladi?", ["Kod versiyalarini boshqarish", "Rasm chizish", "Video o‘qish", "Ovoz kuchaytirish"], "Kod versiyalarini boshqarish"]
           ]
         },
         HARD: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Yorug‘lik vakuumda sekundiga taxminan qancha masofa bosadi?", ["300 000 km", "150 000 km", "30 000 km", "1 000 000 km"], "300 000 km"],
-            ["Kimyoviy elementlar davriy jadvalida 'Au' qaysi element?", ["Oltin", "Kumush", "Alyuminiy", "Argon"], "Oltin"],
-            ["DNK molekulasining shakli qanday tavsiflanadi?", ["Qo‘sh spiral", "Yassi kvadrat", "Uchburchak", "To‘g‘ri chiziq"], "Qo‘sh spiral"]
+            ["Kimyoviy elementlar davriy jadvalida 'Au' qaysi element?", ["Oltin", "Kumush", "Alyuminiy", "Argon"], "Oltin"]
           ],
           "Geografiya": [
-            ["Tinch okeani va Shimoliy Muz okeanini qaysi bo‘g‘oz bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"],
-            ["Eng past nuqta (quruqlikda) qayerda joylashgan?", ["O‘lik dengiz sohili", "Everest cho‘qqisi", "Sahroi Kabir", "Pamir"], "O‘lik dengiz sohili"],
-            ["Eng ko‘p vaqt mintaqasiga ega davlatlardan biri qaysi?", ["Fransiya", "Daniya", "Belgiya", "Vengriya"], "Fransiya"]
+            ["Tinch okeani va Shimoliy Muz okeanini qaysi bo‘g‘oz bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"]
           ],
           "Matematika": [
             ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
-            ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
-            ["1 dan 10 gacha sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"]
+            ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"]
           ],
           "Texnologiya": [
             ["HTTP 404 kodi nimani anglatadi?", ["Resurs topilmadi", "So‘rov qabul qilindi", "Server yangilandi", "Token muddati o‘tdi"], "Resurs topilmadi"],
@@ -457,7 +525,7 @@
       },
       ru: {
         EASY: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Сколько часов в сутках?", ["24", "12", "36", "48"], "24"],
             ["Сколько месяцев в году?", ["12", "10", "11", "8"], "12"],
             ["Сколько цветов у радуги?", ["7", "5", "6", "8"], "7"]
@@ -471,38 +539,33 @@
             ["6 × 6 равно?", ["36", "30", "42", "24"], "36"]
           ],
           "Texnologiya": [
-            ["Устройство для ввода текста?", ["Клавиатура", "Монитор", "Колонки", "Принтер"], "Клавиатура"],
-            ["Для чего используется HTML?", ["Разметка веб-страниц", "Стирка белья", "Печать чеков", "Настройка радио"], "Разметка веб-страниц"]
+            ["Устройство для ввода текста?", ["Клавиатура", "Монитор", "Колонки", "Принтер"], "Клавиатура"]
           ]
         },
         MEDIUM: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Какую планету называют Красной?", ["Марс", "Юпитер", "Венера", "Сатурн"], "Марс"],
             ["При какой температуре замерзает вода?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
           ],
           "Geografiya": [
-            ["Самая длинная река в мире?", ["Нил", "Волга", "Дунай", "Амур"], "Нил"],
-            ["Самое глубокое озеро?", ["Байкал", "Каспийское", "Ладожское", "Аральское"], "Байкал"]
+            ["Самая длинная река в мире?", ["Нил", "Волга", "Дунай", "Амур"], "Нил"]
           ],
           "Matematika": [
-            ["15 × 4 равно?", ["60", "50", "65", "55"], "60"],
-            ["Корень из 144 равен?", ["12", "14", "16", "10"], "12"]
+            ["15 × 4 равно?", ["60", "50", "65", "55"], "60"]
           ]
         },
         HARD: {
-          "Umumiy": [
-            ["Химический символ золота?", ["Au", "Ag", "Fe", "Cu"], "Au"],
-            ["Скорость света в вакууме примерно?", ["300 000 км/с", "150 000 км/с", "30 000 км/с", "10 000 км/с"], "300 000 км/с"]
+          "Umumiy bilim": [
+            ["Химический символ золота?", ["Au", "Ag", "Fe", "Cu"], "Au"]
           ],
           "Matematika": [
-            ["23 × 17 равно?", ["391", "381", "401", "371"], "391"],
-            ["Сумма чисел от 1 до 10?", ["55", "50", "45", "60"], "55"]
+            ["23 × 17 равно?", ["391", "381", "401", "371"], "391"]
           ]
         }
       },
       en: {
         EASY: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["How many hours are in a day?", ["24", "12", "36", "48"], "24"],
             ["How many months are in a year?", ["12", "10", "11", "8"], "12"],
             ["How many colors are in a rainbow?", ["7", "5", "6", "8"], "7"]
@@ -516,38 +579,33 @@
             ["7 × 5 equals?", ["35", "30", "40", "25"], "35"]
           ],
           "Texnologiya": [
-            ["Which device is used to type text?", ["Keyboard", "Speaker", "Monitor", "Scanner"], "Keyboard"],
-            ["What is HTML used for?", ["Structuring web pages", "Washing clothes", "Cooking food", "Tuning guitars"], "Structuring web pages"]
+            ["Which device is used to type text?", ["Keyboard", "Speaker", "Monitor", "Scanner"], "Keyboard"]
           ]
         },
         MEDIUM: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Which planet is known as the Red Planet?", ["Mars", "Jupiter", "Venus", "Saturn"], "Mars"],
             ["At what temperature does water freeze?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
           ],
           "Geografiya": [
-            ["Which river is the longest?", ["Nile", "Thames", "Rhine", "Danube"], "Nile"],
-            ["Which lake is the deepest?", ["Baikal", "Superior", "Victoria", "Huron"], "Baikal"]
+            ["Which river is the longest?", ["Nile", "Thames", "Rhine", "Danube"], "Nile"]
           ],
           "Matematika": [
-            ["16 × 5 equals?", ["80", "75", "85", "70"], "80"],
-            ["Square root of 144 is?", ["12", "14", "16", "10"], "12"]
+            ["16 × 5 equals?", ["80", "75", "85", "70"], "80"]
           ]
         },
         HARD: {
-          "Umumiy": [
-            ["What is the chemical symbol for gold?", ["Au", "Ag", "Fe", "Pb"], "Au"],
-            ["Approximate speed of light in vacuum?", ["300,000 km/s", "150,000 km/s", "30,000 km/s", "10,000 km/s"], "300,000 km/s"]
+          "Umumiy bilim": [
+            ["What is the chemical symbol for gold?", ["Au", "Ag", "Fe", "Pb"], "Au"]
           ],
           "Matematika": [
-            ["23 × 17 equals?", ["391", "381", "401", "371"], "391"],
-            ["Sum of numbers from 1 to 10?", ["55", "50", "45", "60"], "55"]
+            ["23 × 17 equals?", ["391", "381", "401", "371"], "391"]
           ]
         }
       },
       tr: {
         EASY: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Bir günde kaç saat vardır?", ["24", "12", "36", "48"], "24"],
             ["Bir yılda kaç ay vardır?", ["12", "10", "11", "8"], "12"],
             ["Gökkuşağında kaç ana renk vardır?", ["7", "5", "6", "8"], "7"]
@@ -561,38 +619,33 @@
             ["6 × 7 kaç eder?", ["42", "36", "48", "35"], "42"]
           ],
           "Texnologiya": [
-            ["Yazı yazmak için hangi cihaz kullanılır?", ["Klavye", "Hoparlör", "Monitör", "Tarayıcı"], "Klavye"],
-            ["HTML ne için kullanılır?", ["Web sayfası yapısı", "Çamaşır yıkama", "Yemek pişirme", "Saat tamiri"], "Web sayfası yapısı"]
+            ["Yazı yazmak için hangi cihaz kullanılır?", ["Klavye", "Hoparlör", "Monitör", "Tarayıcı"], "Klavye"]
           ]
         },
         MEDIUM: {
-          "Umumiy": [
+          "Umumiy bilim": [
             ["Kızıl Gezegen olarak bilinen hangisidir?", ["Mars", "Jüpiter", "Venüs", "Satürn"], "Mars"],
             ["Su kaç derecede donar?", ["0°C", "10°C", "-10°C", "100°C"], "0°C"]
           ],
           "Geografiya": [
-            ["Dünyanın en uzun nehri hangisidir?", ["Nil", "Fırat", "Tuna", "Ren"], "Nil"],
-            ["En derin göl hangisidir?", ["Baykal", "Van", "Tuz", "Eğirdir"], "Baykal"]
+            ["Dünyanın en uzun nehri hangisidir?", ["Nil", "Fırat", "Tuna", "Ren"], "Nil"]
           ],
           "Matematika": [
-            ["14 × 5 kaç eder?", ["70", "65", "75", "60"], "70"],
-            ["144’ün karekökü kaçtır?", ["12", "14", "16", "10"], "12"]
+            ["14 × 5 kaç eder?", ["70", "65", "75", "60"], "70"]
           ]
         },
         HARD: {
-          "Umumiy": [
-            ["Altının kimyasal simgesi nedir?", ["Au", "Ag", "Fe", "Cu"], "Au"],
-            ["Vakumda ışık hızı yaklaşık kaçtır?", ["300.000 km/sn", "150.000 km/sn", "30.000 km/sn", "10.000 km/sn"], "300.000 km/sn"]
+          "Umumiy bilim": [
+            ["Altının kimyasal simgesi nedir?", ["Au", "Ag", "Fe", "Cu"], "Au"]
           ],
           "Matematika": [
-            ["23 × 17 kaç eder?", ["391", "381", "401", "371"], "391"],
-            ["1’den 10’a kadar sayıların toplamı?", ["55", "50", "45", "60"], "55"]
+            ["23 × 17 kaç eder?", ["391", "381", "401", "371"], "391"]
           ]
         }
       }
     };
 
-    // Inline SVG rasmlar (stiker/emoji emas, haqiqiy rasm)
+    // Rasmli juftlik o‘yini uchun SVG rasmlar
     const ART_SHAPES = [
       `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="22" fill="#10b981"/><polygon points="32,14 38,26 51,28 41,37 44,50 32,43 20,50 23,37 13,28 26,26" fill="#fef08a"/></svg>`,
       `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="12" y="12" width="40" height="40" rx="8" fill="#0ea5e9"/><polygon points="32,16 48,46 16,46" fill="#f8fafc"/></svg>`,
@@ -602,13 +655,142 @@
       `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M16 44 L32 14 L48 44 Z" fill="#22c55e"/><circle cx="32" cy="44" r="8" fill="#38bdf8"/></svg>`
     ];
 
+    // Rasmli Puzzle uchun 3 xil to‘liq rasm (SVG)
+    const PUZZLE_PICTURES = [
+      {
+        name: "Quyosh va Tog‘",
+        renderFull: (size) => `<svg viewBox="0 0 240 240" width="${size}" height="${size}">
+          <rect width="240" height="240" fill="#0f172a"/>
+          <circle cx="180" cy="58" r="32" fill="#f59e0b"/>
+          <polygon points="10,220 95,85 180,220" fill="#059669"/>
+          <polygon points="85,220 155,115 230,220" fill="#10b981"/>
+          <rect y="210" width="240" height="30" fill="#064e3b"/>
+        </svg>`,
+        renderPiece: (pieceIdx, gridN, tilePx) => {
+          const r = Math.floor(pieceIdx / gridN);
+          const c = pieceIdx % gridN;
+          const step = 240 / gridN;
+          const vx = c * step;
+          const vy = r * step;
+          return `<svg viewBox="${vx} ${vy} ${step} ${step}" width="${tilePx}" height="${tilePx}">
+            <rect x="0" y="0" width="240" height="240" fill="#0f172a"/>
+            <circle cx="180" cy="58" r="32" fill="#f59e0b"/>
+            <polygon points="10,220 95,85 180,220" fill="#059669"/>
+            <polygon points="85,220 155,115 230,220" fill="#10b981"/>
+            <rect y="210" width="240" height="30" fill="#064e3b"/>
+          </svg>`;
+        }
+      },
+      {
+        name: "Raketa va Koinot",
+        renderFull: (size) => `<svg viewBox="0 0 240 240" width="${size}" height="${size}">
+          <rect width="240" height="240" fill="#1e1b4b"/>
+          <circle cx="50" cy="50" r="5" fill="#fde047"/>
+          <circle cx="195" cy="75" r="4" fill="#38bdf8"/>
+          <polygon points="120,35 150,120 90,120" fill="#f8fafc"/>
+          <rect x="96" y="120" width="48" height="65" rx="6" fill="#06b6d4"/>
+          <polygon points="102,185 120,225 138,185" fill="#f97316"/>
+        </svg>`,
+        renderPiece: (pieceIdx, gridN, tilePx) => {
+          const r = Math.floor(pieceIdx / gridN);
+          const c = pieceIdx % gridN;
+          const step = 240 / gridN;
+          const vx = c * step;
+          const vy = r * step;
+          return `<svg viewBox="${vx} ${vy} ${step} ${step}" width="${tilePx}" height="${tilePx}">
+            <rect x="0" y="0" width="240" height="240" fill="#1e1b4b"/>
+            <circle cx="50" cy="50" r="5" fill="#fde047"/>
+            <circle cx="195" cy="75" r="4" fill="#38bdf8"/>
+            <polygon points="120,35 150,120 90,120" fill="#f8fafc"/>
+            <rect x="96" y="120" width="48" height="65" rx="6" fill="#06b6d4"/>
+            <polygon points="102,185 120,225 138,185" fill="#f97316"/>
+          </svg>`;
+        }
+      },
+      {
+        name: "Kubok va Yulduz",
+        renderFull: (size) => `<svg viewBox="0 0 240 240" width="${size}" height="${size}">
+          <rect width="240" height="240" fill="#111827"/>
+          <rect x="75" y="55" width="90" height="80" rx="14" fill="#f59e0b"/>
+          <rect x="108" y="135" width="24" height="45" fill="#d97706"/>
+          <rect x="75" y="180" width="90" height="22" rx="6" fill="#fbbf24"/>
+          <circle cx="120" cy="95" r="18" fill="#fef08a"/>
+        </svg>`,
+        renderPiece: (pieceIdx, gridN, tilePx) => {
+          const r = Math.floor(pieceIdx / gridN);
+          const c = pieceIdx % gridN;
+          const step = 240 / gridN;
+          const vx = c * step;
+          const vy = r * step;
+          return `<svg viewBox="${vx} ${vy} ${step} ${step}" width="${tilePx}" height="${tilePx}">
+            <rect x="0" y="0" width="240" height="240" fill="#111827"/>
+            <rect x="75" y="55" width="90" height="80" rx="14" fill="#f59e0b"/>
+            <rect x="108" y="135" width="24" height="45" fill="#d97706"/>
+            <rect x="75" y="180" width="90" height="22" rx="6" fill="#fbbf24"/>
+            <circle cx="120" cy="95" r="18" fill="#fef08a"/>
+          </svg>`;
+        }
+      }
+    ];
+
+    // Sound Effect tizimi (Web Audio API)
+    let audioCtx = null;
+    function ensureAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playNote(freq, duration, delay = 0, type = "sine", peak = 0.08) {
+      if (!db.sound) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    const SFX = {
+      click: () => playNote(540, 0.06, 0, "triangle", 0.06),
+      flip: () => {
+        playNote(660, 0.055, 0, "sine", 0.055);
+        playNote(820, 0.055, 0.04, "sine", 0.045);
+      },
+      correct: () => {
+        playNote(587.33, 0.1, 0, "triangle", 0.09);
+        playNote(783.99, 0.1, 0.08, "triangle", 0.09);
+        playNote(987.77, 0.18, 0.16, "sine", 0.1);
+      },
+      wrong: () => {
+        playNote(250, 0.14, 0, "sawtooth", 0.07);
+        playNote(185, 0.2, 0.1, "sawtooth", 0.07);
+      },
+      win: () => {
+        playNote(523.25, 0.1, 0, "triangle", 0.09);
+        playNote(659.25, 0.1, 0.09, "triangle", 0.09);
+        playNote(783.99, 0.1, 0.18, "triangle", 0.09);
+        playNote(1046.5, 0.26, 0.27, "sine", 0.11);
+      }
+    };
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    const STORAGE_KEY = "quiz_and_game_qcoin_v5";
+    const STORAGE_KEY = "quiz_and_game_real_v7";
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -616,6 +798,7 @@
       } catch {}
       return {
         lang: "uz",
+        sound: true,
         usedQuestions: {},
         users: {
           [SUPER_ADMIN_ID]: {
@@ -633,38 +816,59 @@
     let db = loadDB();
     let uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && String(tg.initDataUnsafe.user.id)) || SUPER_ADMIN_ID;
 
-    let activeSection = "SAVOLLAR";
+    let activeSection = "OYINLAR";
+    let selectedTopic = null;
     let diff = "EASY";
-    let cat = CATEGORIES[0];
 
-    // Savol sessiyasi
     let currentQ = null;
     let pickedChoice = null;
     let pickedOk = null;
     let noticeMsg = "";
 
-    // O‘yinlar holati
-    let activeGame = "HARFLAR";
+    let activeGame = "PUZZLE";
     const GAME_WORDS = {
-      uz: { EASY: ["KITOB", "OLMA", "DARS", "SOAT"], MEDIUM: ["MAKTAB", "SAMARQAND", "KITOBXON"], HARD: ["ALGORITM", "DASTURLASH", "ASTRONOMIYA"] },
-      ru: { EASY: ["КНИГА", "ДОМ", "ЛЕТО", "ВОДА"], MEDIUM: ["ШКОЛА", "ПЛАНЕТА", "КОМПЬЮТЕР"], HARD: ["АЛГОРИТМ", "ПРОГРАММА", "КОСМОНАВТ"] },
-      en: { EASY: ["BOOK", "TREE", "STAR", "RAIN"], MEDIUM: ["PLANET", "GARDEN", "BRIDGE"], HARD: ["ALGORITHM", "ASTRONOMY", "LIBRARY"] },
-      tr: { EASY: ["KITAP", "ELMA", "DERS", "SAAT"], MEDIUM: ["OKUL", "DENIZ", "BILGISAYAR"], HARD: ["ALGORITMA", "YAZILIM", "ASTRONOMI"] }
+      uz: {
+        EASY: ["KITOB", "OLMA", "DARS", "SOAT", "QALAM"],
+        MEDIUM: ["MAKTAB", "SAMARQAND", "KITOBXON", "SHAHAR"],
+        HARD: ["ALGORITM", "DASTURLASH", "ASTRONOMIYA", "UNIVERSITET"]
+      },
+      ru: {
+        EASY: ["КНИГА", "ДОМ", "ЛЕТО", "ВОДА", "ОКНО"],
+        MEDIUM: ["ШКОЛА", "ПЛАНЕТА", "КОМПЬЮТЕР", "ГОРОД"],
+        HARD: ["АЛГОРИТМ", "ПРОГРАММА", "КОСМОНАВТ", "БИБЛИОТЕКА"]
+      },
+      en: {
+        EASY: ["BOOK", "TREE", "STAR", "RAIN", "LAMP"],
+        MEDIUM: ["PLANET", "GARDEN", "BRIDGE", "CASTLE"],
+        HARD: ["ALGORITHM", "ASTRONOMY", "LIBRARY", "NOTEBOOK"]
+      },
+      tr: {
+        EASY: ["KITAP", "ELMA", "DERS", "SAAT", "KALEM"],
+        MEDIUM: ["OKUL", "DENIZ", "BILGISAYAR", "SEHIR"],
+        HARD: ["ALGORITMA", "YAZILIM", "ASTRONOMI", "KUTUPHANE"]
+      }
     };
 
+    // 1. Harflarni joylashtirish
     let targetWord = "KITOB";
     let shuffledLetters = [];
     let selectedLetterIdx = [];
 
+    // 2. So‘zni top
     let guessSecret = "KITOB";
-    let guessLogs = [];
+    let guessRows = [];
 
-    let puzBoard = [1, 2, 3, 4, 5, 6, 7, null, 8];
-    let puzSteps = 0;
+    // 3. Rasmli Puzzle (EASY: 2x2, MEDIUM: 3x3, HARD: 4x4)
+    let puzSize = 2;
+    let puzPicIndex = 0;
+    let puzPieces = [];
+    let puzMoves = 0;
 
+    // 4. X / O
     let xoCells = Array(9).fill(null);
     let xoStateText = "";
 
+    // 5. Rasmlarni top
     let picDeck = [];
     let picOpen = [];
     let picMatched = [];
@@ -701,46 +905,68 @@
       return I18N[db.lang] || I18N.uz;
     }
 
+    function toggleSoundMode() {
+      db.sound = !db.sound;
+      saveDB();
+      if (db.sound) SFX.click();
+      renderAll();
+    }
+
     function setLang(lang) {
       db.lang = lang;
       saveDB();
-      currentQ = null;
+      SFX.click();
       pickedChoice = null;
       pickedOk = null;
       noticeMsg = "";
-      initGameState(activeGame);
-      renderAll();
-    }
-
-    function setSection(sec) {
-      activeSection = sec;
-      noticeMsg = "";
-      if (sec === "OYINLAR") initGameState(activeGame);
-      if (sec === "SAVOLLAR") prepareNextQuestion();
-      renderAll();
-    }
-
-    function setDiff(nextDiff) {
-      diff = nextDiff;
-      noticeMsg = "";
-      if (activeSection === "SAVOLLAR") prepareNextQuestion();
+      if (selectedTopic) prepareNextQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
       renderAll();
     }
 
-    // Takrorlanmaydigan savol tanlash
-    function getPoolForCurrent() {
+    function openSection(sec) {
+      SFX.click();
+      activeSection = sec;
+      noticeMsg = "";
+      if (sec === "SAVOLLAR") {
+        selectedTopic = null;
+        currentQ = null;
+      } else if (sec === "OYINLAR") {
+        initGameState(activeGame);
+      }
+      renderAll();
+    }
+
+    function openTopic(topicName) {
+      SFX.click();
+      selectedTopic = topicName;
+      noticeMsg = "";
+      prepareNextQuestion();
+      renderAll();
+    }
+
+    function setDiff(nextDiff) {
+      SFX.click();
+      diff = nextDiff;
+      noticeMsg = "";
+      if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
+      if (activeSection === "OYINLAR") initGameState(activeGame);
+      renderAll();
+    }
+
+    function getPoolForTopic(topicName) {
       const langPack = RAW_QUESTIONS[db.lang] || RAW_QUESTIONS.uz;
       const diffPack = langPack[diff] || langPack.EASY;
-      if (diffPack[cat] && diffPack[cat].length > 0) return diffPack[cat];
+      if (diffPack[topicName] && diffPack[topicName].length > 0) return diffPack[topicName];
       const allInDiff = Object.values(diffPack).flat();
       if (allInDiff.length > 0) return allInDiff;
       return Object.values(RAW_QUESTIONS.uz.EASY).flat();
     }
 
     function prepareNextQuestion() {
-      const pool = getPoolForCurrent();
-      const bucketKey = db.lang + "_" + diff + "_" + cat;
+      if (!selectedTopic) return;
+      const pool = getPoolForTopic(selectedTopic);
+      const bucketKey = db.lang + "_" + diff + "_" + selectedTopic;
       if (!db.usedQuestions[bucketKey]) db.usedQuestions[bucketKey] = [];
 
       let unused = pool
@@ -774,20 +1000,22 @@
       const ok = opt === currentQ.answer;
       pickedOk = ok;
       if (ok) {
+        SFX.correct();
         addQCoins(currentQ.reward, 0);
         noticeMsg = t().rightAnswer + currentQ.reward + t().coinUnit;
       } else {
+        SFX.wrong();
         noticeMsg = t().wrongAnswer + " (" + currentQ.answer + ")";
       }
       renderAll();
     }
 
-    // 1. Harflarni joylashtirish
     function getWordList() {
       const l = GAME_WORDS[db.lang] || GAME_WORDS.uz;
       return l[diff] || l.EASY;
     }
 
+    // 1. Harflarni joylashtirish
     function setupHarflar() {
       const list = getWordList();
       targetWord = list[Math.floor(Math.random() * list.length)];
@@ -796,24 +1024,29 @@
     }
 
     function clickLetter(i) {
-      if (selectedLetterIdx.includes(i)) return;
+      if (selectedLetterIdx.includes(i) || selectedLetterIdx.length >= targetWord.length) return;
+      SFX.flip();
       selectedLetterIdx.push(i);
       renderAll();
     }
 
-    function undoLetter() {
-      selectedLetterIdx.pop();
+    function removeSlotAt(slotPos) {
+      if (slotPos < 0 || slotPos >= selectedLetterIdx.length) return;
+      SFX.click();
+      selectedLetterIdx.splice(slotPos, 1);
       renderAll();
     }
 
     function checkHarflar() {
       const word = selectedLetterIdx.map(i => shuffledLetters[i]).join("");
       if (word === targetWord) {
+        SFX.win();
         const reward = diff === "EASY" ? 15 : diff === "MEDIUM" ? 25 : 40;
         addQCoins(reward, 1);
         noticeMsg = t().wonCoin + reward + t().coinUnit + " (" + targetWord + ")";
         setupHarflar();
       } else {
+        SFX.wrong();
         noticeMsg = t().wrongAnswer + " (" + (word || "—") + ")";
       }
       renderAll();
@@ -823,7 +1056,7 @@
     function setupSozTop() {
       const list = getWordList();
       guessSecret = list[Math.floor(Math.random() * list.length)];
-      guessLogs = [];
+      guessRows = [];
     }
 
     function checkGuessWord() {
@@ -831,38 +1064,74 @@
       if (!inp) return;
       const val = inp.value.trim().toUpperCase();
       if (!val) return;
+
+      const len = guessSecret.length;
+      const padded = val.padEnd(len, " ").slice(0, len).split("");
+      const evaluated = padded.map((ch, idx) => {
+        if (ch === " ") return { ch: "·", state: "none" };
+        if (guessSecret[idx] === ch) return { ch, state: "exact" };
+        if (guessSecret.includes(ch)) return { ch, state: "present" };
+        return { ch, state: "none" };
+      });
+      guessRows.unshift(evaluated);
+
       if (val === guessSecret) {
+        SFX.win();
         const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 30 : 45;
         addQCoins(reward, 1);
         noticeMsg = t().wonCoin + reward + t().coinUnit + " (" + guessSecret + ")";
         setupSozTop();
       } else {
-        const matched = [];
-        for (let i = 0; i < val.length; i++) {
-          if (guessSecret[i] === val[i]) matched.push((i + 1) + ": " + val[i]);
-        }
-        guessLogs.unshift(val + (matched.length ? (" -> " + matched.join(", ")) : " -> ✕"));
+        SFX.flip();
       }
       renderAll();
     }
 
-    // 3. Puzzle
+    // 3. Rasmli Puzzle (2x2 / 3x3 / 4x4)
     function setupPuzzle() {
-      puzSteps = 0;
-      puzBoard = diff === "EASY"
-        ? [1, 2, 3, 4, 5, 6, 7, null, 8]
-        : (diff === "MEDIUM" ? [1, 2, 3, 4, null, 6, 7, 5, 8] : [1, 3, 6, 4, 2, 5, 7, 8, null]);
+      puzSize = diff === "EASY" ? 2 : (diff === "MEDIUM" ? 3 : 4);
+      puzPicIndex = Math.floor(Math.random() * PUZZLE_PICTURES.length);
+      puzMoves = 0;
+
+      const total = puzSize * puzSize;
+      const solved = Array.from({ length: total }, (_, idx) => (idx === total - 1 ? null : idx));
+      let arr = [...solved];
+      let emptyPos = total - 1;
+
+      const shuffleCount = diff === "EASY" ? 18 : (diff === "MEDIUM" ? 45 : 90);
+      for (let step = 0; step < shuffleCount; step++) {
+        const r = Math.floor(emptyPos / puzSize);
+        const c = emptyPos % puzSize;
+        const neighbors = [];
+        if (r > 0) neighbors.push((r - 1) * puzSize + c);
+        if (r < puzSize - 1) neighbors.push((r + 1) * puzSize + c);
+        if (c > 0) neighbors.push(r * puzSize + (c - 1));
+        if (c < puzSize - 1) neighbors.push(r * puzSize + (c + 1));
+
+        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        [arr[emptyPos], arr[pick]] = [arr[pick], arr[emptyPos]];
+        emptyPos = pick;
+      }
+
+      if (arr.every((v, idx) => v === solved[idx])) {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      puzPieces = arr;
     }
 
     function movePuzzle(i) {
-      const empty = puzBoard.indexOf(null);
-      const r1 = Math.floor(i / 3), c1 = i % 3;
-      const r2 = Math.floor(empty / 3), c2 = empty % 3;
+      const empty = puzPieces.indexOf(null);
+      const r1 = Math.floor(i / puzSize), c1 = i % puzSize;
+      const r2 = Math.floor(empty / puzSize), c2 = empty % puzSize;
       if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
-        [puzBoard[i], puzBoard[empty]] = [puzBoard[empty], puzBoard[i]];
-        puzSteps += 1;
-        const done = [1, 2, 3, 4, 5, 6, 7, 8, null].every((v, idx) => puzBoard[idx] === v);
-        if (done) {
+        SFX.flip();
+        [puzPieces[i], puzPieces[empty]] = [puzPieces[empty], puzPieces[i]];
+        puzMoves += 1;
+
+        const total = puzSize * puzSize;
+        const solved = Array.from({ length: total }, (_, idx) => (idx === total - 1 ? null : idx));
+        if (puzPieces.every((v, idx) => v === solved[idx])) {
+          SFX.win();
           const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 35 : 50;
           addQCoins(reward, 1);
           noticeMsg = t().wonCoin + reward + t().coinUnit;
@@ -916,6 +1185,7 @@
 
     function playXO(i) {
       if (xoCells[i] || findWinnerXO(xoCells)) return;
+      SFX.flip();
       xoCells[i] = "X";
       let res = findWinnerXO(xoCells);
       if (!res) {
@@ -926,10 +1196,12 @@
         }
       }
       if (res === "X") {
+        SFX.win();
         const reward = diff === "EASY" ? 15 : diff === "MEDIUM" ? 25 : 40;
         addQCoins(reward, 1);
         xoStateText = "X — " + t().wonCoin + reward + t().coinUnit;
       } else if (res === "O") {
+        SFX.wrong();
         xoStateText = "O";
       } else if (res === "DRAW") {
         addQCoins(5, 0);
@@ -938,7 +1210,7 @@
       renderAll();
     }
 
-    // 5. Rasmlarni top (SVG rasmlar bilan)
+    // 5. Rasmlarni top
     function setupRasmlar() {
       const count = diff === "EASY" ? 3 : (diff === "MEDIUM" ? 4 : 6);
       const chosen = ART_SHAPES.slice(0, count);
@@ -951,13 +1223,16 @@
 
     function clickPic(i) {
       if (picOpen.includes(i) || picMatched.includes(i) || picOpen.length === 2) return;
+      SFX.flip();
       picOpen.push(i);
       if (picOpen.length === 2) {
         const [a, b] = picOpen;
         if (picDeck[a].svg === picDeck[b].svg) {
+          SFX.correct();
           picMatched.push(a, b);
           picOpen = [];
           if (picMatched.length === picDeck.length) {
+            SFX.win();
             const reward = diff === "EASY" ? 20 : diff === "MEDIUM" ? 30 : 45;
             addQCoins(reward, 1);
             noticeMsg = t().wonCoin + reward + t().coinUnit;
@@ -993,6 +1268,7 @@
     function assignAdminRole() {
       const me = ensureUser(uid);
       if (me.role !== "SUPER_ADMIN") {
+        SFX.wrong();
         noticeMsg = "7092119152";
         renderAll();
         return;
@@ -1004,6 +1280,7 @@
       const target = ensureUser(targetId);
       target.role = role;
       saveDB();
+      SFX.correct();
       noticeMsg = targetId + " -> " + role;
       renderAll();
     }
@@ -1013,6 +1290,7 @@
       document.getElementById("coinBalance").textContent = String(me.coins);
       document.getElementById("userSub").textContent =
         me.name + " (" + me.id + ") • Lvl " + me.level + " • " + me.role;
+      document.getElementById("soundToggleBtn").textContent = db.sound ? "🔊 SFX" : "🔇 SFX";
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === db.lang);
@@ -1022,89 +1300,137 @@
       const menuKeys = ["SAVOLLAR", "OYINLAR", "TOP", "REYTING", "PROFIL"];
       if (canAdmin) menuKeys.push("ADMIN");
 
+      const hideMainMenu = activeSection === "SAVOLLAR";
+      document.getElementById("mainMenuPanel").style.display = hideMainMenu ? "none" : "block";
+
       document.getElementById("mainMenu").innerHTML = menuKeys.map(k => {
         const [title, desc] = t().menu[k];
-        return "<button class='menu-card " + (activeSection === k ? "active" : "") + "' onclick='setSection(\"" + k + "\")'>" +
+        return "<button class='menu-card " + (activeSection === k ? "active" : "") + "' onclick='openSection(\"" + k + "\")'>" +
           "<span class='m-title'>" + title + "</span><span class='m-desc'>" + desc + "</span></button>";
       }).join("");
 
       const stage = document.getElementById("stage");
       const noticeHtml = noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "";
 
-      if (activeSection === "SAVOLLAR") {
-        let qCard = "";
-        if (currentQ) {
-          qCard = "<div class='card'>" +
-            "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
-            "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
-            "<div class='row' style='margin-top:10px;'>" +
-            currentQ.options.map(opt => {
-              let cls = "";
-              if (pickedChoice !== null) {
-                if (opt === currentQ.answer) cls = "ans-ok";
-                else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
-              }
-              return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
-            }).join("") +
-            "</div>" +
-            (pickedChoice !== null
-              ? "<div style='margin-top:12px;'><button class='primary' onclick='prepareNextQuestion();renderAll()'>" + t().nextQ + "</button></div>"
-              : "") +
-            "</div>";
-        }
-
+      if (activeSection === "HOME") {
         stage.innerHTML =
-          "<h3>" + t().menu.SAVOLLAR[0] + "</h3>" +
-          renderDiffBar() +
-          "<div class='row' style='margin-top:10px;'>" +
-          "<button class='primary' onclick='prepareNextQuestion();renderAll()'>" + t().startQuiz + " (" + cat + ")</button>" +
-          "</div>" +
-          noticeHtml +
-          qCard +
-          "<div class='cat-list'>" +
-          CATEGORIES.map(c =>
-            "<button class='" + (cat === c ? "primary" : "") + "' onclick='cat=" + JSON.stringify(c) + ";prepareNextQuestion();renderAll()'>" + c + "</button>"
-          ).join("") +
+          "<div class='row' style='justify-content:space-between;'>" +
+          "<div><b>" + me.name + "</b> <span class='muted'>(" + me.id + ")</span></div>" +
+          "<div><b>" + me.coins + " Q tanga</b> • Lvl " + me.level + "</div>" +
           "</div>";
+      } else if (activeSection === "SAVOLLAR") {
+        if (!selectedTopic) {
+          stage.innerHTML =
+            "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
+            "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
+            "<b>" + t().menu.SAVOLLAR[0] + " (20)</b>" +
+            "</div>" +
+            renderDiffBar() +
+            "<div class='muted' style='margin-top:10px;'>" + t().chooseTopic + "</div>" +
+            "<div class='topics-grid'>" +
+            TOPICS_20.map((tp, idx) =>
+              "<button onclick='openTopic(" + JSON.stringify(tp) + ")'>" + (idx + 1) + ". " + tp + "</button>"
+            ).join("") +
+            "</div>";
+        } else {
+          const qCard = currentQ
+            ? "<div class='card'>" +
+              "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
+              "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
+              "<div class='row' style='margin-top:10px;'>" +
+              currentQ.options.map(opt => {
+                let cls = "";
+                if (pickedChoice !== null) {
+                  if (opt === currentQ.answer) cls = "ans-ok";
+                  else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
+                }
+                return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
+              }).join("") +
+              "</div>" +
+              (pickedChoice !== null
+                ? "<div style='margin-top:12px;'><button class='primary' onclick='SFX.click();prepareNextQuestion();renderAll()'>" + t().nextQ + "</button></div>"
+                : "") +
+              "</div>"
+            : "";
+
+          stage.innerHTML =
+            "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
+            "<button onclick='SFX.click();selectedTopic=null;currentQ=null;noticeMsg=\"\";renderAll()'>" + t().backToTopics + "</button>" +
+            "<b>" + selectedTopic + "</b>" +
+            "</div>" +
+            renderDiffBar() +
+            noticeHtml +
+            qCard;
+        }
       } else if (activeSection === "OYINLAR") {
         const gKeys = ["HARFLAR", "SOZ_TOP", "PUZZLE", "XO", "RASMLAR"];
         let gView = "";
 
         if (activeGame === "HARFLAR") {
-          const built = selectedLetterIdx.map(i => shuffledLetters[i]).join("");
+          const slotsHtml = Array.from({ length: targetWord.length }, (_, idx) => {
+            const letterIdx = selectedLetterIdx[idx];
+            const ch = letterIdx !== undefined ? shuffledLetters[letterIdx] : "";
+            return "<button class='slot-box " + (ch ? "filled" : "") + "' onclick='removeSlotAt(" + idx + ")'>" + ch + "</button>";
+          }).join("");
+
           gView = "<div class='card'><b>" + t().games.HARFLAR + "</b>" +
+            "<div class='muted' style='margin-top:4px;'>" + targetWord.length + "</div>" +
+            "<div class='slot-row'>" + slotsHtml + "</div>" +
             "<div class='row' style='margin:10px 0;'>" +
             shuffledLetters.map((ch, i) =>
               "<button " + (selectedLetterIdx.includes(i) ? "disabled style='opacity:0.35'" : "") + " onclick='clickLetter(" + i + ")'>" + ch + "</button>"
             ).join("") +
             "</div>" +
-            "<div><b>" + (built || "—") + "</b></div>" +
             "<div class='row' style='margin-top:10px;'>" +
             "<button class='primary' onclick='checkHarflar()'>" + t().check + "</button>" +
-            "<button onclick='undoLetter()'>" + t().undo + "</button>" +
-            "<button onclick='setupHarflar();renderAll()'>" + t().reset + "</button>" +
+            "<button onclick='SFX.click();selectedLetterIdx=[];renderAll()'>" + t().clear + "</button>" +
+            "<button onclick='SFX.click();setupHarflar();renderAll()'>" + t().reset + "</button>" +
             "</div></div>";
         } else if (activeGame === "SOZ_TOP") {
           gView = "<div class='card'><b>" + t().games.SOZ_TOP + " (" + guessSecret.length + ")</b>" +
+            "<div class='muted' style='margin-top:4px;'>" + t().guessDesc + "</div>" +
             "<div class='row' style='margin-top:8px;'>" +
-            "<input id='guessBox' placeholder='...' />" +
+            "<input id='guessBox' maxlength='" + guessSecret.length + "' placeholder='" + guessSecret.length + "' />" +
             "<button class='primary' onclick='checkGuessWord()'>" + t().check + "</button>" +
-            "<button onclick='setupSozTop();renderAll()'>" + t().reset + "</button>" +
+            "<button onclick='SFX.click();setupSozTop();renderAll()'>" + t().reset + "</button>" +
             "</div>" +
-            guessLogs.map(line => "<div class='card' style='padding:8px;margin-top:6px;'>" + line + "</div>").join("") +
+            guessRows.map(row =>
+              "<div class='guess-row'>" +
+              row.map(item => {
+                const stCls = item.state === "exact" ? "g-exact" : (item.state === "present" ? "g-present" : "");
+                return "<div class='g-cell " + stCls + "'>" + item.ch + "</div>";
+              }).join("") +
+              "</div>"
+            ).join("") +
             "</div>";
         } else if (activeGame === "PUZZLE") {
-          gView = "<div class='card'><b>" + t().games.PUZZLE + "</b> <span class='muted'>(" + puzSteps + ")</span>" +
-            "<div class='grid-3'>" +
-            puzBoard.map((n, i) => "<button class='cell-3' onclick='movePuzzle(" + i + ")'>" + (n || "") + "</button>").join("") +
+          const pic = PUZZLE_PICTURES[puzPicIndex] || PUZZLE_PICTURES[0];
+          const tilePx = puzSize === 2 ? 96 : (puzSize === 3 ? 68 : 54);
+          const gridStyle = "grid-template-columns: repeat(" + puzSize + ", " + tilePx + "px);";
+
+          gView = "<div class='card'><b>" + t().games.PUZZLE + " (" + puzSize + "×" + puzSize + ")</b>" +
+            "<div class='muted' style='margin-top:4px;'>" + t().puzzleDesc + " (" + puzMoves + ")</div>" +
+            "<div class='puz-wrap'>" +
+            "<div class='puz-grid' style='" + gridStyle + "'>" +
+            puzPieces.map((pieceId, idx) => {
+              if (pieceId === null) {
+                return "<button class='puz-piece puz-empty' style='width:" + tilePx + "px;height:" + tilePx + "px;' onclick='movePuzzle(" + idx + ")'></button>";
+              }
+              return "<button class='puz-piece' style='width:" + tilePx + "px;height:" + tilePx + "px;' onclick='movePuzzle(" + idx + ")'>" +
+                pic.renderPiece(pieceId, puzSize, tilePx) +
+                "</button>";
+            }).join("") +
             "</div>" +
-            "<button onclick='setupPuzzle();renderAll()'>" + t().reset + "</button></div>";
+            "<div><div class='muted' style='margin-bottom:6px;'>" + t().puzzleGoal + "</div>" +
+            "<div class='ref-box'>" + pic.renderFull(112) + "</div></div>" +
+            "</div>" +
+            "<button onclick='SFX.click();setupPuzzle();renderAll()'>" + t().reset + "</button></div>";
         } else if (activeGame === "XO") {
           gView = "<div class='card'><b>" + t().games.XO + "</b> <span class='muted'>" + xoStateText + "</span>" +
             "<div class='grid-3'>" +
             xoCells.map((v, i) => "<button class='cell-3' onclick='playXO(" + i + ")'>" + (v || "") + "</button>").join("") +
             "</div>" +
-            "<button onclick='setupXO();renderAll()'>" + t().reset + "</button></div>";
+            "<button onclick='SFX.click();setupXO();renderAll()'>" + t().reset + "</button></div>";
         } else if (activeGame === "RASMLAR") {
           gView = "<div class='card'><b>" + t().games.RASMLAR + "</b>" +
             "<div class='muted' style='margin-top:4px;'>" + t().rasmlarHint + "</div>" +
@@ -1116,13 +1442,13 @@
                 "</button>";
             }).join("") +
             "</div>" +
-            "<button onclick='setupRasmlar();renderAll()'>" + t().reset + "</button></div>";
+            "<button onclick='SFX.click();setupRasmlar();renderAll()'>" + t().reset + "</button></div>";
         }
 
         stage.innerHTML =
           "<h3>" + t().menu.OYINLAR[0] + "</h3>" +
           "<div class='row' style='margin-bottom:8px;'>" +
-          gKeys.map(k => "<button class='" + (activeGame === k ? "primary" : "") + "' onclick='initGameState(\"" + k + "\");renderAll()'>" + t().games[k] + "</button>").join("") +
+          gKeys.map(k => "<button class='" + (activeGame === k ? "primary" : "") + "' onclick='SFX.click();initGameState(\"" + k + "\");renderAll()'>" + t().games[k] + "</button>").join("") +
           "</div>" +
           renderDiffBar() +
           noticeHtml +
@@ -1144,7 +1470,7 @@
           "<div style='margin-top:8px;'><b>Q tanga: " + me.coins + "</b> • Level: " + me.level + " • Wins: " + me.wins + "</div>" +
           "<div class='row' style='margin-top:12px;'>" +
           "<input id='uidSwitchBox' value='" + uid + "' style='width:140px;' />" +
-          "<button class='primary' onclick='const v=document.getElementById(\"uidSwitchBox\").value.trim();if(v){uid=v;renderAll();}'>ID</button>" +
+          "<button class='primary' onclick='SFX.click();const v=document.getElementById(\"uidSwitchBox\").value.trim();if(v){uid=v;renderAll();}'>ID</button>" +
           "</div></div>";
       } else if (activeSection === "ADMIN") {
         stage.innerHTML =
@@ -1158,8 +1484,7 @@
       }
     }
 
-    prepareNextQuestion();
-    initGameState("HARFLAR");
+    initGameState("PUZZLE");
     renderAll();
   </script>
 </body>
