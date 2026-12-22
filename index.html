@@ -7,16 +7,17 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #081214;
-      --panel: #0e1f24;
-      --card: #152b32;
-      --accent: #10b981;
-      --gold: #f59e0b;
-      --ok: #16a34a;
-      --bad: #dc2626;
-      --text: #f1f5f9;
+      --bg: #080a1c;
+      --panel: #101433;
+      --card: #181e47;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --gold: #fbbf24;
+      --ok: #10b981;
+      --bad: #f43f5e;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --line: rgba(148, 163, 184, 0.2);
+      --line: rgba(129, 140, 248, 0.24);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
@@ -53,8 +54,8 @@
       gap: 6px;
       padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: #fde68a;
       font-weight: 800;
       font-size: 13px;
@@ -66,7 +67,7 @@
       height: 20px;
       border-radius: 50%;
       background: var(--gold);
-      color: #1c1202;
+      color: #1e1603;
       font-size: 11px;
       font-weight: 900;
     }
@@ -84,7 +85,7 @@
     }
     .lang-btn.active {
       background: var(--accent);
-      color: #04130e;
+      color: #051324;
       border-color: var(--accent);
     }
 
@@ -115,17 +116,17 @@
     }
     .menu-card.active {
       background: var(--accent);
-      color: #04130e;
+      color: #051324;
       border-color: var(--accent);
     }
     .menu-card .m-title { font-size: 15px; font-weight: 800; display: block; }
     .menu-card .m-desc { font-size: 12px; opacity: 0.85; margin-top: 4px; display: block; }
 
-    /* Alohida mavzu / til oynasi (modal) */
-    .picker-modal {
+    /* Alohida oynalar (1-oyna: tanlash, 2-oyna: daraja va savol) */
+    .app-modal {
       position: fixed;
       inset: 0;
-      background: rgba(4, 10, 12, 0.82);
+      background: rgba(4, 6, 20, 0.84);
       backdrop-filter: blur(4px);
       z-index: 50;
       display: none;
@@ -133,19 +134,19 @@
       justify-content: center;
       padding: 16px;
     }
-    .picker-modal.open { display: flex; }
-    .picker-window {
+    .app-modal.open { display: flex; }
+    .modal-window {
       width: 100%;
       max-width: 780px;
       max-height: 86vh;
       overflow-y: auto;
       background: var(--panel);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
     }
-    .picker-header {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -158,9 +159,9 @@
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
     .hint-box {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #d1fae5;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
       padding: 10px 12px;
       border-radius: 12px;
       font-size: 13px;
@@ -185,14 +186,14 @@
     }
     button.primary {
       background: var(--accent);
-      color: #04130e;
+      color: #051324;
       border-color: var(--accent);
       font-weight: 800;
     }
     button.danger {
-      background: rgba(220, 38, 38, 0.18);
-      color: #fecaca;
-      border-color: rgba(220, 38, 38, 0.45);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fecdd3;
+      border-color: rgba(244, 63, 94, 0.45);
     }
     button.ans-ok {
       background: var(--ok) !important;
@@ -264,9 +265,9 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: rgba(16, 185, 129, 0.16);
-      color: #a7f3d0;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     .slot-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -276,15 +277,15 @@
       display: grid;
       place-items: center;
       border-radius: 10px;
-      border: 1px dashed rgba(16, 185, 129, 0.55);
+      border: 1px dashed rgba(56, 189, 248, 0.55);
       background: var(--bg);
       font-weight: 900;
       font-size: 16px;
     }
     .slot-box.filled {
       border-style: solid;
-      background: rgba(16, 185, 129, 0.22);
-      color: #a7f3d0;
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
     }
 
     .guess-row { display: flex; gap: 5px; margin-top: 6px; }
@@ -355,8 +356,8 @@
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       font-size: 13px;
     }
     .rank-row {
@@ -406,9 +407,14 @@
     <section class="panel" id="stage"></section>
   </main>
 
-  <!-- Alohida mavzular / tillar oynasi -->
-  <div class="picker-modal" id="pickerModal" onclick="if(event.target===this)closePickerModal()">
-    <div class="picker-window" id="pickerWindow"></div>
+  <!-- 1-OYNA: Mavzu yoki Til tanlash oynasi -->
+  <div class="app-modal" id="pickerModal" onclick="if(event.target===this)closePickerModal()">
+    <div class="modal-window" id="pickerWindow"></div>
+  </div>
+
+  <!-- 2-OYNA: Tanlangan mavzu/til uchun Daraja (Oson / O‘rtacha / Qiyin) va Savollar oynasi -->
+  <div class="app-modal" id="quizModal" onclick="if(event.target===this)closeQuizModal()">
+    <div class="modal-window" id="quizWindow"></div>
   </div>
 
   <script>
@@ -417,8 +423,8 @@
     const I18N = {
       uz: {
         menu: {
-          SAVOLLAR: ["Savollar", "Alohida oyna • 20 bo‘lim"],
-          TIL_ORGANISH: ["Til o‘rganish", "Alohida oyna • 10 til"],
+          SAVOLLAR: ["Savollar", "2 oyna • 20 bo‘lim"],
+          TIL_ORGANISH: ["Til o‘rganish", "2 oyna • 10 til"],
           OYINLAR: ["O‘yinlar", "5 ta real o‘yin"],
           TOP: ["Top O‘yinchilar", "Eng yuqori Q tanga"],
           REYTING: ["Reyting", "Umumiy reyting"],
@@ -427,11 +433,14 @@
         },
         diff: { EASY: "Oson", MEDIUM: "O‘rtacha", HARD: "Qiyin" },
         closeWin: "✕ Yopish",
-        backToMenu: "← Bosh menyu",
-        openTopicsWin: "Mavzular oynasini ochish",
-        openLangsWin: "Tillar oynasini ochish",
-        chooseTopic: "Alohida oynadan 20 ta bo‘limdan birini tanlang (Oson, O‘rtacha, Qiyin):",
-        chooseLangTopic: "Alohida oynadan 10 tildan birini tanlang (Oson, O‘rtacha, Qiyin):",
+        backToPicker: "← Mavzular oynasi",
+        backToLangPicker: "← Tillar oynasi",
+        openTopicsWin: "1-oyna: Mavzular",
+        openLangsWin: "1-oyna: Tillar",
+        openQuizWin: "2-oyna: Savollarni ochish",
+        chooseTopic: "1-oynadan mavzuni tanlang — daraja va savol 2-oynada ochiladi:",
+        chooseLangTopic: "1-oynadan tilni tanlang — daraja va savol 2-oynada ochiladi:",
+        chooseDiffInModal: "Darajani tanlang (Oson, O‘rtacha, Qiyin) — savol darajaga mos tushadi:",
         nextQ: "Keyingi savol →",
         check: "Tekshirish",
         reset: "Yangi so‘z / Qayta",
@@ -453,8 +462,8 @@
       },
       ru: {
         menu: {
-          SAVOLLAR: ["Вопросы", "Отдельное окно • 20 тем"],
-          TIL_ORGANISH: ["Изучение языков", "Отдельное окно • 10 языков"],
+          SAVOLLAR: ["Вопросы", "2 окна • 20 тем"],
+          TIL_ORGANISH: ["Изучение языков", "2 окна • 10 языков"],
           OYINLAR: ["Игры", "5 реальных игр"],
           TOP: ["Топ игроков", "Больше всего Q монет"],
           REYTING: ["Рейтинг", "Общий рейтинг"],
@@ -463,11 +472,14 @@
         },
         diff: { EASY: "Лёгкий", MEDIUM: "Средний", HARD: "Сложный" },
         closeWin: "✕ Закрыть",
-        backToMenu: "← Главное меню",
-        openTopicsWin: "Открыть окно тем",
-        openLangsWin: "Открыть окно языков",
-        chooseTopic: "Выберите тему в отдельном окне (Лёгкий, Средний, Сложный):",
-        chooseLangTopic: "Выберите язык в отдельном окне (Лёгкий, Средний, Сложный):",
+        backToPicker: "← Окно тем",
+        backToLangPicker: "← Окно языков",
+        openTopicsWin: "1-е окно: Темы",
+        openLangsWin: "1-е окно: Языки",
+        openQuizWin: "2-е окно: Вопросы",
+        chooseTopic: "Выберите тему в 1-м окне — уровень и вопросы откроются во 2-м окне:",
+        chooseLangTopic: "Выберите язык в 1-м окне — уровень и вопросы откроются во 2-м окне:",
+        chooseDiffInModal: "Выберите уровень (Лёгкий, Средний, Сложный):",
         nextQ: "Следующий вопрос →",
         check: "Проверить",
         reset: "Новое слово / Сброс",
@@ -489,8 +501,8 @@
       },
       en: {
         menu: {
-          SAVOLLAR: ["Questions", "Separate window • 20 topics"],
-          TIL_ORGANISH: ["Language Learning", "Separate window • 10 langs"],
+          SAVOLLAR: ["Questions", "2 windows • 20 topics"],
+          TIL_ORGANISH: ["Language Learning", "2 windows • 10 langs"],
           OYINLAR: ["Games", "5 real games"],
           TOP: ["Top Players", "Highest Q coins"],
           REYTING: ["Ranking", "Overall ranking"],
@@ -499,11 +511,14 @@
         },
         diff: { EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" },
         closeWin: "✕ Close",
-        backToMenu: "← Main menu",
-        openTopicsWin: "Open topics window",
-        openLangsWin: "Open languages window",
-        chooseTopic: "Choose a topic in the separate window (Easy, Medium, Hard):",
-        chooseLangTopic: "Choose a language in the separate window (Easy, Medium, Hard):",
+        backToPicker: "← Topics window",
+        backToLangPicker: "← Languages window",
+        openTopicsWin: "Window 1: Topics",
+        openLangsWin: "Window 1: Languages",
+        openQuizWin: "Window 2: Questions",
+        chooseTopic: "Pick a topic in Window 1 — difficulty & questions open in Window 2:",
+        chooseLangTopic: "Pick a language in Window 1 — difficulty & questions open in Window 2:",
+        chooseDiffInModal: "Choose difficulty (Easy, Medium, Hard):",
         nextQ: "Next question →",
         check: "Check",
         reset: "New word / Reset",
@@ -525,8 +540,8 @@
       },
       tr: {
         menu: {
-          SAVOLLAR: ["Sorular", "Ayrı pencere • 20 konu"],
-          TIL_ORGANISH: ["Dil Öğrenme", "Ayrı pencere • 10 dil"],
+          SAVOLLAR: ["Sorular", "2 pencere • 20 konu"],
+          TIL_ORGANISH: ["Dil Öğrenme", "2 pencere • 10 dil"],
           OYINLAR: ["Oyunlar", "5 gerçek oyun"],
           TOP: ["En İyiler", "En yüksek Q coin"],
           REYTING: ["Sıralama", "Genel sıralama"],
@@ -535,11 +550,14 @@
         },
         diff: { EASY: "Kolay", MEDIUM: "Orta", HARD: "Zor" },
         closeWin: "✕ Kapat",
-        backToMenu: "← Ana menü",
-        openTopicsWin: "Konu penceresini aç",
-        openLangsWin: "Dil penceresini aç",
-        chooseTopic: "Ayrı pencereden 20 konudan birini seçin (Kolay, Orta, Zor):",
-        chooseLangTopic: "Ayrı pencereden 10 dilden birini seçin (Kolay, Orta, Zor):",
+        backToPicker: "← Konu penceresi",
+        backToLangPicker: "← Dil penceresi",
+        openTopicsWin: "1. Pencere: Konular",
+        openLangsWin: "1. Pencere: Diller",
+        openQuizWin: "2. Pencere: Sorular",
+        chooseTopic: "1. pencereden konu seçin — seviye ve sorular 2. pencerede açılır:",
+        chooseLangTopic: "1. pencereden dil seçin — seviye ve sorular 2. pencerede açılır:",
+        chooseDiffInModal: "Seviye seçin (Kolay, Orta, Zor):",
         nextQ: "Sonraki soru →",
         check: "Kontrol et",
         reset: "Yeni kelime / Sıfırla",
@@ -573,200 +591,213 @@
       "Yapon tili", "Nemis tili", "Fransuz tili", "Ispan tili", "Xitoy tili"
     ];
 
-    // Har bir mavzuning Oson / O‘rtacha / Qiyin darajalariga 20 tadan savol
-    function generate20ForLevel(topic, levelKey) {
-      const lvlTag = levelKey === "EASY" ? "Oson" : (levelKey === "MEDIUM" ? "O‘rtacha" : "Qiyin");
+    // Har bir mavzuning Oson / O‘rtacha / Qiyin darajalariga alohida savollar
+    function generateLevelQuestions(topic, levelKey) {
+      const lvlLabel = levelKey === "EASY" ? "Oson" : (levelKey === "MEDIUM" ? "O‘rtacha" : "Qiyin");
 
-      const rich = {
-        "Tarix": [
-          ["Registon maydoni qaysi shaharda joylashgan?", ["Samarqand", "Toshkent", "Buxoro", "Xiva"], "Samarqand"],
-          ["Ichan Qal’a qaysi shaharning tarixiy qismi?", ["Xiva", "Samarqand", "Andijon", "Termiz"], "Xiva"],
-          ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1220", "1501"], "1336"],
-          ["Qog‘oz ilk bor qaysi davlatda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
-          ["Qadimgi Misrda yozuv belgilari qanday atalgan?", ["Iyeroglif", "Runa", "Kirill", "Morze"], "Iyeroglif"],
-          ["Ark qal’asi qaysi shaharda joylashgan?", ["Buxoro", "Samarqand", "Namangan", "Nukus"], "Buxoro"],
-          ["Olimpiya o‘yinlari qayerda vujudga kelgan?", ["Qadimgi Gretsiya", "Misr", "Xitoy", "Hindiston"], "Qadimgi Gretsiya"],
-          ["Al-Xorazmiy qaysi fan rivojiga katta hissa qo‘shgan?", ["Algebra", "Geologiya", "Botanika", "Akustika"], "Algebra"],
-          ["Mirzo Ulug‘bek rasadxonasi qayerda qurilgan?", ["Samarqand", "Xiva", "Buxoro", "Shahrisabz"], "Samarqand"],
-          ["Buyuk ipak yo‘li qaysi yo‘nalishda savdo yo‘li bo‘lgan?", ["Sharq va G‘arb", "Faqat shimol", "Faqat janub", "Faqat orol"], "Sharq va G‘arb"],
-          ["Qadimgi Rimdagi ulkan amfiteatr nomi nima?", ["Kolizey", "Piramida", "Akropol", "Zikkurat"], "Kolizey"],
-          ["Abu Rayhon Beruniy qanday olim bo‘lgan?", ["Qomusiy olim", "Futbolchi", "Bastakor", "Uchuvchi"], "Qomusiy olim"],
-          ["Alisher Navoiy kim bo‘lgan?", ["Shoir va mutafakkir", "Harbiy uchuvchi", "Kimyogar", "Astronavt"], "Shoir va mutafakkir"],
-          ["Xorazm Ma’mun akademiyasi qayer bilan bog‘liq?", ["Xorazm / Xiva", "Toshkent", "Farg‘ona", "Jizzax"], "Xorazm / Xiva"],
-          ["Qadimgi dunyoning yetti mo‘jizasidan biri qaysi?", ["Xeops piramidasi", "Eyfel minorasi", "Big Ben", "Piza minorasi"], "Xeops piramidasi"],
-          ["Aristotel qadimgi qaysi mamlakat faylasufi?", ["Yunoniston", "Misr", "Chili", "Keniya"], "Yunoniston"],
-          ["Tarixiy yozma yodgorliklar nima deb ataladi?", ["Manba", "Kompas", "Termometr", "Barometr"], "Manba"],
-          ["Tosh asridan keyin qaysi metall davrlari kelgan?", ["Bronza va temir", "Plastmassa", "Neft", "Lazer"], "Bronza va temir"],
-          ["Sohibqiron Amir Temur saltanatining poytaxti?", ["Samarqand", "Madrid", "Rim", "Seul"], "Samarqand"],
-          ["Tarix fanida yillar hisobi qanday birlik bilan o‘lchanadi?", ["Yil va asr", "Litrl va gramm", "Volt va om", "Gerts"], "Yil va asr"]
-        ],
-        "Matematika": [
-          ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
-          ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
-          ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"],
-          ["45 − 17 nechaga teng?", ["28", "27", "29", "30"], "28"],
-          ["9 × 9 nechaga teng?", ["81", "72", "90", "84"], "81"],
-          ["12 + 28 nechaga teng?", ["40", "38", "42", "36"], "40"],
-          ["64 : 8 nechaga teng?", ["8", "6", "7", "9"], "8"],
-          ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
-          ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "10"], "12"],
-          ["Tomoni 7 ga teng kvadratning perimetri?", ["28", "14", "49", "21"], "28"],
-          ["15 × 4 nechaga teng?", ["60", "50", "65", "55"], "60"],
-          ["25% kasr ko‘rinishda qaysiga teng?", ["1/4", "1/2", "1/5", "3/4"], "1/4"],
-          ["180° burchak qanday ataladi?", ["Yoyiq burchak", "To‘g‘ri burchak", "O‘tkir burchak", "To‘liq aylanma"], "Yoyiq burchak"],
-          ["1 kilogrammda necha gramm bor?", ["1000", "100", "10", "500"], "1000"],
-          ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
-          ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
-          ["1 dan 10 gacha sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"],
-          ["2 ning 5-darajasi nechaga teng?", ["32", "25", "10", "64"], "32"],
-          ["Uchburchak ichki burchaklari yig‘indisi?", ["180°", "90°", "360°", "120°"], "180°"],
-          ["196 ning kvadrat ildizi nechaga teng?", ["14", "12", "16", "18"], "14"]
-        ],
-        "Geografiya": [
-          ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
-          ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
-          ["Eng katta okean qaysi?", ["Tinch okeani", "Atlantika okeani", "Hind okeani", "Shimoliy Muz okeani"], "Tinch okeani"],
-          ["Eng kichik materik qaysi?", ["Avstraliya", "Yevropa", "Afrika", "Janubiy Amerika"], "Avstraliya"],
-          ["Yerning eng katta suv havzasi nima?", ["Okean", "Ko‘l", "Daryo", "Bo‘g‘oz"], "Okean"],
-          ["Xaritada shimol odatda qayerda bo‘ladi?", ["Yuqorida", "Pastda", "Chapda", "O‘ngda"], "Yuqorida"],
-          ["Orol dengizi qaysi mintaqada joylashgan?", ["Markaziy Osiyo", "Skandinaviya", "And tog‘lari", "Karib havzasi"], "Markaziy Osiyo"],
-          ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
-          ["Dunyodagi eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
-          ["Ikki qit’ada joylashgan davlat qaysi?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
-          ["Dunyodagi eng baland cho‘qqi qaysi?", ["Everest", "Elbrus", "Monblan", "Kilimanjaro"], "Everest"],
-          ["Sahroi Kabir qaysi qit’ada joylashgan?", ["Afrika", "Osiyo", "Yevropa", "Avstraliya"], "Afrika"],
-          ["Amazonka daryosi qaysi materikda?", ["Janubiy Amerika", "Shimoliy Amerika", "Osiyo", "Yevropa"], "Janubiy Amerika"],
-          ["Yaponiya qanday hududda joylashgan?", ["Orollar (arxipelag)", "Cho‘l", "Daryo vodiysi", "Kanyon"], "Orollar (arxipelag)"],
-          ["Tinch va Shimoliy Muz okeanini bog‘lovchi bo‘g‘oz?", ["Bering bo‘g‘ozi", "Gibraltar", "Bosfor", "Ormuz"], "Bering bo‘g‘ozi"],
-          ["Quruqlikdagi eng past nuqta qayerda?", ["O‘lik dengiz sohili", "Everest", "Pamir", "Alp tog‘lari"], "O‘lik dengiz sohili"],
-          ["Ekvator kengligi necha gradus?", ["0°", "45°", "90°", "180°"], "0°"],
-          ["Maydoni eng katta davlat qaysi?", ["Rossiya", "Kanada", "Xitoy", "AQSh"], "Rossiya"],
-          ["O‘zbekistonning yirik daryolaridan biri?", ["Amudaryo", "Temza", "Sena", "Reyn"], "Amudaryo"],
-          ["Madagaskar qaysi okeandagi orol?", ["Hind okeani", "Tinch okeani", "Shimoliy Muz okeani", "Bering dengizi"], "Hind okeani"]
-        ]
+      const byLevel = {
+        "Tarix": {
+          EASY: [
+            ["Registon maydoni qaysi shaharda joylashgan?", ["Samarqand", "Toshkent", "Buxoro", "Xiva"], "Samarqand"],
+            ["Ichan Qal’a qaysi shaharning tarixiy qismi?", ["Xiva", "Samarqand", "Andijon", "Termiz"], "Xiva"],
+            ["Ark qal’asi qaysi shaharda joylashgan?", ["Buxoro", "Samarqand", "Namangan", "Nukus"], "Buxoro"],
+            ["Alisher Navoiy kim bo‘lgan?", ["Shoir va mutafakkir", "Harbiy uchuvchi", "Kimyogar", "Astronavt"], "Shoir va mutafakkir"],
+            ["Olimpiya o‘yinlari qayerda vujudga kelgan?", ["Qadimgi Gretsiya", "Misr", "Xitoy", "Hindiston"], "Qadimgi Gretsiya"]
+          ],
+          MEDIUM: [
+            ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1220", "1501"], "1336"],
+            ["Qog‘oz ilk bor qaysi davlatda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
+            ["Al-Xorazmiy qaysi fan rivojiga katta hissa qo‘shgan?", ["Algebra", "Geologiya", "Botanika", "Akustika"], "Algebra"],
+            ["Buyuk ipak yo‘li qaysi yo‘nalishda savdo yo‘li bo‘lgan?", ["Sharq va G‘arb", "Faqat shimol", "Faqat janub", "Faqat orol"], "Sharq va G‘arb"],
+            ["Qadimgi Rimdagi ulkan amfiteatr nomi nima?", ["Kolizey", "Piramida", "Akropol", "Zikkurat"], "Kolizey"]
+          ],
+          HARD: [
+            ["Qadimgi Misrda yozuv belgilari qanday atalgan?", ["Iyeroglif", "Runa", "Kirill", "Morze"], "Iyeroglif"],
+            ["Mirzo Ulug‘bek rasadxonasi qachon barpo etilgan?", ["XV asr (1420-yillar)", "IX asr", "XIX asr", "XVII asr"], "XV asr (1420-yillar)"],
+            ["Xorazm Ma’mun akademiyasi qaysi davrga oid?", ["X–XI asrlar", "IV–V asrlar", "XVI–XVII asrlar", "XVIII–XIX asrlar"], "X–XI asrlar"],
+            ["Tosh asridan keyin qaysi metall davrlari kelgan?", ["Bronza va temir", "Plastmassa va alyuminiy", "Mis va nikel", "Kumush va platina"], "Bronza va temir"],
+            ["Qadimgi dunyoning yetti mo‘jizasidan biri qaysi?", ["Xeops piramidasi", "Eyfel minorasi", "Big Ben", "Piza minorasi"], "Xeops piramidasi"]
+          ]
+        },
+        "Matematika": {
+          EASY: [
+            ["6 + 9 nechaga teng?", ["15", "14", "16", "13"], "15"],
+            ["8 × 4 nechaga teng?", ["32", "28", "36", "24"], "32"],
+            ["100 : 5 nechaga teng?", ["20", "25", "15", "10"], "20"],
+            ["45 − 17 nechaga teng?", ["28", "27", "29", "30"], "28"],
+            ["1 kilogrammda necha gramm bor?", ["1000", "100", "10", "500"], "1000"]
+          ],
+          MEDIUM: [
+            ["144 ning kvadrat ildizi nechaga teng?", ["12", "14", "16", "10"], "12"],
+            ["Tomoni 7 ga teng kvadratning perimetri?", ["28", "14", "49", "21"], "28"],
+            ["25% kasr ko‘rinishda qaysiga teng?", ["1/4", "1/2", "1/5", "3/4"], "1/4"],
+            ["17 × 6 nechaga teng?", ["102", "96", "108", "92"], "102"],
+            ["1 dan 10 gacha sonlar yig‘indisi nechaga teng?", ["55", "50", "45", "60"], "55"]
+          ],
+          HARD: [
+            ["23 × 19 nechaga teng?", ["437", "427", "447", "417"], "437"],
+            ["3 ning 4-darajasi nechaga teng?", ["81", "64", "27", "12"], "81"],
+            ["Uchburchak ichki burchaklari yig‘indisi?", ["180°", "90°", "360°", "120°"], "180°"],
+            ["196 ning kvadrat ildizi nechaga teng?", ["14", "12", "16", "18"], "14"],
+            ["2 ning 5-darajasi nechaga teng?", ["32", "25", "10", "64"], "32"]
+          ]
+        },
+        "Geografiya": {
+          EASY: [
+            ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
+            ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
+            ["Eng katta okean qaysi?", ["Tinch okeani", "Atlantika okeani", "Hind okeani", "Shimoliy Muz okeani"], "Tinch okeani"],
+            ["Eng kichik materik qaysi?", ["Avstraliya", "Yevropa", "Afrika", "Janubiy Amerika"], "Avstraliya"],
+            ["Xaritada shimol odatda qayerda bo‘ladi?", ["Yuqorida", "Pastda", "Chapda", "O‘ngda"], "Yuqorida"]
+          ],
+          MEDIUM: [
+            ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
+            ["Dunyodagi eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Titicaca"], "Baykal"],
+            ["Ikki qit’ada joylashgan davlat qaysi?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"],
+            ["Dunyodagi eng baland cho‘qqi qaysi?", ["Everest", "Elbrus", "Monblan", "Kilimanjaro"], "Everest"],
+            ["Sahroi Kabir qaysi qit’ada joylashgan?", ["Afrika", "Osiyo", "Yevropa", "Avstraliya"], "Afrika"]
+          ],
+          HARD: [
+            ["Tinch va Shimoliy Muz okeanini bog‘lovchi bo‘g‘oz?", ["Bering bo‘g‘ozi", "Gibraltar", "Bosfor", "Ormuz"], "Bering bo‘g‘ozi"],
+            ["Quruqlikdagi eng past nuqta qayerda?", ["O‘lik dengiz sohili", "Everest", "Pamir", "Alp tog‘lari"], "O‘lik dengiz sohili"],
+            ["Ekvator kengligi necha gradus?", ["0°", "45°", "90°", "180°"], "0°"],
+            ["Maydoni eng katta davlat qaysi?", ["Rossiya", "Kanada", "Xitoy", "AQSh"], "Rossiya"],
+            ["Madagaskar qaysi okeandagi orol?", ["Hind okeani", "Tinch okeani", "Shimoliy Muz okeani", "Bering dengizi"], "Hind okeani"]
+          ]
+        }
       };
 
-      const baseList = rich[topic] || Array.from({ length: 20 }, (_, i) => {
-        const idx = i + 1;
+      const lvlSeed = byLevel[topic] && byLevel[topic][levelKey];
+      const list = lvlSeed || Array.from({ length: 10 }, (_, i) => {
+        const n = i + 1;
         return [
-          `${topic} (${lvlTag}) — #${idx} savol: qaysi variant to‘g‘ri?`,
-          [`${topic} [${lvlTag}] ${idx}A`, `${topic} [${lvlTag}] ${idx}B`, `${topic} [${lvlTag}] ${idx}C`, `${topic} [${lvlTag}] ${idx}D`],
-          `${topic} [${lvlTag}] ${idx}A`
+          `${topic} (${lvlLabel} daraja) — #${n} savol: qaysi variant to‘g‘ri?`,
+          [`${topic} • ${lvlLabel} ${n}A`, `${topic} • ${lvlLabel} ${n}B`, `${topic} • ${lvlLabel} ${n}C`, `${topic} • ${lvlLabel} ${n}D`],
+          `${topic} • ${lvlLabel} ${n}A`
         ];
       });
 
-      return baseList.map(([q, opts, ans], i) => {
-        const idx = i + 1;
-        if (rich[topic]) {
-          return [`[${lvlTag} • ${topic} #${idx}] ${q}`, opts, ans];
-        }
-        return [q, opts, ans];
-      });
+      return list.map(([q, opts, ans], idx) => [
+        `[${lvlLabel} • ${topic} #${idx + 1}] ${q}`,
+        opts,
+        ans
+      ]);
     }
 
-    const RAW_QUESTIONS = { uz: { EASY: {}, MEDIUM: {}, HARD: {} }, ru: { EASY: {}, MEDIUM: {}, HARD: {} }, en: { EASY: {}, MEDIUM: {}, HARD: {} }, tr: { EASY: {}, MEDIUM: {}, HARD: {} } };
+    const RAW_QUESTIONS = {
+      uz: { EASY: {}, MEDIUM: {}, HARD: {} },
+      ru: { EASY: {}, MEDIUM: {}, HARD: {} },
+      en: { EASY: {}, MEDIUM: {}, HARD: {} },
+      tr: { EASY: {}, MEDIUM: {}, HARD: {} }
+    };
 
     for (const tp of TOPICS_20) {
       for (const lv of ["EASY", "MEDIUM", "HARD"]) {
-        const q20 = generate20ForLevel(tp, lv);
-        RAW_QUESTIONS.uz[lv][tp] = q20;
-        RAW_QUESTIONS.ru[lv][tp] = q20.map(([q, opts, ans]) => [`[RU] ${q}`, opts, ans]);
-        RAW_QUESTIONS.en[lv][tp] = q20.map(([q, opts, ans]) => [`[EN] ${q}`, opts, ans]);
-        RAW_QUESTIONS.tr[lv][tp] = q20.map(([q, opts, ans]) => [`[TR] ${q}`, opts, ans]);
+        const qList = generateLevelQuestions(tp, lv);
+        RAW_QUESTIONS.uz[lv][tp] = qList;
+        RAW_QUESTIONS.ru[lv][tp] = qList.map(([q, opts, ans]) => [`[RU] ${q}`, opts, ans]);
+        RAW_QUESTIONS.en[lv][tp] = qList.map(([q, opts, ans]) => [`[EN] ${q}`, opts, ans]);
+        RAW_QUESTIONS.tr[lv][tp] = qList.map(([q, opts, ans]) => [`[TR] ${q}`, opts, ans]);
       }
     }
 
-    // 10 ta tilning har biriga Oson / O‘rtacha / Qiyin darajalar bo‘yicha 20 tadan mashq
+    // 10 ta tilning har biriga Oson / O‘rtacha / Qiyin darajalari bo‘yicha haqiqiy til savollari
     const LEARN_PACKS = {};
-    const sampleVocab = {
-      "Ingliz tili": [
-        ["'Book' so‘zining tarjimasi nima?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
-        ["'Water' so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Yer"], "Suv"],
-        ["'Good morning' iborasining ma’nosi?", ["Xayrli tong", "Xayrli kech", "Rahmat", "Kechirasiz"], "Xayrli tong"],
-        ["'Thank you' nimani anglatadi?", ["Rahmat", "Salom", "Xo‘p", "Qayerda"], "Rahmat"],
-        ["'Sun' so‘zining tarjimasi?", ["Quyosh", "Oy", "Yulduz", "Bulut"], "Quyosh"]
-      ],
-      "Rus tili": [
-        ["'Книга' so‘zining tarjimasi nima?", ["Kitob", "Maktab", "Dars", "Uy"], "Kitob"],
-        ["'Вода' so‘zi nimani bildiradi?", ["Suv", "Non", "Sut", "Choy"], "Suv"],
-        ["'Спасибо' nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Yaxshi"], "Rahmat"],
-        ["'Школа' so‘zining tarjimasi?", ["Maktab", "Bozor", "Park", "Shahar"], "Maktab"],
-        ["'Друг' so‘zi nimani bildiradi?", ["Do‘st", "Ustoz", "Shifokor", "Haydovchi"], "Do‘st"]
-      ],
-      "Turk tili": [
-        ["'Kitap' so‘zining tarjimasi?", ["Kitob", "Qalam", "Sinf", "Dars"], "Kitob"],
-        ["'Teşekkür ederim' nimani anglatadi?", ["Rahmat", "Kechirasiz", "Xayrli kun", "Qanday"], "Rahmat"],
-        ["'Su' so‘zining tarjimasi?", ["Suv", "Olov", "Tosh", "Qum"], "Suv"],
-        ["'Okul' so‘zi nimani bildiradi?", ["Maktab", "Kutubxona", "Kasalxona", "Mehmonxona"], "Maktab"],
-        ["'Güzel' so‘zining ma’nosi?", ["Chiroyli", "Katta", "Issiq", "Yangi"], "Chiroyli"]
-      ],
-      "Arab tili": [
-        ["'كتاب' (Kitab) so‘zining tarjimasi?", ["Kitob", "Daftar", "Maktab", "Uy"], "Kitob"],
-        ["'شكرا' (Shukran) nimani anglatadi?", ["Rahmat", "Salom", "Ha", "Yo‘q"], "Rahmat"],
-        ["'ماء' (Ma') so‘zi nimani bildiradi?", ["Suv", "Havo", "Olov", "Yer"], "Suv"],
-        ["'مدرسة' (Madrasa) tarjimasi?", ["Maktab", "Bozor", "Masjid", "Shahar"], "Maktab"],
-        ["'السلام عليكم' ma’nosi?", ["Sizga tinchlik bo‘lsin", "Xayrli tong", "Rahmat", "Kechirasiz"], "Sizga tinchlik bo‘lsin"]
-      ],
-      "Koreys tili": [
-        ["'책' (Chaek) so‘zining tarjimasi?", ["Kitob", "Qalam", "Stol", "Eshik"], "Kitob"],
-        ["'물' (Mul) so‘zi nimani bildiradi?", ["Suv", "Choy", "Sharbat", "Sut"], "Suv"],
-        ["'감사합니다' (Gamsahamnida) ma’nosi?", ["Rahmat", "Kechirasiz", "Xayr", "Salom"], "Rahmat"],
-        ["'학교' (Hakgyo) tarjimasi?", ["Maktab", "Universitet", "Bog‘", "Vokzal"], "Maktab"],
-        ["'안녕하세요' (Annyeonghaseyo) ma’nosi?", ["Assalomu alaykum / Salom", "Xayrli kech", "Rahmat", "Yaxshi"], "Assalomu alaykum / Salom"]
-      ],
-      "Yapon tili": [
-        ["'本' (Hon) so‘zining tarjimasi?", ["Kitob", "Qog‘oz", "Soat", "Soya"], "Kitob"],
-        ["'水' (Mizu) so‘zi nimani bildiradi?", ["Suv", "Olov", "Tog‘", "Daryo"], "Suv"],
-        ["'ありがとう' (Arigato) ma’nosi?", ["Rahmat", "Kechirasiz", "Salom", "Xo‘p"], "Rahmat"],
-        ["'学校' (Gakko) tarjimasi?", ["Maktab", "Uy", "Do‘kon", "Poezd"], "Maktab"],
-        ["'こんにちは' (Konnichiwa) ma’nosi?", ["Salom / Xayrli kun", "Xayrli tun", "Rahmat", "Xayr"], "Salom / Xayrli kun"]
-      ],
-      "Nemis tili": [
-        ["'Buch' so‘zining tarjimasi?", ["Kitob", "Daftar", "Ruchka", "Sinf"], "Kitob"],
-        ["'Wasser' so‘zi nimani bildiradi?", ["Suv", "Non", "Sut", "Shakar"], "Suv"],
-        ["'Danke' nimani anglatadi?", ["Rahmat", "Salom", "Kechirasiz", "Iltimos"], "Rahmat"],
-        ["'Schule' so‘zining tarjimasi?", ["Maktab", "Shahar", "Ko‘cha", "Uy"], "Maktab"],
-        ["'Guten Morgen' ma’nosi?", ["Xayrli tong", "Xayrli kech", "Xayr", "Rahmat"], "Xayrli tong"]
-      ],
-      "Fransuz tili": [
-        ["'Livre' so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
-        ["'Eau' so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Yer"], "Suv"],
-        ["'Merci' nimani anglatadi?", ["Rahmat", "Salom", "Xo‘p", "Yo‘q"], "Rahmat"],
-        ["'École' so‘zining tarjimasi?", ["Maktab", "Bog‘", "Kutubxona", "Muzey"], "Maktab"],
-        ["'Bonjour' ma’nosi?", ["Salom / Xayrli kun", "Xayrli tun", "Rahmat", "Kechirasiz"], "Salom / Xayrli kun"]
-      ],
-      "Ispan tili": [
-        ["'Libro' so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Dars"], "Kitob"],
-        ["'Agua' so‘zi nimani bildiradi?", ["Suv", "Non", "Meva", "Sut"], "Suv"],
-        ["'Gracias' nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Kechirasiz"], "Rahmat"],
-        ["'Escuela' so‘zining tarjimasi?", ["Maktab", "Uy", "Shahar", "Dengiz"], "Maktab"],
-        ["'Hola' nimani bildiradi?", ["Salom", "Rahmat", "Xayr", "Xo‘p"], "Salom"]
-      ],
-      "Xitoy tili": [
-        ["'书' (Shū) so‘zining tarjimasi?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
-        ["'水' (Shuǐ) so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Tog‘"], "Suv"],
-        ["'谢谢' (Xièxie) nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Yaxshi"], "Rahmat"],
-        ["'学校' (Xuéxiào) tarjimasi?", ["Maktab", "Bozor", "Park", "Uy"], "Maktab"],
-        ["'你好' (Nǐ hǎo) ma’nosi?", ["Salom", "Rahmat", "Xayrli tun", "Kechirasiz"], "Salom"]
-      ]
+    const langLessons = {
+      "Ingliz tili": {
+        EASY: [
+          ["'Hello' so‘zining tarjimasi nima?", ["Salom", "Xayr", "Rahmat", "Kechirasiz"], "Salom"],
+          ["'Book' so‘zining tarjimasi nima?", ["Kitob", "Daftar", "Qalam", "Soat"], "Kitob"],
+          ["'Water' so‘zi nimani bildiradi?", ["Suv", "Olov", "Havo", "Yer"], "Suv"],
+          ["'Thank you' nimani anglatadi?", ["Rahmat", "Salom", "Xo‘p", "Qayerda"], "Rahmat"],
+          ["'Sun' so‘zining tarjimasi?", ["Quyosh", "Oy", "Yulduz", "Bulut"], "Quyosh"]
+        ],
+        MEDIUM: [
+          ["'Good morning' iborasining ma’nosi?", ["Xayrli tong", "Xayrli kech", "Xayrli tun", "Salom"], "Xayrli tong"],
+          ["'Where is the station?' jumlasining ma’nosi?", ["Bekat qayerda?", "Soat nechada?", "Bu qancha?", "Menga yordam bering"], "Bekat qayerda?"],
+          ["'I am learning English' tarjimasi?", ["Men ingliz tilini o‘rganyapman", "Men kitob o‘qiyapman", "Men uyda emasman", "Men ishlayapman"], "Men ingliz tilini o‘rganyapman"],
+          ["'Knowledge' so‘zining tarjimasi?", ["Bilim", "Safar", "Do‘stlik", "Tabiat"], "Bilim"],
+          ["'Always' so‘zining ma’nosi?", ["Har doim", "Ba’zan", "Hech qachon", "Ertaga"], "Har doim"]
+        ],
+        HARD: [
+          ["'Although it rained, we went out' ma’nosi?", ["Yomg‘ir yog‘ishiga qaramay, tashqariga chiqdik", "Yomg‘ir yog‘gani uchun uyda qoldik", "Yomg‘ir yog‘maydi", "Biz kechikdik"], "Yomg‘ir yog‘ishiga qaramay, tashqariga chiqdik"],
+          ["'Decision' so‘zining tarjimasi?", ["Qaror", "Savol", "Reja", "Tajriba"], "Qaror"],
+          ["'Achievement' so‘zining ma’nosi?", ["Yutuq", "Xato", "Masofa", "Xavf"], "Yutuq"],
+          ["'She has been working here for two years' ma’nosi?", ["U bu yerda ikki yildan beri ishlayapti", "U ikki yil oldin kelgan", "U ikki yil ishlaydi", "U bu yerni tashlab ketdi"], "U bu yerda ikki yildan beri ishlayapti"],
+          ["'Reliable' so‘zining tarjimasi?", ["Ishonchli", "Qiyin", "Tez", "Eski"], "Ishonchli"]
+        ]
+      },
+      "Rus tili": {
+        EASY: [
+          ["'Привет' so‘zining tarjimasi?", ["Salom", "Rahmat", "Xayr", "Kechirasiz"], "Salom"],
+          ["'Книга' so‘zining tarjimasi?", ["Kitob", "Maktab", "Dars", "Uy"], "Kitob"],
+          ["'Вода' so‘zi nimani bildiradi?", ["Suv", "Non", "Sut", "Choy"], "Suv"],
+          ["'Спасибо' nimani anglatadi?", ["Rahmat", "Salom", "Xayr", "Yaxshi"], "Rahmat"],
+          ["'Школа' so‘zining tarjimasi?", ["Maktab", "Bozor", "Park", "Shahar"], "Maktab"]
+        ],
+        MEDIUM: [
+          ["'Доброе утро' iborasining ma’nosi?", ["Xayrli tong", "Xayrli kech", "Salom", "Rahmat"], "Xayrli tong"],
+          ["'Я читаю книгу' jumlasining tarjimasi?", ["Men kitob o‘qiyapman", "Men dars qilyapman", "Men ketyapman", "Men yozyapman"], "Men kitob o‘qiyapman"],
+          ["'Друг' so‘zi nimani bildiradi?", ["Do‘st", "Ustoz", "Shifokor", "Haydovchi"], "Do‘st"],
+          ["'Пожалуйста' so‘zining ma’nosi?", ["Marhamat / Iltimos", "Kechirasiz", "Xayrli tun", "Yaxshi"], "Marhamat / Iltimos"],
+          ["'Время' so‘zining tarjimasi?", ["Vaqt", "Joy", "Yo‘l", "Shahar"], "Vaqt"]
+        ],
+        HARD: [
+          ["'Решение' so‘zining tarjimasi?", ["Qaror", "Savol", "Safar", "O‘yin"], "Qaror"],
+          ["'Мы поняли задание' ma’nosi?", ["Biz topshiriqni tushundik", "Biz kech qoldik", "Biz yozmadik", "Biz uxladik"], "Biz topshiriqni tushundik"],
+          ["'Знание' so‘zining ma’nosi?", ["Bilim", "Tush", "Sovg‘a", "Havo"], "Bilim"],
+          ["'Полезный' so‘zining tarjimasi?", ["Foydali", "Og‘ir", "Uzoq", "Qorong‘i"], "Foydali"],
+          ["'Встреча' so‘zi nimani anglatadi?", ["Uchrashuv", "Sayohat", "Imtihon", "Xabar"], "Uchrashuv"]
+        ]
+      },
+      "Turk tili": {
+        EASY: [
+          ["'Merhaba' so‘zining tarjimasi?", ["Salom", "Rahmat", "Xayr", "Kechirasiz"], "Salom"],
+          ["'Kitap' so‘zining tarjimasi?", ["Kitob", "Qalam", "Sinf", "Dars"], "Kitob"],
+          ["'Su' so‘zining tarjimasi?", ["Suv", "Olov", "Tosh", "Qum"], "Suv"],
+          ["'Teşekkür ederim' nimani anglatadi?", ["Rahmat", "Kechirasiz", "Xayrli kun", "Qanday"], "Rahmat"],
+          ["'Okul' so‘zi nimani bildiradi?", ["Maktab", "Kutubxona", "Kasalxona", "Mehmonxona"], "Maktab"]
+        ],
+        MEDIUM: [
+          ["'Günaydın' iborasining ma’nosi?", ["Xayrli tong", "Xayrli kech", "Salom", "Rahmat"], "Xayrli tong"],
+          ["'Güzel' so‘zining ma’nosi?", ["Chiroyli", "Katta", "Issiq", "Yangi"], "Chiroyli"],
+          ["'Türkçe öğreniyorum' tarjimasi?", ["Men turk tilini o‘rganyapman", "Men uyga ketyapman", "Men kitob olyapman", "Men darsdaman"], "Men turk tilini o‘rganyapman"],
+          ["'Arkadaş' so‘zi nimani bildiradi?", ["Do‘st", "Ustoz", "Shifokor", "Talaba"], "Do‘st"],
+          ["'Zaman' so‘zining tarjimasi?", ["Vaqt", "Joy", "Yo‘l", "Soat"], "Vaqt"]
+        ],
+        HARD: [
+          ["'Karar' so‘zining tarjimasi?", ["Qaror", "Savol", "Xabar", "Sayohat"], "Qaror"],
+          ["'Başarı' so‘zining ma’nosi?", ["Muvaffaqiyat", "Xato", "Masofa", "Yomg‘ir"], "Muvaffaqiyat"],
+          ["'Bilgi' so‘zining tarjimasi?", ["Bilim / Ma’lumot", "Safar", "O‘yin", "Meva"], "Bilim / Ma’lumot"],
+          ["'Doğru cevap' ma’nosi?", ["To‘g‘ri javob", "Yangi savol", "Qiyin dars", "Uzun yo‘l"], "To‘g‘ri javob"],
+          ["'Güvenilir' so‘zining ma’nosi?", ["Ishonchli", "Qimmat", "Kichik", "Tez"], "Ishonchli"]
+        ]
+      }
     };
 
+    function getLearnQuestions(langName, levelKey) {
+      const lvlLabel = levelKey === "EASY" ? "Oson" : (levelKey === "MEDIUM" ? "O‘rtacha" : "Qiyin");
+      const custom = langLessons[langName] && langLessons[langName][levelKey];
+      const baseList = custom || [
+        [`${langName} (${lvlLabel}) — 'Kitob' so‘zining tarjimasi?`, ["Kitob", "Daftar", "Qalam", "Uy"], "Kitob"],
+        [`${langName} (${lvlLabel}) — 'Suv' so‘zining ma’nosi?`, ["Suv", "Olov", "Havo", "Yer"], "Suv"],
+        [`${langName} (${lvlLabel}) — 'Rahmat' iborasi?`, ["Rahmat", "Salom", "Xayr", "Yo‘q"], "Rahmat"],
+        [`${langName} (${lvlLabel}) — 'Maktab' so‘zi?`, ["Maktab", "Bozor", "Bog‘", "Shahar"], "Maktab"],
+        [`${langName} (${lvlLabel}) — 'Salom' so‘zi?`, ["Salom", "Rahmat", "Xayrli tong", "Kechirasiz"], "Salom"]
+      ];
+      return baseList.map(([q, opts, ans], idx) => [
+        `[${lvlLabel} • ${langName} #${idx + 1}] ${q}`,
+        opts,
+        ans
+      ]);
+    }
+
     for (const lName of LEARN_LANGS_10) {
-      LEARN_PACKS[lName] = { EASY: [], MEDIUM: [], HARD: [] };
-      const seeds = sampleVocab[lName] || [];
-      for (const lv of ["EASY", "MEDIUM", "HARD"]) {
-        const tag = lv === "EASY" ? "Oson" : (lv === "MEDIUM" ? "O‘rtacha" : "Qiyin");
-        LEARN_PACKS[lName][lv] = Array.from({ length: 20 }, (_, i) => {
-          const s = seeds[i % seeds.length];
-          if (i < 5) return [`[${tag} • ${lName} #${i + 1}] ${s[0]}`, s[1], s[2]];
-          const num = i + 1;
-          return [
-            `[${tag} • ${lName} #${num}] '${s[3]}' so‘ziga mos javobni toping`,
-            [s[3], `${lName} ${tag} ${num}B`, `${lName} ${tag} ${num}C`, `${lName} ${tag} ${num}D`],
-            s[3]
-          ];
-        });
-      }
+      LEARN_PACKS[lName] = {
+        EASY: getLearnQuestions(lName, "EASY"),
+        MEDIUM: getLearnQuestions(lName, "MEDIUM"),
+        HARD: getLearnQuestions(lName, "HARD")
+      };
     }
 
     const WORD_BANK = {
@@ -841,22 +872,22 @@
     };
 
     const ART_SHAPES = [
-      `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="22" fill="#10b981"/><polygon points="32,14 38,26 51,28 41,37 44,50 32,43 20,50 23,37 13,28 26,26" fill="#fef08a"/></svg>`,
-      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="12" y="12" width="40" height="40" rx="8" fill="#0ea5e9"/><polygon points="32,16 48,46 16,46" fill="#f8fafc"/></svg>`,
-      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 54,32 32,54 10,32" fill="#f59e0b"/><circle cx="32" cy="32" r="10" fill="#111827"/></svg>`,
-      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="10" y="18" width="44" height="28" rx="14" fill="#ec4899"/><circle cx="24" cy="32" r="6" fill="#fff"/><circle cx="40" cy="32" r="6" fill="#fff"/></svg>`,
-      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 52,24 44,52 20,52 12,24" fill="#8b5cf6"/><rect x="24" y="24" width="16" height="16" rx="3" fill="#fde047"/></svg>`,
-      `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M16 44 L32 14 L48 44 Z" fill="#22c55e"/><circle cx="32" cy="44" r="8" fill="#38bdf8"/></svg>`
+      `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="22" fill="#38bdf8"/><polygon points="32,14 38,26 51,28 41,37 44,50 32,43 20,50 23,37 13,28 26,26" fill="#fde047"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="12" y="12" width="40" height="40" rx="8" fill="#818cf8"/><polygon points="32,16 48,46 16,46" fill="#f8fafc"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 54,32 32,54 10,32" fill="#fbbf24"/><circle cx="32" cy="32" r="10" fill="#101433"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><rect x="10" y="18" width="44" height="28" rx="14" fill="#f472b6"/><circle cx="24" cy="32" r="6" fill="#fff"/><circle cx="40" cy="32" r="6" fill="#fff"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="32,10 52,24 44,52 20,52 12,24" fill="#a78bfa"/><rect x="24" y="24" width="16" height="16" rx="3" fill="#fde047"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M16 44 L32 14 L48 44 Z" fill="#34d399"/><circle cx="32" cy="44" r="8" fill="#38bdf8"/></svg>`
     ];
 
     const PUZZLE_PICTURES = [
       {
         renderFull: (size) => `<svg viewBox="0 0 240 240" width="${size}" height="${size}">
           <rect width="240" height="240" fill="#0f172a"/>
-          <circle cx="180" cy="58" r="32" fill="#f59e0b"/>
-          <polygon points="10,220 95,85 180,220" fill="#059669"/>
-          <polygon points="85,220 155,115 230,220" fill="#10b981"/>
-          <rect y="210" width="240" height="30" fill="#064e3b"/>
+          <circle cx="180" cy="58" r="32" fill="#fbbf24"/>
+          <polygon points="10,220 95,85 180,220" fill="#38bdf8"/>
+          <polygon points="85,220 155,115 230,220" fill="#818cf8"/>
+          <rect y="210" width="240" height="30" fill="#1e1b4b"/>
         </svg>`,
         renderPiece: (pieceIdx, gridN, tilePx) => {
           const r = Math.floor(pieceIdx / gridN);
@@ -864,10 +895,10 @@
           const step = 240 / gridN;
           return `<svg viewBox="${c * step} ${r * step} ${step} ${step}" width="${tilePx}" height="${tilePx}">
             <rect x="0" y="0" width="240" height="240" fill="#0f172a"/>
-            <circle cx="180" cy="58" r="32" fill="#f59e0b"/>
-            <polygon points="10,220 95,85 180,220" fill="#059669"/>
-            <polygon points="85,220 155,115 230,220" fill="#10b981"/>
-            <rect y="210" width="240" height="30" fill="#064e3b"/>
+            <circle cx="180" cy="58" r="32" fill="#fbbf24"/>
+            <polygon points="10,220 95,85 180,220" fill="#38bdf8"/>
+            <polygon points="85,220 155,115 230,220" fill="#818cf8"/>
+            <rect y="210" width="240" height="30" fill="#1e1b4b"/>
           </svg>`;
         }
       },
@@ -877,8 +908,8 @@
           <circle cx="50" cy="50" r="5" fill="#fde047"/>
           <circle cx="195" cy="75" r="4" fill="#38bdf8"/>
           <polygon points="120,35 150,120 90,120" fill="#f8fafc"/>
-          <rect x="96" y="120" width="48" height="65" rx="6" fill="#06b6d4"/>
-          <polygon points="102,185 120,225 138,185" fill="#f97316"/>
+          <rect x="96" y="120" width="48" height="65" rx="6" fill="#38bdf8"/>
+          <polygon points="102,185 120,225 138,185" fill="#fbbf24"/>
         </svg>`,
         renderPiece: (pieceIdx, gridN, tilePx) => {
           const r = Math.floor(pieceIdx / gridN);
@@ -889,8 +920,8 @@
             <circle cx="50" cy="50" r="5" fill="#fde047"/>
             <circle cx="195" cy="75" r="4" fill="#38bdf8"/>
             <polygon points="120,35 150,120 90,120" fill="#f8fafc"/>
-            <rect x="96" y="120" width="48" height="65" rx="6" fill="#06b6d4"/>
-            <polygon points="102,185 120,225 138,185" fill="#f97316"/>
+            <rect x="96" y="120" width="48" height="65" rx="6" fill="#38bdf8"/>
+            <polygon points="102,185 120,225 138,185" fill="#fbbf24"/>
           </svg>`;
         }
       }
@@ -962,7 +993,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "quiz_and_game_modal_v11";
+    const STORAGE_KEY = "quiz_and_game_two_modals_v12";
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -991,6 +1022,7 @@
 
     let activeSection = "HOME";
     let pickerMode = null; // "TOPICS" | "LANGS" | null
+    let quizModalType = null; // "TOPIC_Q" | "LANG_Q" | null
     let selectedTopic = null;
     let selectedLearnLang = null;
     let diff = "EASY";
@@ -1072,8 +1104,8 @@
       pickedChoice = null;
       pickedOk = null;
       noticeMsg = "";
-      if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
-      if (activeSection === "TIL_ORGANISH" && selectedLearnLang) prepareNextLearnQuestion();
+      if (quizModalType === "TOPIC_Q" && selectedTopic) prepareNextQuestion();
+      if (quizModalType === "LANG_Q" && selectedLearnLang) prepareNextLearnQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
       renderAll();
     }
@@ -1089,10 +1121,22 @@
       document.getElementById("pickerModal").classList.remove("open");
     }
 
+    function openQuizModal(type) {
+      quizModalType = type;
+      renderQuizModal();
+      document.getElementById("quizModal").classList.add("open");
+    }
+
+    function closeQuizModal() {
+      quizModalType = null;
+      document.getElementById("quizModal").classList.remove("open");
+    }
+
     function openSection(sec) {
       SFX.click();
       activeSection = sec;
       noticeMsg = "";
+      closeQuizModal();
       if (sec === "SAVOLLAR") {
         openPickerModal("TOPICS");
       } else if (sec === "TIL_ORGANISH") {
@@ -1110,6 +1154,7 @@
       noticeMsg = "";
       closePickerModal();
       prepareNextQuestion();
+      openQuizModal("TOPIC_Q");
       renderAll();
     }
 
@@ -1119,6 +1164,7 @@
       noticeMsg = "";
       closePickerModal();
       prepareNextLearnQuestion();
+      openQuizModal("LANG_Q");
       renderAll();
     }
 
@@ -1126,10 +1172,11 @@
       SFX.click();
       diff = nextDiff;
       noticeMsg = "";
-      if (activeSection === "SAVOLLAR" && selectedTopic) prepareNextQuestion();
-      if (activeSection === "TIL_ORGANISH" && selectedLearnLang) prepareNextLearnQuestion();
+      if (quizModalType === "TOPIC_Q" && selectedTopic) prepareNextQuestion();
+      if (quizModalType === "LANG_Q" && selectedLearnLang) prepareNextLearnQuestion();
       if (activeSection === "OYINLAR") initGameState(activeGame);
       if (pickerMode) renderPickerModal();
+      if (quizModalType) renderQuizModal();
       renderAll();
     }
 
@@ -1481,31 +1528,75 @@
 
       if (pickerMode === "TOPICS") {
         win.innerHTML =
-          "<div class='picker-header'>" +
-          "<b>" + t().menu.SAVOLLAR[0] + " (20 bo‘lim • " + t().diff[diff] + ")</b>" +
+          "<div class='modal-header'>" +
+          "<b>1-oyna • " + t().menu.SAVOLLAR[0] + " (20 bo‘lim)</b>" +
           "<button onclick='SFX.click();closePickerModal()'>" + t().closeWin + "</button>" +
           "</div>" +
-          renderDiffBar() +
-          "<div class='muted' style='margin-top:10px;'>" + t().chooseTopic + "</div>" +
+          "<div class='muted'>" + t().chooseTopic + "</div>" +
           "<div class='topics-grid'>" +
           TOPICS_20.map((tp, idx) =>
-            "<button onclick='openTopic(" + JSON.stringify(tp) + ")'>" + (idx + 1) + ". " + tp + " (20)</button>"
+            "<button onclick='openTopic(" + JSON.stringify(tp) + ")'>" + (idx + 1) + ". " + tp + "</button>"
           ).join("") +
           "</div>";
       } else if (pickerMode === "LANGS") {
         win.innerHTML =
-          "<div class='picker-header'>" +
-          "<b>" + t().menu.TIL_ORGANISH[0] + " (10 til • " + t().diff[diff] + ")</b>" +
+          "<div class='modal-header'>" +
+          "<b>1-oyna • " + t().menu.TIL_ORGANISH[0] + " (10 til)</b>" +
           "<button onclick='SFX.click();closePickerModal()'>" + t().closeWin + "</button>" +
           "</div>" +
-          renderDiffBar() +
-          "<div class='muted' style='margin-top:10px;'>" + t().chooseLangTopic + "</div>" +
+          "<div class='muted'>" + t().chooseLangTopic + "</div>" +
           "<div class='topics-grid'>" +
           LEARN_LANGS_10.map((lName, idx) =>
-            "<button onclick='openLearnLang(" + JSON.stringify(lName) + ")'>" + (idx + 1) + ". " + lName + " (20)</button>"
+            "<button onclick='openLearnLang(" + JSON.stringify(lName) + ")'>" + (idx + 1) + ". " + lName + "</button>"
           ).join("") +
           "</div>";
       }
+    }
+
+    function renderQuizModal() {
+      const win = document.getElementById("quizWindow");
+      if (!win || !quizModalType) return;
+
+      const isTopic = quizModalType === "TOPIC_Q";
+      const headerTitle = isTopic
+        ? ("2-oyna • " + (selectedTopic || "") + " (" + t().diff[diff] + ")")
+        : ("2-oyna • " + (selectedLearnLang || "") + " (" + t().diff[diff] + ")");
+      const backPickerMode = isTopic ? "TOPICS" : "LANGS";
+      const backPickerLabel = isTopic ? t().backToPicker : t().backToLangPicker;
+      const nextFn = isTopic ? "prepareNextQuestion" : "prepareNextLearnQuestion";
+
+      const qCard = currentQ
+        ? "<div class='card'>" +
+          "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
+          "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
+          "<div class='row' style='margin-top:10px;'>" +
+          currentQ.options.map(opt => {
+            let cls = "";
+            if (pickedChoice !== null) {
+              if (opt === currentQ.answer) cls = "ans-ok";
+              else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
+            }
+            return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
+          }).join("") +
+          "</div>" +
+          (pickedChoice !== null
+            ? "<div style='margin-top:12px;'><button class='primary' onclick='SFX.click();" + nextFn + "();renderAll()'>" + t().nextQ + "</button></div>"
+            : "") +
+          "</div>"
+        : "";
+
+      win.innerHTML =
+        "<div class='modal-header'>" +
+        "<b>" + headerTitle + "</b>" +
+        "<div class='row'>" +
+          "<button onclick='SFX.click();closeQuizModal();openPickerModal(\"" + backPickerMode + "\")'>" + backPickerLabel + "</button>" +
+          "<button onclick='SFX.click();closeQuizModal()'>" + t().closeWin + "</button>" +
+        "</div>" +
+        "</div>" +
+        "<div class='muted' style='margin-bottom:6px;'>" + t().chooseDiffInModal + "</div>" +
+        renderDiffBar() +
+        (noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "") +
+        qCard;
     }
 
     function assignAdminRole() {
@@ -1569,39 +1660,6 @@
       renderAll();
     }
 
-    function renderQuizRunner(modalMode, openLabel, titleText, nextFn) {
-      const qCard = currentQ
-        ? "<div class='card'>" +
-          "<div style='font-size:15px;font-weight:700;'>" + currentQ.question + "</div>" +
-          "<div class='muted' style='margin-top:4px;'>+" + currentQ.reward + " Q tanga</div>" +
-          "<div class='row' style='margin-top:10px;'>" +
-          currentQ.options.map(opt => {
-            let cls = "";
-            if (pickedChoice !== null) {
-              if (opt === currentQ.answer) cls = "ans-ok";
-              else if (opt === pickedChoice && !pickedOk) cls = "ans-bad";
-            }
-            return "<button class='" + cls + "' onclick='answerCurrentQ(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
-          }).join("") +
-          "</div>" +
-          (pickedChoice !== null
-            ? "<div style='margin-top:12px;'><button class='primary' onclick='SFX.click();" + nextFn + "();renderAll()'>" + t().nextQ + "</button></div>"
-            : "") +
-          "</div>"
-        : "";
-
-      return "<div class='row' style='justify-content:space-between;margin-bottom:10px;'>" +
-        "<div class='row'>" +
-          "<button onclick='openSection(\"HOME\")'>" + t().backToMenu + "</button>" +
-          "<button class='primary' onclick='SFX.click();openPickerModal(\"" + modalMode + "\")'>" + openLabel + "</button>" +
-        "</div>" +
-        "<b>" + titleText + "</b>" +
-        "</div>" +
-        renderDiffBar() +
-        (noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "") +
-        qCard;
-    }
-
     function renderAll() {
       const me = ensureUser(uid);
       document.getElementById("coinBalance").textContent = String(me.coins);
@@ -1623,6 +1681,9 @@
           "<span class='m-title'>" + title + "</span><span class='m-desc'>" + desc + "</span></button>";
       }).join("");
 
+      if (pickerMode) renderPickerModal();
+      if (quizModalType) renderQuizModal();
+
       const stage = document.getElementById("stage");
       const noticeHtml = noticeMsg ? "<div class='alert'>" + noticeMsg + "</div>" : "";
 
@@ -1633,37 +1694,25 @@
           "<div><b>" + me.coins + " Q tanga</b> • Lvl " + me.level + "</div>" +
           "</div>";
       } else if (activeSection === "SAVOLLAR") {
-        if (!selectedTopic) {
-          stage.innerHTML =
-            "<div class='row' style='justify-content:space-between;'>" +
-            "<div class='muted'>" + t().chooseTopic + "</div>" +
+        stage.innerHTML =
+          "<div class='row' style='justify-content:space-between;'>" +
+          "<div><b>" + t().menu.SAVOLLAR[0] + "</b> <span class='muted'>(" + (selectedTopic || t().chooseTopic) + ")</span></div>" +
+          "<div class='row'>" +
             "<button class='primary' onclick='SFX.click();openPickerModal(\"TOPICS\")'>" + t().openTopicsWin + "</button>" +
-            "</div>" +
-            noticeHtml;
-        } else {
-          stage.innerHTML = renderQuizRunner(
-            "TOPICS",
-            t().openTopicsWin,
-            selectedTopic + " (" + t().diff[diff] + ")",
-            "prepareNextQuestion"
-          );
-        }
+            (selectedTopic ? "<button onclick='SFX.click();openQuizModal(\"TOPIC_Q\")'>" + t().openQuizWin + "</button>" : "") +
+          "</div>" +
+          "</div>" +
+          noticeHtml;
       } else if (activeSection === "TIL_ORGANISH") {
-        if (!selectedLearnLang) {
-          stage.innerHTML =
-            "<div class='row' style='justify-content:space-between;'>" +
-            "<div class='muted'>" + t().chooseLangTopic + "</div>" +
+        stage.innerHTML =
+          "<div class='row' style='justify-content:space-between;'>" +
+          "<div><b>" + t().menu.TIL_ORGANISH[0] + "</b> <span class='muted'>(" + (selectedLearnLang || t().chooseLangTopic) + ")</span></div>" +
+          "<div class='row'>" +
             "<button class='primary' onclick='SFX.click();openPickerModal(\"LANGS\")'>" + t().openLangsWin + "</button>" +
-            "</div>" +
-            noticeHtml;
-        } else {
-          stage.innerHTML = renderQuizRunner(
-            "LANGS",
-            t().openLangsWin,
-            selectedLearnLang + " (" + t().diff[diff] + ")",
-            "prepareNextLearnQuestion"
-          );
-        }
+            (selectedLearnLang ? "<button onclick='SFX.click();openQuizModal(\"LANG_Q\")'>" + t().openQuizWin + "</button>" : "") +
+          "</div>" +
+          "</div>" +
+          noticeHtml;
       } else if (activeSection === "OYINLAR") {
         const gKeys = ["HARFLAR", "SOZ_TOP", "PUZZLE", "XO", "RASMLAR"];
         let gView = "";
