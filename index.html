@@ -3,82 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRO PLUS Quiz & Games</title>
+  <title>Quiz & Game</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #060913;
-      --card: #111827;
-      --card2: #192236;
-      --accent: #7c3aed;
-      --cyan: #06b6d4;
-      --ok: #10b981;
-      --bad: #ef4444;
-      --text: #f8fafc;
+      --bg: #081114;
+      --panel: #0f1e24;
+      --card: #162a32;
+      --primary: #10b981;
+      --secondary: #f59e0b;
+      --info: #0ea5e9;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --text: #f1f5f9;
       --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
     }
     body.light {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --card2: #f8fafc;
+      --bg: #f4f7f6;
+      --panel: #ffffff;
+      --card: #eef3f2;
       --text: #0f172a;
       --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    .box { background: var(--card); border: 1px solid rgba(124, 58, 237, 0.35); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .subbox { background: var(--card2); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .top {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .top-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .app-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: #04130e;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 14px auto;
+      padding: 0 14px 32px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 10px;
+    }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 640px) { .menu { grid-template-columns: repeat(4, 1fr); } }
-    button { cursor: pointer; background: #1e293b; color: #fff; border: 1px solid rgba(148, 163, 184, 0.25); padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 13px; }
-    body.light button { background: #e2e8f0; color: #0f172a; }
-    button.primary { background: linear-gradient(135deg, var(--accent), var(--cyan)); color: #fff; border: none; }
-    button.ok { background: var(--ok); color: #fff; border: none; }
-    button.bad { background: var(--bad); color: #fff; border: none; }
-    input, select { background: var(--bg); color: var(--text); border: 1px solid rgba(148, 163, 184, 0.35); padding: 8px 10px; border-radius: 10px; }
-    .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
     .muted { color: var(--muted); font-size: 13px; }
-    .xo-grid { display: grid; grid-template-columns: repeat(3, 72px); gap: 6px; margin: 10px 0; }
-    .xo-cell { width: 72px; height: 72px; font-size: 24px; font-weight: 800; }
-    .mem-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 6px; margin: 10px 0; }
-    .mem-cell { width: 66px; height: 66px; font-size: 20px; font-weight: 800; }
-    .puz-grid { display: grid; grid-template-columns: repeat(3, 68px); gap: 6px; margin: 10px 0; }
-    .puz-cell { width: 68px; height: 68px; font-size: 18px; font-weight: 800; }
-    .msg { padding: 10px; border-radius: 10px; margin-top: 8px; background: rgba(124, 58, 237, 0.16); font-size: 13px; }
+
+    button {
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    button.accent {
+      background: var(--primary);
+      color: #04130e;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    button.amber {
+      background: var(--secondary);
+      color: #1a1102;
+      border-color: var(--secondary);
+      font-weight: 700;
+    }
+    button.ans-ok {
+      background: var(--ok) !important;
+      color: #ffffff !important;
+      border-color: var(--ok) !important;
+    }
+    button.ans-bad {
+      background: var(--bad) !important;
+      color: #ffffff !important;
+      border-color: var(--bad) !important;
+    }
+
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .xo-board { display: grid; grid-template-columns: repeat(3, 76px); gap: 7px; margin: 12px 0; }
+    .xo-btn { width: 76px; height: 76px; font-size: 26px; font-weight: 900; }
+    .puz-board { display: grid; grid-template-columns: repeat(3, 72px); gap: 7px; margin: 12px 0; }
+    .puz-btn { width: 72px; height: 72px; font-size: 20px; font-weight: 800; }
+    .mem-board { display: grid; grid-template-columns: repeat(4, 68px); gap: 7px; margin: 12px 0; }
+    .mem-btn { width: 68px; height: 68px; font-size: 20px; font-weight: 800; }
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 13px;
+    }
+    .log-item {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      margin-top: 6px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="box row" style="justify-content: space-between;">
-      <div>
-        <div style="font-size: 17px; font-weight: 800;">PRO PLUS QUIZ & GAMES</div>
-        <div class="muted" id="statusBar">Yuklanmoqda...</div>
-      </div>
-      <div class="row">
-        <input id="uidInput" value="7092119152" style="width: 120px;" />
-        <button onclick="setUid()">ID</button>
-        <button onclick="toggleTheme()">Tema</button>
-      </div>
+  <header class="top">
+    <div class="top-inner">
+      <div class="app-title">Quiz &amp; Game</div>
+      <nav class="nav-row" id="mainNav"></nav>
     </div>
+  </header>
 
-    <div class="menu">
-      <button onclick="switchTab('QUIZ')">1. QUIZ (25)</button>
-      <button onclick="switchTab('GAMES')">2. GAMES (5)</button>
-      <button onclick="switchTab('RANKING')">3. RANKING</button>
-      <button onclick="switchTab('DAILY')">4. DAILY</button>
-      <button onclick="switchTab('ACHIEVEMENTS')">5. ACHIEVEMENTS</button>
-      <button onclick="switchTab('PROFILE')">6. PROFILE</button>
-      <button onclick="switchTab('SETTINGS')">7. SETTINGS</button>
-      <button id="adminBtn" onclick="switchTab('ADMIN')">8. ADMIN PANEL</button>
-    </div>
-
-    <div id="panel" class="box"></div>
-  </div>
+  <main class="container">
+    <section class="panel" id="contentArea"></section>
+  </main>
 
   <script>
     const SUPER_ADMIN_ID = "7092119152";
+
+    const SECTIONS = [
+      ["GAMES", "Games"],
+      ["SAVOLLAR", "Savollar"],
+      ["PROFIL", "Profil"],
+      ["REYTING", "Reyting"],
+      ["KUNLIK", "Kunlik"],
+      ["YUTUQLAR", "Yutuqlar"],
+      ["SOZLAMALAR", "Sozlamalar"],
+      ["ADMIN", "Admin"]
+    ];
+
+    const LEVELS = [
+      ["EASY", "Oson"],
+      ["MEDIUM", "O‘rtacha"],
+      ["HARD", "Qiyin"]
+    ];
+
     const CATEGORIES = [
       "Geografiya", "Tarix", "Futbol", "Kino va seriallar", "Avtomobillar",
       "Video o‘yinlar", "Mantiq", "Fan", "Texnologiya", "Ingliz tili",
@@ -88,32 +202,72 @@
       "Tabiat va ob-havo", "Kashfiyotlar"
     ];
 
-    const QUESTION_BANK = {
-      "Geografiya": [
-        ["Eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Veyl"], "Nil"],
-        ["Eng katta okean qaysi?", ["Tinch okeani", "Atlantika", "Hind", "Shimoliy Muz"], "Tinch okeani"],
-        ["Yaponiya poytaxti qayer?", ["Tokio", "Seul", "Pekin", "Kioto"], "Tokio"]
-      ],
-      "Tarix": [
-        ["Samarqand qaysi davlat tarkibida?", ["O‘zbekiston", "Qozog‘iston", "Eron", "Turkiya"], "O‘zbekiston"],
-        ["Amir Temur qaysi yilda tug‘ilgan?", ["1336", "1405", "1290", "1500"], "1336"],
-        ["Qog‘oz qayerda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Rim"], "Xitoy"]
-      ],
-      "Futbol": [
-        ["Futbol maydonida bitta jamoada nechta o‘yinchi bo‘ladi?", ["11", "9", "10", "12"], "11"],
-        ["Jaxon chempionati necha yilda bir o‘tkaziladi?", ["4 yilda", "2 yilda", "3 yilda", "5 yilda"], "4 yilda"],
-        ["Penalti necha metrdan tepiladi?", ["11 metr", "9 metr", "16 metr", "5 metr"], "11 metr"]
-      ],
-      "Texnologiya": [
-        ["HTML nimani bildiradi?", ["HyperText Markup Language", "High Tech Machine Link", "Home Tool Markup", "Hyperlink Text Mode"], "HyperText Markup Language"],
-        ["JavaScript qayerda keng ishlatiladi?", ["Veb-brauzerda", "Faqat printerda", "Faqat kalkulyatorda", "Faqat BIOSda"], "Veb-brauzerda"],
-        ["JSON formati nimaga xizmat qiladi?", ["Ma’lumot almashishga", "Rasm chizishga", "Audio yozishga", "Video kesishga"], "Ma’lumot almashishga"]
-      ],
-      "Matematika": [
-        ["12 × 8 nechaga teng?", ["96", "86", "108", "84"], "96"],
-        ["Kvadratning nechta tomoni bor?", ["4", "3", "5", "6"], "4"],
-        ["144 ning kvadrat ildizi nechiga teng?", ["12", "14", "16", "10"], "12"]
-      ]
+    const QUESTIONS_BY_DIFF = {
+      EASY: {
+        "Geografiya": [
+          ["O‘zbekiston poytaxti qaysi shahar?", ["Toshkent", "Samarqand", "Buxoro", "Xiva"], "Toshkent"],
+          ["Eng katta materik qaysi?", ["Osiyo", "Afrika", "Yevropa", "Avstraliya"], "Osiyo"],
+          ["Yerning eng katta suvi qaysi?", ["Okean", "Ko‘l", "Daryo", "Buloq"], "Okean"]
+        ],
+        "Tarix": [
+          ["Registon maydoni qaysi shaharda?", ["Samarqand", "Toshkent", "Namangan", "Termiz"], "Samarqand"],
+          ["Qog‘oz ilk bor qayerda ixtiro qilingan?", ["Xitoy", "Misr", "Gretsiya", "Ispaniya"], "Xitoy"],
+          ["Amir Temur nechanchi yilda tug‘ilgan?", ["1336", "1405", "1200", "1500"], "1336"]
+        ],
+        "Futbol": [
+          ["Futbolda bir jamoada nechta o‘yinchi maydonga tushadi?", ["11", "8", "9", "13"], "11"],
+          ["Futbol uchrashuvi asosiy vaqti necha daqiqa?", ["90", "45", "60", "120"], "90"]
+        ],
+        "Matematika": [
+          ["7 + 8 nechaga teng?", ["15", "14", "16", "12"], "15"],
+          ["5 × 6 nechaga teng?", ["30", "25", "35", "20"], "30"]
+        ],
+        "Texnologiya": [
+          ["Klaviaturada matn yozish uchun nima ishlatiladi?", ["Tugmalar", "Mikrofon", "Kamera", "Printer"], "Tugmalar"],
+          ["HTML qayerda ishlatiladi?", ["Veb-sahifada", "Muzlatkichda", "Soatda", "Velosipedda"], "Veb-sahifada"]
+        ]
+      },
+      MEDIUM: {
+        "Geografiya": [
+          ["Dunyodagi eng uzun daryo qaysi?", ["Nil", "Amudaryo", "Sirdaryo", "Dunay"], "Nil"],
+          ["Eng chuqur ko‘l qaysi?", ["Baykal", "Kaspiy", "Orol", "Ladoga"], "Baykal"],
+          ["Qaysi davlat ikki qit’ada (Yevropa va Osiyo) joylashgan?", ["Turkiya", "Braziliya", "Kanada", "Yaponiya"], "Turkiya"]
+        ],
+        "Tarix": [
+          ["Al-Xorazmiy qaysi fan rivojiga katta hissa qo‘shgan?", ["Algebra", "Astronomiya", "Tibbiyot", "Geologiya"], "Algebra"],
+          ["Ulug‘bek rasadxonasi qayerda barpo etilgan?", ["Samarqand", "Xiva", "Buxoro", "Andijon"], "Samarqand"]
+        ],
+        "Futbol": [
+          ["Jarima maydonchasi ichidagi qo‘pollik uchun nima beriladi?", ["Penalti", "Yon aut", "Burchak to‘pi", "Erkin to‘p"], "Penalti"],
+          ["Jahon chempionati necha yilda bir marta o‘tkaziladi?", ["4 yilda", "2 yilda", "3 yilda", "6 yilda"], "4 yilda"]
+        ],
+        "Matematika": [
+          ["18 × 4 nechaga teng?", ["72", "64", "78", "68"], "72"],
+          ["144 ning kvadrat ildizi nechiga teng?", ["12", "14", "16", "18"], "12"]
+        ],
+        "Texnologiya": [
+          ["CPU nimani anglatadi?", ["Central Processing Unit", "Computer Power Utility", "Core Program Unit", "Central Print User"], "Central Processing Unit"],
+          ["Git asosiy vazifasi nima?", ["Kod versiyalarini yuritish", "Rasm chizish", "Ovoz yozish", "Video kesish"], "Kod versiyalarini yuritish"]
+        ]
+      },
+      HARD: {
+        "Geografiya": [
+          ["Eng ko‘p davlat bilan chegaradosh davlatlar qaysilar?", ["Xitoy va Rossiya", "Yaponiya va Kuba", "Islandiya va Malta", "Avstraliya va Chili"], "Xitoy va Rossiya"],
+          ["Qaysi bo‘g‘oz Tinch okeani va Shimoliy Muz okeanini bog‘laydi?", ["Bering bo‘g‘ozi", "Gibraltar bo‘g‘ozi", "Bosfor bo‘g‘ozi", "Ormuz bo‘g‘ozi"], "Bering bo‘g‘ozi"]
+        ],
+        "Tarix": [
+          ["Mirzo Ulug‘bekning mashhur asari qaysi?", ["Ziji jadidi Ko‘ragoniy", "Boburnoma", "Devon-u lug‘atit-turk", "Qutadg‘u bilig"], "Ziji jadidi Ko‘ragoniy"],
+          ["Bosma dastgohni Yevropada kim takomillashtirgan?", ["Iogann Gutenberg", "Galileo Galiley", "Nikolay Kopernik", "Isaak Nyuton"], "Iogann Gutenberg"]
+        ],
+        "Matematika": [
+          ["23 × 17 nechaga teng?", ["391", "381", "401", "371"], "391"],
+          ["To‘g‘ri burchakli uchburchakda katetlar 6 va 8 bo‘lsa, gipotenuza necha?", ["10", "12", "14", "9"], "10"]
+        ],
+        "Texnologiya": [
+          ["HTTP status kodi 404 nimani bildiradi?", ["Resurs topilmadi", "So‘rov muvaffaqiyatli", "Server vaqtinchalik yopiq", "Ruxsat berilmadi"], "Resurs topilmadi"],
+          ["Big O yozuvida O(log n) qanday o‘sishni bildiradi?", ["Logarifmik", "Chiziqli", "Kvadratik", "Eksponensial"], "Logarifmik"]
+        ]
+      }
     };
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -122,25 +276,24 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "pro_plus_quiz_games_full_v1";
+    const STORE_KEY = "quiz_and_game_v4";
     function loadStore() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORE_KEY);
         if (raw) return JSON.parse(raw);
       } catch {}
       return {
         forceSub: false,
-        soundOn: true,
+        sound: true,
         users: {
           [SUPER_ADMIN_ID]: {
             id: SUPER_ADMIN_ID,
             name: "Bosh Admin",
             role: "SUPER_ADMIN",
-            score: 500,
-            level: 4,
-            streak: 3,
-            correctTotal: 0,
-            wins: 0
+            score: 0,
+            level: 1,
+            wins: 0,
+            correct: 0
           }
         }
       };
@@ -148,50 +301,70 @@
 
     let store = loadStore();
     let uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && String(tg.initDataUnsafe.user.id)) || SUPER_ADMIN_ID;
-    let tab = "QUIZ";
-    let category = CATEGORIES[0];
+
+    let currentSection = "GAMES";
     let difficulty = "EASY";
-    let questions = [];
-    let qIndex = 0;
-    let sessionScore = 0;
-    let sessionCorrect = 0;
-    let feedbackMsg = "";
+    let currentCat = CATEGORIES[0];
 
-    // 5 ta o‘yin holatlari
-    let activeGame = "UNSCRAMBLE";
-    const WORDS = ["ALGORITM", "SAMARQAND", "DASTURLASH", "KOLLAJ", "KOSMOS"];
-    let targetWord = WORDS[0];
-    let scrambledLetters = [];
-    let pickedLetters = [];
+    // Savollar holati
+    let qQueue = [];
+    let qIdx = 0;
+    let selectedAns = null;
+    let ansCorrect = null;
+    let qPoints = 0;
+    let qRightCount = 0;
 
-    let guessSecret = "KITOB";
-    let guessMessage = "5 harfli so‘zni toping (masalan: KITOB, OLMA, DARS).";
+    // 5 ta o‘yin holati
+    let selectedGame = "HARFLAR";
+    let feedback = "";
 
-    let puzzleTiles = [1, 2, 3, 4, 5, 6, 7, 8, null];
+    // 1. Harflarni joylashtirish
+    const WORDS_BY_DIFF = {
+      EASY: ["KITOB", "OLMA", "DARS", "SOAT", "QALAM"],
+      MEDIUM: ["MAKTAB", "SAMARQAND", "KITOBXON", "KOMPYUTER"],
+      HARD: ["ALGORITM", "DASTURLASH", "ASTRONOMIYA", "UNIVERSITET"]
+    };
+    let wordTarget = "KITOB";
+    let letterTiles = [];
+    let chosenIndices = [];
 
+    // 2. So‘zni top
+    const GUESS_WORDS = {
+      EASY: ["KITOB", "OLMA", "DARS", "SOAT"],
+      MEDIUM: ["SHAHAR", "MAKTAB", "SAMARQAND"],
+      HARD: ["ALGORITM", "DASTURLASH", "KASHFIYOT"]
+    };
+    let secretGuess = "KITOB";
+    let guessHistory = [];
+
+    // 3. Puzzle
+    let puzzleGrid = [1, 2, 3, 4, 5, 6, 7, null, 8];
+    let puzzleMoves = 0;
+
+    // 4. X / O
     let xoBoard = Array(9).fill(null);
     let xoStatus = "Siz (X) boshlaysiz";
 
-    const MEM_ICONS = ["🚀", "🎯", "⚡", "🔥"];
-    let memDeck = [];
-    let memOpen = [];
-    let memMatched = [];
+    // 5. Memory Cards
+    let memCards = [];
+    let memFlipped = [];
+    let memDone = [];
+    let memTries = 0;
 
     function saveStore() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
     }
 
-    function ensureUser(id, name) {
+    function ensureUser(id) {
       if (!store.users[id]) {
         store.users[id] = {
           id,
-          name: name || ("User " + id),
+          name: id === SUPER_ADMIN_ID ? "Bosh Admin" : ("Foydalanuvchi " + id),
           role: id === SUPER_ADMIN_ID ? "SUPER_ADMIN" : "USER",
           score: 0,
           level: 1,
-          streak: 1,
-          correctTotal: 0,
-          wins: 0
+          wins: 0,
+          correct: 0
         };
       }
       if (id === SUPER_ADMIN_ID) store.users[id].role = "SUPER_ADMIN";
@@ -199,177 +372,215 @@
       return store.users[id];
     }
 
-    function playTone(freq) {
-      if (!store.soundOn) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx();
+    function addReward(pts, win = false, rightInc = 0) {
+      const u = ensureUser(uid);
+      u.score += pts;
+      u.level = Math.max(1, Math.floor(u.score / 120) + 1);
+      if (win) u.wins += 1;
+      u.correct += rightInc;
+      saveStore();
+    }
+
+    function beep(hz) {
+      if (!store.sound) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
       const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      const g = ctx.createGain();
+      osc.connect(g);
+      osc.connect(ctx.destination);
+      osc.frequency.value = hz;
+      g.gain.setValueAtTime(0.05, ctx.currentTime);
       osc.start();
       osc.stop(ctx.currentTime + 0.08);
     }
 
-    function rewardUser(pts, won = false, correctInc = 0) {
-      const me = ensureUser(uid);
-      me.score += pts;
-      me.level = Math.max(1, Math.floor(me.score / 150) + 1);
-      me.correctTotal = (me.correctTotal || 0) + correctInc;
-      if (won) me.wins = (me.wins || 0) + 1;
-      saveStore();
+    function setSection(sec) {
+      beep(460);
+      currentSection = sec;
+      feedback = "";
+      if (sec === "GAMES") startGame(selectedGame);
+      renderApp();
     }
 
-    function toggleTheme() {
-      playTone(520);
-      document.body.classList.toggle("light");
+    function setDifficulty(diff) {
+      beep(540);
+      difficulty = diff;
+      feedback = "";
+      if (currentSection === "GAMES") startGame(selectedGame);
+      if (currentSection === "SAVOLLAR" && qQueue.length > 0) startQuestions();
+      renderApp();
     }
 
-    function setUid() {
-      playTone(600);
-      const val = document.getElementById("uidInput").value.trim();
-      if (val) uid = val;
-      feedbackMsg = "";
-      renderAll();
-    }
-
-    function switchTab(nextTab) {
-      playTone(460);
-      tab = nextTab;
-      feedbackMsg = "";
-      if (nextTab === "GAMES") initCurrentGame();
-      renderAll();
-    }
-
-    function buildQuestionsFor(cat, diff) {
+    // Savollar funksiyalari
+    function buildQuestionSet(cat, diff) {
       const pts = diff === "EASY" ? 10 : diff === "MEDIUM" ? 20 : 30;
-      const bank = QUESTION_BANK[cat] || [
-        [cat + " bo‘yicha asosiy tushuncha qaysi?", ["To‘g‘ri variant (A)", "Boshqa variant (B)", "Boshqa variant (C)", "Boshqa variant (D)"], "To‘g‘ri variant (A)"],
-        [cat + " mavzusida qaysi javob to‘g‘ri?", ["Birinchi javob", "Ikkinchi javob", "Uchinchi javob", "To‘rtinchi javob"], "Birinchi javob"],
-        [cat + " bo‘yicha bilimni tekshiring:", ["To‘g‘ri javob", "Noto‘g‘ri 1", "Noto‘g‘ri 2", "Noto‘g‘ri 3"], "To‘g‘ri javob"]
+      const diffMap = QUESTIONS_BY_DIFF[diff] || QUESTIONS_BY_DIFF.EASY;
+      const list = diffMap[cat] || [
+        [cat + " (" + diff + ") bo‘yicha to‘g‘ri variantni tanlang:", ["To‘g‘ri variant", "Variant B", "Variant C", "Variant D"], "To‘g‘ri variant"],
+        [cat + " (" + diff + ") mavzusidagi savol javobini bosing:", ["Birinchi javob", "Ikkinchi javob", "Uchinchi javob", "To‘rtinchi javob"], "Birinchi javob"]
       ];
-      return Array.from({ length: 20 }, (_, i) => {
-        const item = bank[i % bank.length];
+      const count = diff === "EASY" ? 8 : diff === "MEDIUM" ? 10 : 12;
+      return Array.from({ length: count }, (_, i) => {
+        const item = list[i % list.length];
         return {
-          text: (i + 1) + "-savol (" + cat + " • " + diff + "): " + item[0],
+          text: (i + 1) + ". " + item[0],
           options: item[1],
-          correct: item[2],
-          points: pts
+          answer: item[2],
+          pts
         };
       });
     }
 
-    function startQuiz() {
-      playTone(680);
-      questions = buildQuestionsFor(category, difficulty);
-      qIndex = 0;
-      sessionScore = 0;
-      sessionCorrect = 0;
-      feedbackMsg = "";
-      renderAll();
+    function startQuestions() {
+      beep(680);
+      qQueue = buildQuestionSet(currentCat, difficulty);
+      qIdx = 0;
+      selectedAns = null;
+      ansCorrect = null;
+      qPoints = 0;
+      qRightCount = 0;
+      feedback = "";
+      renderApp();
     }
 
-    function answerQuiz(opt) {
-      const q = questions[qIndex];
-      const ok = opt === q.correct;
-      playTone(ok ? 820 : 220);
+    function chooseQuestionOption(opt) {
+      if (selectedAns !== null || qQueue.length === 0) return;
+      const cur = qQueue[qIdx];
+      const ok = opt === cur.answer;
+      selectedAns = opt;
+      ansCorrect = ok;
+      beep(ok ? 840 : 220);
       if (ok) {
-        sessionScore += q.points;
-        sessionCorrect++;
+        qPoints += cur.pts;
+        qRightCount += 1;
       }
-      qIndex++;
-      if (qIndex >= questions.length) {
-        rewardUser(sessionScore, sessionCorrect >= 10, sessionCorrect);
-        feedbackMsg = "Quiz yakunlandi! To‘g‘ri javoblar: " + sessionCorrect + "/20, Jami +" + sessionScore + " ball.";
-        questions = [];
-      } else {
-        feedbackMsg = ok ? ("To‘g‘ri! +" + q.points + " ball") : ("Noto‘g‘ri. To‘g‘ri javob: " + q.correct);
+      renderApp();
+    }
+
+    function nextQuestionStep() {
+      if (qQueue.length === 0) return;
+      qIdx += 1;
+      selectedAns = null;
+      ansCorrect = null;
+      if (qIdx >= qQueue.length) {
+        addReward(qPoints, qRightCount >= Math.ceil(qQueue.length / 2), qRightCount);
+        feedback = "Savollar yakunlandi! To‘g‘ri: " + qRightCount + "/" + qQueue.length + ", +" + qPoints + " ball.";
+        qQueue = [];
       }
-      renderAll();
+      renderApp();
     }
 
     // 1. Harflarni joylashtirish
-    function initUnscramble() {
-      targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-      scrambledLetters = targetWord.split("").sort(() => Math.random() - 0.5);
-      pickedLetters = [];
+    function initWordGame() {
+      const pool = WORDS_BY_DIFF[difficulty] || WORDS_BY_DIFF.EASY;
+      wordTarget = pool[Math.floor(Math.random() * pool.length)];
+      letterTiles = wordTarget.split("").sort(() => Math.random() - 0.5);
+      chosenIndices = [];
     }
 
-    function pickLetter(idx) {
-      playTone(640);
-      pickedLetters.push(scrambledLetters[idx]);
-      renderAll();
+    function toggleLetterTile(idx) {
+      if (chosenIndices.includes(idx)) return;
+      beep(620);
+      chosenIndices.push(idx);
+      renderApp();
     }
 
-    function checkUnscramble() {
-      const formed = pickedLetters.join("");
-      if (formed === targetWord) {
-        playTone(840);
-        rewardUser(25, true, 1);
-        feedbackMsg = "Barakalla! So‘z topildi: " + targetWord + " (+25 ball)";
-        initUnscramble();
+    function undoLetterTile() {
+      beep(420);
+      chosenIndices.pop();
+      renderApp();
+    }
+
+    function checkWordGame() {
+      const formed = chosenIndices.map(i => letterTiles[i]).join("");
+      if (formed === wordTarget) {
+        beep(840);
+        const pts = difficulty === "EASY" ? 15 : difficulty === "MEDIUM" ? 25 : 40;
+        addReward(pts, true, 1);
+        feedback = "Barakalla! So‘z topildi: " + wordTarget + " (+" + pts + " ball)";
+        initWordGame();
       } else {
-        playTone(220);
-        feedbackMsg = "Hozircha: " + formed + ". Qayta urinib ko‘ring.";
+        beep(220);
+        feedback = "Hozircha '" + formed + "' mos kelmadi. Yana urinib ko‘ring.";
       }
-      renderAll();
+      renderApp();
     }
 
     // 2. So‘zni top
-    function submitGuessWord() {
+    function initGuessGame() {
+      const pool = GUESS_WORDS[difficulty] || GUESS_WORDS.EASY;
+      secretGuess = pool[Math.floor(Math.random() * pool.length)];
+      guessHistory = [];
+    }
+
+    function submitGuess() {
       const inp = document.getElementById("guessWordInput");
       if (!inp) return;
       const val = inp.value.trim().toUpperCase();
       if (!val) return;
-      if (val === guessSecret) {
-        playTone(840);
-        rewardUser(30, true, 1);
-        guessMessage = "Tabriklaymiz! Yashirin so‘z topildi: " + guessSecret + " (+30 ball)";
-        const pool = ["KITOB", "OLMA", "DARS", "OYNA", "QALAM"];
-        guessSecret = pool[Math.floor(Math.random() * pool.length)];
+      if (val === secretGuess) {
+        beep(840);
+        const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 30 : 45;
+        addReward(pts, true, 1);
+        feedback = "Topdingiz! Yashirin so‘z: " + secretGuess + " (+" + pts + " ball)";
+        initGuessGame();
       } else {
-        playTone(420);
-        let hint = "";
-        for (let i = 0; i < Math.min(val.length, guessSecret.length); i++) {
-          if (val[i] === guessSecret[i]) hint += (i + 1) + "-harf (" + val[i] + ") to‘g‘ri! ";
+        beep(430);
+        const exact = [];
+        const present = [];
+        for (let i = 0; i < val.length; i++) {
+          const ch = val[i];
+          if (secretGuess[i] === ch) exact.push((i + 1) + "-harf (" + ch + ") to‘g‘ri joyda");
+          else if (secretGuess.includes(ch)) present.push(ch);
         }
-        guessMessage = hint || ("'" + val + "' mos kelmadi. Yana urinib ko‘ring.");
+        const info = exact.length
+          ? exact.join(", ")
+          : (present.length ? ("Boshqa o‘rinda bor harflar: " + [...new Set(present)].join(", ")) : "Mos harf topilmadi");
+        guessHistory.unshift(val + " -> " + info);
       }
-      renderAll();
+      renderApp();
     }
 
-    // 3. Puzzle yig‘ish
+    // 3. Puzzle
     function initPuzzle() {
-      puzzleTiles = [1, 2, 3, 4, 5, 6, 7, null, 8];
+      puzzleMoves = 0;
+      if (difficulty === "EASY") {
+        puzzleGrid = [1, 2, 3, 4, 5, 6, 7, null, 8];
+      } else if (difficulty === "MEDIUM") {
+        puzzleGrid = [1, 2, 3, 4, null, 6, 7, 5, 8];
+      } else {
+        puzzleGrid = [1, 3, 6, 4, 2, 5, 7, 8, null];
+      }
     }
 
-    function movePuzzle(idx) {
-      const emptyIdx = puzzleTiles.indexOf(null);
+    function clickPuzzleTile(idx) {
+      const empty = puzzleGrid.indexOf(null);
       const r1 = Math.floor(idx / 3), c1 = idx % 3;
-      const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+      const r2 = Math.floor(empty / 3), c2 = empty % 3;
       if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
-        playTone(580);
-        [puzzleTiles[idx], puzzleTiles[emptyIdx]] = [puzzleTiles[emptyIdx], puzzleTiles[idx]];
-        const solved = [1, 2, 3, 4, 5, 6, 7, 8, null].every((v, i) => puzzleTiles[i] === v);
+        beep(580);
+        [puzzleGrid[idx], puzzleGrid[empty]] = [puzzleGrid[empty], puzzleGrid[idx]];
+        puzzleMoves += 1;
+        const solved = [1, 2, 3, 4, 5, 6, 7, 8, null].every((v, i) => puzzleGrid[i] === v);
         if (solved) {
-          rewardUser(35, true, 1);
-          feedbackMsg = "Puzzle yig‘ildi! +35 ball";
+          const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 35 : 50;
+          addReward(pts, true, 1);
+          feedback = "Puzzle " + puzzleMoves + " yurishda yig‘ildi! (+" + pts + " ball)";
           initPuzzle();
         }
       }
-      renderAll();
+      renderApp();
     }
 
-    // 4. X/O
+    // 4. X / O
     function initXO() {
       xoBoard = Array(9).fill(null);
       xoStatus = "Siz (X) boshlaysiz";
     }
 
-    function checkWinner(b) {
+    function evalXO(b) {
       const lines = [
         [0,1,2],[3,4,5],[6,7,8],
         [0,3,6],[1,4,7],[2,5,8],
@@ -381,201 +592,322 @@
       return b.every(Boolean) ? "DRAW" : null;
     }
 
-    function playXO(idx) {
-      if (xoBoard[idx] || checkWinner(xoBoard)) return;
-      playTone(620);
+    function pickBotMove(b) {
+      const lines = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+      ];
+      const free = b.map((v, i) => v ? null : i).filter(v => v !== null);
+      if (!free.length) return null;
+
+      if (difficulty === "EASY") {
+        return free[Math.floor(Math.random() * free.length)];
+      }
+
+      // O‘rtacha va Qiyin: yutish yurishini tekshirish
+      for (const [a, c, d] of lines) {
+        const line = [b[a], b[c], b[d]];
+        const idxs = [a, c, d];
+        if (line.filter(x => x === "O").length === 2 && line.includes(null)) {
+          return idxs[line.indexOf(null)];
+        }
+      }
+
+      // X ning yutishini bloklash
+      for (const [a, c, d] of lines) {
+        const line = [b[a], b[c], b[d]];
+        const idxs = [a, c, d];
+        if (line.filter(x => x === "X").length === 2 && line.includes(null)) {
+          return idxs[line.indexOf(null)];
+        }
+      }
+
+      if (difficulty === "HARD" && b[4] === null) return 4;
+      return free[Math.floor(Math.random() * free.length)];
+    }
+
+    function moveXO(idx) {
+      if (xoBoard[idx] || evalXO(xoBoard)) return;
+      beep(620);
       xoBoard[idx] = "X";
-      let res = checkWinner(xoBoard);
+      let res = evalXO(xoBoard);
       if (!res) {
-        const empty = xoBoard.map((v, i) => v ? null : i).filter(v => v !== null);
-        if (empty.length) {
-          const botMove = empty[Math.floor(Math.random() * empty.length)];
-          xoBoard[botMove] = "O";
-          res = checkWinner(xoBoard);
+        const bMove = pickBotMove(xoBoard);
+        if (bMove !== null) {
+          xoBoard[bMove] = "O";
+          res = evalXO(xoBoard);
         }
       }
       if (res === "X") {
-        rewardUser(25, true, 1);
-        xoStatus = "Siz yutdingiz! +25 ball";
+        const pts = difficulty === "EASY" ? 15 : difficulty === "MEDIUM" ? 25 : 40;
+        addReward(pts, true, 1);
+        xoStatus = "Siz yutdingiz! +" + pts + " ball";
       } else if (res === "O") {
-        xoStatus = "Bot yutdi. Qayta boshlang.";
+        xoStatus = "Raqib (O) yutdi";
       } else if (res === "DRAW") {
-        rewardUser(10, false, 0);
+        addReward(10, false, 0);
         xoStatus = "Durang! +10 ball";
       } else {
         xoStatus = "Navbat sizda (X)";
       }
-      renderAll();
+      renderApp();
     }
 
     // 5. Memory Cards
     function initMemory() {
-      memDeck = [...MEM_ICONS, ...MEM_ICONS].sort(() => Math.random() - 0.5);
-      memOpen = [];
-      memMatched = [];
+      const icons = difficulty === "EASY"
+        ? ["★", "◆", "▲"]
+        : (difficulty === "MEDIUM" ? ["★", "◆", "▲", "●"] : ["★", "◆", "▲", "●", "✦", "❖"]);
+      memCards = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      memFlipped = [];
+      memDone = [];
+      memTries = 0;
     }
 
-    function flipMemory(idx) {
-      if (memOpen.includes(idx) || memMatched.includes(idx) || memOpen.length === 2) return;
-      playTone(660);
-      memOpen.push(idx);
-      if (memOpen.length === 2) {
-        const [a, b] = memOpen;
-        if (memDeck[a] === memDeck[b]) {
-          memMatched.push(a, b);
-          memOpen = [];
-          if (memMatched.length === memDeck.length) {
-            rewardUser(35, true, 1);
-            feedbackMsg = "Barcha kartalar topildi! +35 ball";
+    function flipMemCard(idx) {
+      if (memFlipped.includes(idx) || memDone.includes(idx) || memFlipped.length === 2) return;
+      beep(650);
+      memFlipped.push(idx);
+      if (memFlipped.length === 2) {
+        memTries += 1;
+        const [a, b] = memFlipped;
+        if (memCards[a] === memCards[b]) {
+          memDone.push(a, b);
+          memFlipped = [];
+          if (memDone.length === memCards.length) {
+            const pts = difficulty === "EASY" ? 20 : difficulty === "MEDIUM" ? 30 : 45;
+            addReward(pts, true, 1);
+            feedback = "Barcha kartalar " + memTries + " urinishda topildi! (+" + pts + " ball)";
             initMemory();
           }
         } else {
           setTimeout(() => {
-            memOpen = [];
-            renderAll();
-          }, 500);
+            memFlipped = [];
+            renderApp();
+          }, 450);
         }
       }
-      renderAll();
+      renderApp();
     }
 
-    function initCurrentGame() {
-      if (activeGame === "UNSCRAMBLE") initUnscramble();
-      if (activeGame === "PUZZLE") initPuzzle();
-      if (activeGame === "XO") initXO();
-      if (activeGame === "MEMORY") initMemory();
+    function startGame(g) {
+      selectedGame = g;
+      if (g === "HARFLAR") initWordGame();
+      if (g === "SOZ_TOP") initGuessGame();
+      if (g === "PUZZLE") initPuzzle();
+      if (g === "XO") initXO();
+      if (g === "MEMORY") initMemory();
     }
 
-    function assignRole() {
-      const me = ensureUser(uid);
-      if (me.role !== "SUPER_ADMIN") {
-        feedbackMsg = "Faqat Bosh Admin (7092119152) rol bera oladi.";
-        renderAll();
+    function renderDifficultyButtons() {
+      return "<div class='row' style='margin-top:8px;'>" +
+        LEVELS.map(([key, label]) => {
+          const cls = difficulty === key ? (key === "EASY" ? "accent" : (key === "MEDIUM" ? "amber" : "ans-bad")) : "";
+          return "<button class='" + cls + "' onclick='setDifficulty(\"" + key + "\")'>" + label + "</button>";
+        }).join("") +
+        "</div>";
+    }
+
+    function grantRoleAdmin() {
+      const actor = ensureUser(uid);
+      if (actor.role !== "SUPER_ADMIN") {
+        feedback = "Faqat Bosh Admin (7092119152) rol bera oladi.";
+        renderApp();
         return;
       }
-      const targetId = document.getElementById("roleTargetInput").value.trim();
-      const role = document.getElementById("roleSelect").value;
+      const targetId = document.getElementById("targetAdminId").value.trim();
+      const role = document.getElementById("targetAdminRole").value;
       if (!targetId) return;
       if (targetId === SUPER_ADMIN_ID && role !== "SUPER_ADMIN") {
-        feedbackMsg = "Bosh Admin rolini o‘zgartirib bo‘lmaydi.";
-        renderAll();
+        feedback = "Bosh Admin rolini o‘zgartirib bo‘lmaydi.";
+        renderApp();
         return;
       }
       const target = ensureUser(targetId);
       target.role = role;
       saveStore();
-      feedbackMsg = targetId + " uchun " + role + " saqlandi.";
-      renderAll();
+      feedback = targetId + " uchun " + role + " saqlandi.";
+      renderApp();
     }
 
-    function toggleForceSub() {
-      const me = ensureUser(uid);
-      if (!["ADMIN", "SUPER_ADMIN"].includes(me.role)) {
-        feedbackMsg = "Admin huquqi talab qilinadi.";
-        renderAll();
+    function toggleSubAdmin() {
+      const actor = ensureUser(uid);
+      if (!["ADMIN", "SUPER_ADMIN"].includes(actor.role)) {
+        feedback = "Admin huquqi kerak.";
+        renderApp();
         return;
       }
       store.forceSub = !store.forceSub;
       saveStore();
-      feedbackMsg = "Majburiy obuna: " + (store.forceSub ? "ON" : "OFF");
-      renderAll();
+      feedback = "Majburiy obuna: " + (store.forceSub ? "ON" : "OFF");
+      renderApp();
     }
 
-    function renderAll() {
+    function renderApp() {
       const me = ensureUser(uid);
-      document.getElementById("uidInput").value = uid;
-      document.getElementById("statusBar").textContent =
-        me.name + " (" + me.id + ") • Rol: " + me.role + " • Ball: " + me.score + " • Lvl " + me.level;
-      document.getElementById("adminBtn").style.display =
-        ["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role) ? "block" : "none";
+      const canSeeAdmin = ["ADMIN", "SUPER_ADMIN", "MODERATOR"].includes(me.role);
+      const navItems = SECTIONS.filter(([k]) => k !== "ADMIN" || canSeeAdmin);
 
-      const panel = document.getElementById("panel");
-      let msgHtml = feedbackMsg ? "<div class='msg'>" + feedbackMsg + "</div>" : "";
+      document.getElementById("mainNav").innerHTML = navItems
+        .map(([k, label]) => "<button class='nav-pill " + (currentSection === k ? "active" : "") + "' onclick='setSection(\"" + k + "\")'>" + label + "</button>")
+        .join("");
 
-      if (tab === "QUIZ") {
-        let qBox = "";
-        if (questions.length > 0) {
-          const cur = questions[qIndex];
-          qBox = "<div class='subbox'><div><b>" + cur.text + "</b></div><div class='row' style='margin-top:8px;'>" +
-            cur.options.map(o => "<button onclick='answerQuiz(" + JSON.stringify(o) + ")'>" + o + "</button>").join("") +
-            "</div></div>";
-        }
-        panel.innerHTML =
-          "<h3>1. QUIZ — 25 kategoriya (20 savol)</h3>" +
-          "<div class='row'><span>Daraja:</span>" +
-          ["EASY", "MEDIUM", "HARD"].map(d => "<button class='" + (difficulty === d ? "primary" : "") + "' onclick='difficulty=\"" + d + "\";renderAll()'>" + d + "</button>").join("") +
-          "<button class='primary' onclick='startQuiz()'>Boshlash (" + category + " • " + difficulty + ")</button></div>" +
-          msgHtml + qBox +
-          "<div class='cats'>" +
-          CATEGORIES.map((c, i) => "<button class='" + (category === c ? "primary" : "") + "' onclick='category=" + JSON.stringify(c) + ";renderAll()'>" + (i + 1) + ". " + c + "</button>").join("") +
-          "</div>";
-      } else if (tab === "GAMES") {
-        const gameTabs = [
-          ["UNSCRAMBLE", "1. Harflar"],
-          ["GUESS", "2. So‘zni top"],
+      const area = document.getElementById("contentArea");
+      const noticeHtml = feedback ? "<div class='status-box'>" + feedback + "</div>" : "";
+
+      if (currentSection === "GAMES") {
+        const gameList = [
+          ["HARFLAR", "1. Harflarni joylashtirish"],
+          ["SOZ_TOP", "2. So‘zni top"],
           ["PUZZLE", "3. Puzzle"],
-          ["XO", "4. X/O"],
-          ["MEMORY", "5. Memory"]
+          ["XO", "4. X / O"],
+          ["MEMORY", "5. Memory Cards"]
         ];
-        let body = "";
-        if (activeGame === "UNSCRAMBLE") {
-          body = "<div class='subbox'><b>Harflarni joylashtirish</b><div class='muted'>Yashirin so‘z harflari (" + targetWord.length + " harf):</div>" +
-            "<div class='row' style='margin:8px 0;'>" + scrambledLetters.map((ch, i) => "<button onclick='pickLetter(" + i + ")'>" + ch + "</button>").join("") + "</div>" +
-            "<div>Tanlangan: <b>" + (pickedLetters.join("") || "—") + "</b></div>" +
-            "<div class='row' style='margin-top:8px;'><button class='primary' onclick='checkUnscramble()'>Tekshirish</button><button onclick='initUnscramble();renderAll()'>Tozalash</button></div></div>";
-        } else if (activeGame === "GUESS") {
-          body = "<div class='subbox'><b>So‘zni top</b><div class='muted'>" + guessMessage + "</div>" +
-            "<div class='row' style='margin-top:8px;'><input id='guessWordInput' placeholder='Masalan: KITOB' /><button class='primary' onclick='submitGuessWord()'>Taxmin qilish</button></div></div>";
-        } else if (activeGame === "PUZZLE") {
-          body = "<div class='subbox'><b>Puzzle yig‘ish (1..8 tartiblang)</b>" +
-            "<div class='puz-grid'>" + puzzleTiles.map((v, i) => "<button class='puz-cell' onclick='movePuzzle(" + i + ")'>" + (v || "") + "</button>").join("") + "</div>" +
-            "<button onclick='initPuzzle();renderAll()'>Qayta aralashtirish</button></div>";
-        } else if (activeGame === "XO") {
-          body = "<div class='subbox'><b>X / O</b><div class='muted'>" + xoStatus + "</div>" +
-            "<div class='xo-grid'>" + xoBoard.map((v, i) => "<button class='xo-cell' onclick='playXO(" + i + ")'>" + (v || "") + "</button>").join("") + "</div>" +
-            "<button onclick='initXO();renderAll()'>Yangi o‘yin</button></div>";
-        } else if (activeGame === "MEMORY") {
-          body = "<div class='subbox'><b>Memory Cards (juftliklarni toping)</b>" +
-            "<div class='mem-grid'>" + memDeck.map((ic, i) => {
-              const show = memOpen.includes(i) || memMatched.includes(i);
-              return "<button class='mem-cell' onclick='flipMemory(" + i + ")'>" + (show ? ic : "?") + "</button>";
-            }).join("") + "</div>" +
-            "<button onclick='initMemory();renderAll()'>Qayta boshlash</button></div>";
+
+        let gBody = "";
+        if (selectedGame === "HARFLAR") {
+          const pickedText = chosenIndices.map(i => letterTiles[i]).join("");
+          gBody = "<div class='card'><b>Harflarni joylashtirish</b>" +
+            "<div class='muted'>So‘z uzunligi: " + wordTarget.length + " ta harf (" + difficulty + ")</div>" +
+            "<div class='row' style='margin:10px 0;'>" +
+            letterTiles.map((ch, i) => "<button " + (chosenIndices.includes(i) ? "disabled style='opacity:0.4'" : "") + " onclick='toggleLetterTile(" + i + ")'>" + ch + "</button>").join("") +
+            "</div>" +
+            "<div>Yig‘ilgan so‘z: <b>" + (pickedText || "—") + "</b></div>" +
+            "<div class='row' style='margin-top:10px;'>" +
+            "<button class='accent' onclick='checkWordGame()'>Tekshirish</button>" +
+            "<button onclick='undoLetterTile()'>Oxirgi harfni olish</button>" +
+            "<button onclick='initWordGame();renderApp()'>Yangi so‘z</button>" +
+            "</div></div>";
+        } else if (selectedGame === "SOZ_TOP") {
+          gBody = "<div class='card'><b>So‘zni top</b>" +
+            "<div class='muted'>Yashirin so‘z (" + secretGuess.length + " harfli) ni kiriting:</div>" +
+            "<div class='row' style='margin-top:8px;'>" +
+            "<input id='guessWordInput' placeholder='So‘zni yozing...' />" +
+            "<button class='accent' onclick='submitGuess()'>Tekshirish</button>" +
+            "<button onclick='initGuessGame();renderApp()'>Yangi so‘z</button>" +
+            "</div>" +
+            guessHistory.map(h => "<div class='log-item'>" + h + "</div>").join("") +
+            "</div>";
+        } else if (selectedGame === "PUZZLE") {
+          gBody = "<div class='card'><b>Puzzle (1..8 tartiblang)</b>" +
+            "<div class='muted'>Yurishlar: " + puzzleMoves + "</div>" +
+            "<div class='puz-board'>" +
+            puzzleGrid.map((val, i) => "<button class='puz-btn' onclick='clickPuzzleTile(" + i + ")'>" + (val || "") + "</button>").join("") +
+            "</div>" +
+            "<button onclick='initPuzzle();renderApp()'>Qayta boshlash</button></div>";
+        } else if (selectedGame === "XO") {
+          gBody = "<div class='card'><b>X / O</b>" +
+            "<div class='muted'>" + xoStatus + "</div>" +
+            "<div class='xo-board'>" +
+            xoBoard.map((val, i) => "<button class='xo-btn' onclick='moveXO(" + i + ")'>" + (val || "") + "</button>").join("") +
+            "</div>" +
+            "<button onclick='initXO();renderApp()'>Yangi o‘yin</button></div>";
+        } else if (selectedGame === "MEMORY") {
+          const cols = difficulty === "HARD" ? "repeat(4, 68px)" : "repeat(3, 68px)";
+          gBody = "<div class='card'><b>Memory Cards</b>" +
+            "<div class='muted'>Urinishlar: " + memTries + "</div>" +
+            "<div class='mem-board' style='grid-template-columns:" + cols + "'>" +
+            memCards.map((sym, i) => {
+              const show = memFlipped.includes(i) || memDone.includes(i);
+              return "<button class='mem-btn " + (memDone.includes(i) ? "ans-ok" : "") + "' onclick='flipMemCard(" + i + ")'>" + (show ? sym : "?") + "</button>";
+            }).join("") +
+            "</div>" +
+            "<button onclick='initMemory();renderApp()'>Qayta boshlash</button></div>";
         }
-        panel.innerHTML =
-          "<h3>2. GAMES — 5 ta o‘yin</h3>" +
-          "<div class='row'>" + gameTabs.map(t => "<button class='" + (activeGame === t[0] ? "primary" : "") + "' onclick='activeGame=\"" + t[0] + "\";initCurrentGame();renderAll()'>" + t[1] + "</button>").join("") + "</div>" +
-          msgHtml + body;
-      } else if (tab === "RANKING") {
-        const list = Object.values(store.users).sort((a, b) => b.score - a.score);
-        panel.innerHTML = "<h3>3. RANKING</h3>" + list.map((u, i) => "<div class='subbox'>#" + (i + 1) + " <b>" + u.name + "</b> (" + u.id + ") — " + u.score + " ball (Lvl " + u.level + ")</div>").join("");
-      } else if (tab === "DAILY") {
-        panel.innerHTML = "<h3>4. DAILY CHALLENGE</h3><div class='muted'>Bugungi vazifa: 1 ta mashqni bajarib +50 ball oling.</div>" + msgHtml +
-          "<button class='primary' style='margin-top:10px;' onclick='rewardUser(50, true, 1);feedbackMsg=\"Daily Challenge bajarildi! +50 ball\";renderAll()'>Kunlik ball olish (+50)</button>";
-      } else if (tab === "ACHIEVEMENTS") {
-        panel.innerHTML = "<h3>5. ACHIEVEMENTS</h3><div class='subbox'>First Quiz • Quiz Master • 100 Correct Answers • 10 Wins • 7 Days Streak • Puzzle Master • Memory Master</div>";
-      } else if (tab === "PROFILE") {
-        panel.innerHTML = "<h3>6. PROFILE</h3><div class='subbox'>Ism: <b>" + me.name + "</b><br>ID: <b>" + me.id + "</b><br>Rol: <b>" + me.role + "</b><br>Ball: <b>" + me.score + "</b><br>Level: <b>" + me.level + "</b><br>G‘alabalar: <b>" + (me.wins || 0) + "</b></div>";
-      } else if (tab === "SETTINGS") {
-        panel.innerHTML = "<h3>7. SETTINGS</h3><div class='row'><button onclick='toggleTheme()'>Dark / Light rejim</button><button onclick='store.soundOn=!store.soundOn;saveStore();renderAll()'>Ovoz: " + (store.soundOn ? "ON" : "OFF") + "</button></div>";
-      } else if (tab === "ADMIN") {
-        panel.innerHTML =
-          "<h3>8. ADMIN PANEL (Bosh Admin: 7092119152)</h3>" +
-          "<div class='muted'>Majburiy obuna: <b>" + (store.forceSub ? "ON" : "OFF") + "</b></div>" +
-          msgHtml +
-          "<button style='margin-top:8px;' onclick='toggleForceSub()'>Majburiy obunani almashtirish</button>" +
+
+        area.innerHTML =
+          "<h3>Games</h3>" +
+          "<div class='row'>" +
+          gameList.map(([k, title]) => "<button class='" + (selectedGame === k ? "accent" : "") + "' onclick='startGame(\"" + k + "\");renderApp()'>" + title + "</button>").join("") +
+          "</div>" +
+          renderDifficultyButtons() +
+          noticeHtml +
+          gBody;
+      } else if (currentSection === "SAVOLLAR") {
+        let qView = "";
+        if (qQueue.length > 0) {
+          const cur = qQueue[qIdx];
+          qView = "<div class='card'><div><b>" + cur.text + "</b></div>" +
+            "<div class='row' style='margin-top:10px;'>" +
+            cur.options.map(opt => {
+              let cls = "";
+              if (selectedAns !== null) {
+                if (opt === cur.answer) cls = "ans-ok";
+                else if (opt === selectedAns && !ansCorrect) cls = "ans-bad";
+              }
+              return "<button class='" + cls + "' onclick='chooseQuestionOption(" + JSON.stringify(opt) + ")'>" + opt + "</button>";
+            }).join("") +
+            "</div>" +
+            (selectedAns !== null
+              ? "<div style='margin-top:10px;'><button class='accent' onclick='nextQuestionStep()'>Keyingi savol →</button></div>"
+              : "") +
+            "</div>";
+        }
+
+        area.innerHTML =
+          "<h3>Savollar</h3>" +
+          renderDifficultyButtons() +
+          "<div class='row' style='margin-top:10px;'>" +
+          "<button class='accent' onclick='startQuestions()'>Boshlash: " + currentCat + " (" + difficulty + ")</button>" +
+          "</div>" +
+          noticeHtml +
+          qView +
+          "<div class='cat-grid'>" +
+          CATEGORIES.map((c, idx) => "<button class='" + (currentCat === c ? "accent" : "") + "' onclick='currentCat=" + JSON.stringify(c) + ";renderApp()'>" + (idx + 1) + ". " + c + "</button>").join("") +
+          "</div>";
+      } else if (currentSection === "PROFIL") {
+        area.innerHTML =
+          "<h3>Profil</h3>" +
+          "<div class='card'>" +
+          "<div>Ism: <b>" + me.name + "</b></div>" +
+          "<div>ID: <b>" + me.id + "</b></div>" +
+          "<div>Rol: <b>" + me.role + "</b></div>" +
+          "<div>Ball: <b>" + me.score + "</b></div>" +
+          "<div>Daraja (Lvl): <b>" + me.level + "</b></div>" +
+          "<div>G‘alabalar: <b>" + me.wins + "</b></div>" +
+          "</div>";
+      } else if (currentSection === "REYTING") {
+        const sorted = Object.values(store.users).sort((a, b) => b.score - a.score);
+        area.innerHTML = "<h3>Reyting</h3>" +
+          sorted.map((u, idx) => "<div class='card'>#" + (idx + 1) + " <b>" + u.name + "</b> (" + u.id + ") — <b>" + u.score + "</b> ball</div>").join("");
+      } else if (currentSection === "KUNLIK") {
+        area.innerHTML =
+          "<h3>Kunlik</h3>" +
+          "<div class='muted'>Bugungi topshiriqni bajarib qo‘shimcha ball oling.</div>" +
+          noticeHtml +
+          "<div style='margin-top:10px;'><button class='accent' onclick='addReward(35, true, 1);feedback=\"Kunlik topshiriq bajarildi! +35 ball\";renderApp()'>Kunlik ballni olish (+35)</button></div>";
+      } else if (currentSection === "YUTUQLAR") {
+        area.innerHTML =
+          "<h3>Yutuqlar</h3>" +
+          "<div class='card'>First Quiz • Quiz Master • 100 Correct Answers • 10 Wins • 7 Days Streak • Puzzle Master • Memory Master</div>";
+      } else if (currentSection === "SOZLAMALAR") {
+        area.innerHTML =
+          "<h3>Sozlamalar</h3>" +
+          "<div class='row'>" +
+          "<button onclick='beep(520);document.body.classList.toggle(\"light\")'>Yorug‘ / Tungi rejim</button>" +
+          "<button onclick='store.sound=!store.sound;saveStore();renderApp()'>Ovoz: " + (store.sound ? "Yoqilgan" : "O‘chirilgan") + "</button>" +
+          "</div>" +
           "<div class='row' style='margin-top:12px;'>" +
-          "<input id='roleTargetInput' placeholder='Telegram ID' />" +
-          "<select id='roleSelect'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
-          "<button class='primary' onclick='assignRole()'>Rol berish</button></div>";
+          "<input id='profileUidBox' value='" + uid + "' style='width:140px;' />" +
+          "<button class='accent' onclick='const v=document.getElementById(\"profileUidBox\").value.trim();if(v){uid=v;renderApp();}'>ID ni saqlash</button>" +
+          "</div>";
+      } else if (currentSection === "ADMIN") {
+        area.innerHTML =
+          "<h3>Admin (Bosh Admin: 7092119152)</h3>" +
+          "<div class='muted'>Majburiy obuna: <b>" + (store.forceSub ? "ON" : "OFF") + "</b></div>" +
+          noticeHtml +
+          "<div style='margin-top:10px;'><button onclick='toggleSubAdmin()'>Majburiy obunani o‘zgartirish</button></div>" +
+          "<div class='row' style='margin-top:12px;'>" +
+          "<input id='targetAdminId' placeholder='Telegram ID' />" +
+          "<select id='targetAdminRole'><option value='ADMIN'>ADMIN</option><option value='MODERATOR'>MODERATOR</option><option value='USER'>USER</option></select>" +
+          "<button class='accent' onclick='grantRoleAdmin()'>Rol berish</button>" +
+          "</div>";
       }
     }
 
-    initUnscramble();
-    initPuzzle();
-    initXO();
-    initMemory();
-    renderAll();
+    startGame("HARFLAR");
+    renderApp();
   </script>
 </body>
 </html>
